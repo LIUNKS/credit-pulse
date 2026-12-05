@@ -50,6 +50,10 @@ export default function FichaCore({ c, cargando, activo, onToggle }: { c: Ficha;
             {t}
           </span>
         ))}
+        <span className="ml-auto flex items-end gap-1.5 pb-0.5 font-core-mono text-[11px] text-[#3e3a30]">
+          ID {c.id}
+          <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-10 w-10 border border-core-sombra object-cover grayscale sepia" />
+        </span>
       </div>
       <div className={`mx-2 flex-1 overflow-auto border border-t-0 border-core-sombra bg-white ${cargando ? 'opacity-50' : ''}`}>
         <table className="w-full border-collapse">

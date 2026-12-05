@@ -46,10 +46,8 @@ export default function Asesor() {
           <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} />
         ) : (
           <Marco id={vista.id} acoplado={false}>
-            <div className="m-4 flex flex-1 flex-col items-center justify-center gap-3.5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-10 text-center">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0z" /><path d="M12 16v5" />
-              </svg>
+            <div className="m-4 flex flex-1 flex-col items-center justify-center gap-3.5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-5 text-center">
+              <img src="/assets/ilustraciones/plugin-vacio.webp" alt="" aria-hidden="true" loading="lazy" className="h-40 w-auto mix-blend-multiply" />
               <div className="font-display text-xl font-semibold">Score, acción y guion sobre este mismo cliente</div>
               <p className="max-w-[420px] text-sm text-plugin-suave">CreditPulse lee solo el ID_REGISTRO y los campos visibles del Core. No modifica datos del sistema.</p>
               <Boton onClick={() => setActivo(true)} className="min-h-11 px-[22px] text-[15px]">Activar CreditPulse v9</Boton>

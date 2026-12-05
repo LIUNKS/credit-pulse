@@ -6,6 +6,7 @@ export function UsoResponsable() {
   return (
     <section aria-label="Uso responsable" className="flex min-w-0 flex-col gap-4">
       <Card className="flex-1 px-5 py-[18px]">
+        <img src="/assets/ilustraciones/riesgos-responsable.webp" alt="Balanza, escudo e ID anonimizado: uso responsable de datos" loading="lazy" className="mb-3 h-28 w-full rounded-lg object-cover mix-blend-multiply" />
         <div className="flex items-center gap-2">
           <svg {...ico}><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
           <SectionTitle>Privacidad</SectionTitle>

@@ -1,5 +1,6 @@
 import type { ClienteResumen, Pagina } from '../../api/tipos'
 import { Badge } from '../../componentes/ui'
+import { Vacio } from '../../componentes/Vacio'
 import { pct, soles } from '../../lib/formato'
 import { MOTIVOS } from './Controles'
 
@@ -48,6 +49,7 @@ export function TablaTop({ top, offset, onOffset }: Props) {
             ))}
           </tbody>
         </table>
+        {top.items.length === 0 && <Vacio texto="Sin clientes para esta selección." />}
       </div>
       <nav aria-label="Paginación" className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-plugin-suave">
         <span className="mr-auto">{desde.toLocaleString('en-US')}–{hasta.toLocaleString('en-US')} de {top.total.toLocaleString('en-US')}</span>

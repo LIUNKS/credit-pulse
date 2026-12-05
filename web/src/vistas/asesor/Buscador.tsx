@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useClientes, useDestacados } from '../../api/hooks'
+import { Vacio } from '../../componentes/Vacio'
 import { pct } from '../../lib/formato'
 
 const chip = (act: boolean, extra = '') =>
@@ -46,7 +47,7 @@ export default function Buscador({ actual, onElegir }: { actual: string; onElegi
           {alertas.data?.items.map((c) => (
             <button key={c.id} type="button" onClick={() => elegir(c.id)} className={chip(c.id === actual, 'font-mono')}>{c.id} · {pct(c.p_v9)}</button>
           ))}
-          {alertas.data?.items.length === 0 && <span className="text-xs text-plugin-suave">Sin clientes en alerta roja.</span>}
+          {alertas.data?.items.length === 0 && <Vacio compacto texto="Sin clientes en alerta roja." />}
         </div>
       )}
     </div>

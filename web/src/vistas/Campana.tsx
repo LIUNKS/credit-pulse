@@ -34,8 +34,9 @@ export default function Campana() {
           <Overline>Jefe comercial</Overline>
           <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
         </div>
+        <img src="/assets/ilustraciones/campana-hero.webp" alt="" aria-hidden="true" loading="lazy" className="ml-auto hidden h-16 w-[260px] rounded-lg object-cover mix-blend-multiply md:block" />
         <a href={urlCampanaCsv({ capacidad: debounced, motivo })} download
-          className="ml-auto flex min-h-11 items-center gap-2 rounded-md bg-plugin-acento px-[18px] text-sm font-semibold text-white hover:bg-plugin-acento-hover">
+          className="flex min-h-11 items-center gap-2 rounded-md bg-plugin-acento px-[18px] text-sm font-semibold text-white hover:bg-plugin-acento-hover">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3v12" /><polyline points="7,10 12,15 17,10" /><path d="M4 19h16" />
           </svg>

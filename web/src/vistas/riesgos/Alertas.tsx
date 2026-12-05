@@ -1,3 +1,4 @@
+import { Vacio } from '../../componentes/Vacio'
 import type { Alerta } from '../../api/tipos'
 import { num } from '../../lib/formato'
 
@@ -9,7 +10,7 @@ const PILL: Record<Alerta['severidad'], string> = {
 const ORDEN = { ALTA: 0, MEDIA: 1, INFO: 2 }
 
 export function Alertas({ alertas }: { alertas: Alerta[] }) {
-  if (!alertas.length) return <p className="text-sm text-plugin-suave">Sin alertas de calidad.</p>
+  if (!alertas.length) return <Vacio texto="Sin alertas de calidad." />
   return (
     <ul className="m-0 list-none p-0">
       {[...alertas].sort((a, b) => ORDEN[a.severidad] - ORDEN[b.severidad]).map((a) => (
