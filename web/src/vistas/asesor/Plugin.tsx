@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Plugin as P } from '../../api/tipos'
 import { cuota } from '../../lib/finanzas'
 import Factores from './Factores'
@@ -24,11 +24,11 @@ export function Marco({ id, acoplado, children }: { id: string; acoplado: boolea
   )
 }
 
-// Se monta con key={id}: el What-If arranca en la contraoferta de cada cliente.
-export default function Plugin({ id, p }: { id: string; p: P }) {
+// tasa/monto del What-If viven en Asesor para que diagrama, simulador y guion coincidan.
+export default function Plugin({ id, p, tasa, monto, onTasa, onMonto }: {
+  id: string; p: P; tasa: number; monto: number; onTasa: (x: number) => void; onMonto: (x: number) => void
+}) {
   const c = p.contraoferta
-  const [tasa, setTasa] = useState(c.tasa_actual)
-  const [monto, setMonto] = useState(c.ticket_estimado)
   return (
     <Marco id={id} acoplado>
       <div className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3 px-3.5 py-3">
@@ -38,7 +38,7 @@ export default function Plugin({ id, p }: { id: string; p: P }) {
           <Factores f={p.factores} />
         </div>
         <div className="flex min-w-0 flex-col gap-2.5">
-          <WhatIf c={c} tasa={tasa} monto={monto} onTasa={setTasa} onMonto={setMonto} />
+          <WhatIf c={c} tasa={tasa} monto={monto} onTasa={onTasa} onMonto={onMonto} />
           <Guion id={id} motivo={p.motivo} tasa={tasa} monto={monto} cuota={cuota(monto, tasa, c.plazo_meses)} plazo={c.plazo_meses} />
         </div>
       </div>

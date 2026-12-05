@@ -36,6 +36,13 @@ export default function Asesor() {
   // 404: se conserva la ficha anterior
   const vista = q.data && id ? { id, d: q.data } : previo
   const no404 = q.error?.message
+  // Estado del What-If: se reinicia a la contraoferta al cambiar de cliente.
+  const [sim, setSim] = useState<{ id: string; tasa: number; monto: number }>()
+  const co = vista?.d.plugin.contraoferta
+  const tasa = sim && sim.id === vista?.id ? sim.tasa : co?.tasa_actual ?? 0
+  const monto = sim && sim.id === vista?.id ? sim.monto : co?.ticket_estimado ?? 0
+  const onTasa = (x: number) => vista && setSim({ id: vista.id, tasa: x, monto })
+  const onMonto = (x: number) => vista && setSim({ id: vista.id, tasa, monto: x })
   return (
     <div>
       <Buscador inputRef={buscarRef} actual={vista?.id ?? ''} onElegir={(x) => { location.hash = `asesor?id=${encodeURIComponent(x)}` }} />
@@ -50,7 +57,7 @@ export default function Asesor() {
         {!vista ? (
           <Cargando cls="min-w-0 flex-[999_1_560px]" />
         ) : activo ? (
-          <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} />
+          <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} tasa={tasa} monto={monto} onTasa={onTasa} onMonto={onMonto} />
         ) : (
           <Marco id={vista.id} acoplado={false}>
             <div className="m-4 flex flex-1 flex-col items-center justify-center gap-5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-8 text-center">
@@ -62,7 +69,7 @@ export default function Asesor() {
           </Marco>
         )}
       </div>
-      {vista && activo && <FlujoNodos d={vista.d} />}
+      {vista && activo && <FlujoNodos d={vista.d} tasa={tasa} monto={monto} />}
     </div>
   )
 }

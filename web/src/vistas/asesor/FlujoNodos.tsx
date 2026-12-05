@@ -36,12 +36,12 @@ function NodoFlujo({ data }: NodeProps<Node<Datos>>) {
 }
 const tipos = { paso: NodoFlujo }
 
-export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
+export default function FlujoNodos({ d, tasa, monto }: { d: ClienteDetalle; tasa: number; monto: number }) {
   const { core: c, plugin: p } = d
   const [abierto, setAbierto] = useState(true)
   const reducido = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const o = p.contraoferta
-  const s = simular(o, o.tasa_actual, o.ticket_estimado)
+  const s = simular(o, tasa, monto)
 
   const nodos: { t: string; puertos: 'in' | 'out' | 'ambos' | 'in2'; cuerpo: ReactNode }[] = [
     { t: 'Datos del Core', puertos: 'out', cuerpo: <>
@@ -64,7 +64,7 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
         {p.factores.slice(0, 3).map((x) => (
           <li key={x.texto} className="flex items-start gap-1.5 py-[3px] text-xs">
             <span aria-label={x.signo > 0 ? 'Aumenta' : 'Reduce'} className={`font-bold ${x.signo > 0 ? 'text-critico' : 'text-bajo'}`}>{x.signo > 0 ? '↑' : '↓'}</span>
-            <span className="min-w-0 flex-1">{x.texto}</span>
+            <span className="line-clamp-2 min-w-0 flex-1" title={x.texto}>{x.texto}</span>
             <span className="font-mono text-[11px] text-plugin-suave">{x.signo > 0 ? '+' : '−'}{x.peso.toFixed(2)}</span>
           </li>
         ))}
@@ -75,8 +75,9 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
       {p.alerta_roja && <div className="mt-2 rounded-md bg-critico px-2 py-1 text-xs font-semibold text-white">Alerta Roja · Re-evaluación de ingreso</div>}
     </> },
     { t: 'Oferta', puertos: 'ambos', cuerpo: <>
-      <Fila k="Tasa (TEA)" v={pct(o.tasa_actual)} />
-      <Fila k="Monto" v={soles(o.ticket_estimado)} />
+      <span className={`mb-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold text-white ${s.rentable ? 'bg-plugin-acento' : 'bg-critico'}`}>{s.rentable ? 'RENTABLE' : 'NO RENTABLE'}</span>
+      <Fila k="Tasa (TEA)" v={pct(tasa)} />
+      <Fila k="Monto" v={soles(monto)} />
       <Fila k={`Cuota (${o.plazo_meses} m)`} v={soles(s.cuota)} />
       <Fila k="Margen" v={`${s.margen < 0 ? '−' : ''}${soles(Math.abs(s.margen))}`} cls={s.rentable ? 'text-bajo' : 'text-critico'} />
     </> },
@@ -101,7 +102,7 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
       sourceHandle: undefined, style: { stroke: '#0f766e', strokeWidth: 2 },
     })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [d, reducido])
+  }), [d, reducido, tasa, monto])
 
   return (
     <section aria-label="Cómo llegó CreditPulse a esta recomendación" className="mx-6 mb-6 rounded-xl border border-plugin-borde bg-plugin-panel shadow-card">
@@ -118,7 +119,7 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
       {abierto && (
         <div className="border-t border-plugin-esqueleto">
           <ol className="sr-only">{resumen.map((r) => <li key={r}>{r}</li>)}</ol>
-          <div role="group" aria-label="Diagrama del flujo: datos del Core, modelo, factores, acción, oferta y guion" className="h-[320px] bg-plugin-fondo">
+          <div role="group" aria-label="Diagrama del flujo: datos del Core, modelo, factores, acción, oferta y guion" className="h-[360px] bg-plugin-fondo">
             <ReactFlow key={c.id} nodes={rfNodos} edges={rfAristas} nodeTypes={tipos} fitView fitViewOptions={{ padding: 0.1 }} minZoom={0.2}
               style={{ background: 'transparent' }}
               nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} zoomOnScroll={false} panOnDrag>
