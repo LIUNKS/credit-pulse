@@ -28,14 +28,16 @@ export default function Campana() {
   const q = useCampana({ capacidad: debounced, motivo, offset, limit: POR_PAGINA })
 
   return (
-    <div className="flex flex-col gap-4 bg-plugin-fondo px-6 pb-7 pt-5 text-plugin-texto">
-      <div className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-col gap-6 bg-plugin-fondo px-8 pb-10 pt-7 text-plugin-texto">
+      <div className="flex flex-wrap items-center gap-4">
         <div>
           <Overline>Jefe comercial</Overline>
           <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
         </div>
-        {/* TODO: reponer ilustración campana-hero cuando se regeneren los assets */}
-        <span className="ml-auto" />
+        <img src="/assets/ilustraciones/campana-hero.webp" alt="" aria-hidden="true" loading="lazy"
+          className="ml-auto mr-4 hidden h-32 w-auto lg:block [filter:drop-shadow(0_0_28px_rgba(45,212,191,.25))]" />
+        {/* sin imagen en pantallas chicas: el botón sigue a la derecha */}
+        <span className="ml-auto lg:hidden" />
         <a href={urlCampanaCsv({ capacidad: debounced, motivo })} download
           className="flex min-h-11 items-center gap-2 rounded-md bg-plugin-acento px-[18px] text-sm font-semibold text-white hover:bg-plugin-acento-hover">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -49,9 +51,9 @@ export default function Campana() {
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
-        <div className={`flex flex-col gap-4 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
+        <div className={`flex flex-col gap-6 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
           <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
-          <div className="flex flex-wrap items-stretch gap-4">
+          <div className="flex flex-wrap items-stretch gap-6">
             <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
             <TablaTop top={q.data.top} offset={offset} onOffset={setOffset} />
           </div>
