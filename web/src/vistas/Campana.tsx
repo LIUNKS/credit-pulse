@@ -9,23 +9,22 @@ import { SUPUESTOS } from '../supuestos'
 import { Comparativa } from './campana/Comparativa'
 import { Controles, type SupuestosUI } from './campana/Controles'
 import { Kpis } from './campana/Kpis'
-import { POR_PAGINA, TablaTop } from './campana/TablaTop'
+import { TablaTop } from './campana/TablaTop'
 
 export default function Campana() {
   const [capacidad, setCapacidad] = useState(5000)
   const [debounced, setDebounced] = useState(5000)
   const [motivo, setMotivo] = useState<Motivo | null>(null)
-  const [offset, setOffset] = useState(0)
   const [supuestos, setSupuestos] = useState<SupuestosUI>({
     tasaConversion: SUPUESTOS.tasaConversion, costoPorContacto: SUPUESTOS.costoPorContacto, margenNeto: SUPUESTOS.margenNeto,
   })
 
   useEffect(() => {
-    const t = setTimeout(() => { setDebounced(capacidad); setOffset(0) }, 250)
+    const t = setTimeout(() => { setDebounced(capacidad) }, 250)
     return () => clearTimeout(t)
   }, [capacidad])
 
-  const q = useCampana({ capacidad: debounced, motivo, offset, limit: POR_PAGINA })
+  const q = useCampana({ capacidad: debounced, motivo, limit: 1 })
 
   return (
     <div className="flex flex-col gap-6 bg-plugin-fondo px-8 pb-10 pt-7 text-plugin-texto">
@@ -47,7 +46,7 @@ export default function Campana() {
         </a>
       </div>
       <Controles capacidad={capacidad} onCapacidad={setCapacidad} motivo={motivo}
-        onMotivo={(m) => { setMotivo(m); setOffset(0) }} supuestos={supuestos} onSupuestos={setSupuestos} />
+        onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} />
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
@@ -55,7 +54,7 @@ export default function Campana() {
           <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
           <div className="flex flex-wrap items-stretch gap-6">
             <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
-            <TablaTop top={q.data.top} offset={offset} onOffset={setOffset} />
+            <TablaTop capacidad={debounced} motivo={motivo} />
           </div>
         </div>
       )}

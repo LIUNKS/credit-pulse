@@ -14,6 +14,9 @@ export const useDestacados = () => useQuery({ queryKey: ['destacados'], queryFn:
 export const useCampana = (p: ParamsCampana) =>
   useQuery({ queryKey: ['campana', p], queryFn: () => api.campana(p), placeholderData: keepPreviousData })
 
+export const useListaCampana = (p: Pick<ParamsCampana, 'capacidad' | 'motivo'>) =>
+  useQuery({ queryKey: ['campana-csv', p], queryFn: () => api.campanaCsv(p), placeholderData: keepPreviousData })
+
 export const useGobernanza = () => useQuery({ queryKey: ['gobernanza'], queryFn: api.gobernanza })
 
 export const useCarga = (jobId: string | null) =>

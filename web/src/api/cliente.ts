@@ -1,6 +1,7 @@
 import type {
   Campana, Carga, ClienteDetalle, ClienteResumen, Destacado, Estado, Gobernanza, Motivo, Nivel, Pagina,
 } from './tipos'
+import { parseCsv } from '../lib/listaCampana'
 
 const BASE = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000') + '/api'
 
@@ -68,6 +69,12 @@ export const api = {
   cliente: (id: string) => pedir<ClienteDetalle>(`/clientes/${encodeURIComponent(id)}`),
   destacados: () => pedir<Destacado[]>('/destacados'),
   campana: (p: ParamsCampana) => pedir<Campana>('/campana' + qs({ limit: 50, ...p })),
+  campanaCsv: async (p: Pick<ParamsCampana, 'capacidad' | 'motivo'>) => {
+    let r: Response
+    try { r = await fetch(urlCampanaCsv(p)) } catch { throw new ErrorApi(0, 'No se pudo conectar con la API') }
+    if (!r.ok) throw new ErrorApi(r.status, `Error ${r.status}`)
+    return parseCsv(await r.text())
+  },
   gobernanza: () => pedir<Gobernanza>('/gobernanza'),
   cargar: (file: File) => {
     const fd = new FormData()
