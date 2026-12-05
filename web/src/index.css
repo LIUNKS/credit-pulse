@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Core (sistema legado, grises) */
+  --color-core-fondo: #d9d9d6;
+  --color-core-panel: #ececea;
+  --color-core-borde: #9a9a96;
+  --color-core-titulo: #4a4a48;
+  --color-core-texto: #222221;
+  --color-core-etiqueta: #66665f;
+
+  /* Plug-in (moderno, navy / teal) */
+  --color-plugin-primario: #0b2545;
+  --color-plugin-acento: #13c4a3;
+  --color-plugin-fondo: #f4f7fa;
+  --color-plugin-panel: #ffffff;
+  --color-plugin-borde: #d5dde6;
+  --color-plugin-texto: #14213d;
+  --color-plugin-suave: #5b6b80;
+
+  /* Semáforo */
+  --color-critico: #d62839;
+  --color-alto: #f77f00;
+  --color-medio: #f2b705;
+  --color-bajo: #2a9d5c;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font-sans); }
