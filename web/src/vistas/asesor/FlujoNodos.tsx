@@ -120,8 +120,9 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
           <ol className="sr-only">{resumen.map((r) => <li key={r}>{r}</li>)}</ol>
           <div role="group" aria-label="Diagrama del flujo: datos del Core, modelo, factores, acción, oferta y guion" className="h-[320px] bg-plugin-fondo">
             <ReactFlow key={c.id} nodes={rfNodos} edges={rfAristas} nodeTypes={tipos} fitView fitViewOptions={{ padding: 0.1 }} minZoom={0.2}
+              colorMode="light" style={{ background: 'transparent' }}
               nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} zoomOnScroll={false} panOnDrag>
-              <Background variant={BackgroundVariant.Dots} color="#b9c7c9" gap={18} />
+              <Background variant={BackgroundVariant.Dots} color="#b9c7c9" bgColor="transparent" gap={18} />
               <Controls showInteractive={false} />
             </ReactFlow>
           </div>
