@@ -61,7 +61,7 @@ export const handlers = [
   http.get('*/api/campana', ({ request }) => {
     const u = new URL(request.url).searchParams
     const capacidad = num(u.get('capacidad'), 5000)
-    if (capacidad < 1000 || capacidad > 20000) return err(422, 'La capacidad debe estar entre 1000 y 20000')
+    if (capacidad < 1 || capacidad > 100000) return err(422, 'La capacidad debe estar entre 1 y 100000')
     const motivo = (u.get('motivo') || null) as Motivo | null
     const { res, v9 } = calcCampana(capacidad, motivo)
     return HttpResponse.json<Campana>({

@@ -147,7 +147,7 @@ interface Carga {
 | `GET /api/clientes?q=&motivo=&nivel=&solo_alerta=&offset=0&limit=50` | `Pagina<ClienteResumen>`, ordenado por `p_v9` desc. `q` = prefijo de `ID_REGISTRO` |
 | `GET /api/clientes/{id}` | `ClienteDetalle` (404 si no existe) |
 | `GET /api/destacados` | `Destacado[]` (3–4 casos estrella que eliges con el Integrante 3) |
-| `GET /api/campana?capacidad=5000&motivo=&offset=0&limit=50` | `Campana`. `capacidad` entre 1000 y 20000 |
+| `GET /api/campana?capacidad=5000&motivo=&offset=0&limit=50` | `Campana`. `capacidad` entre 1 y 100000 (límite de la API); el front usa 1..total de clientes (`/api/estado.filas`) |
 | `GET /api/campana.csv?capacidad=&motivo=` | CSV: `ID_REGISTRO,p_v9,nivel,motivo,ticket_estimado` |
 | `GET /api/gobernanza` | `Gobernanza` |
 | `POST /api/cargar` (multipart, campo `archivo`) | `{ "job_id": string }`; valida, revisa drift y puntúa en segundo plano |

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { urlCampanaCsv } from '../api/cliente'
-import { useCampana } from '../api/hooks'
+import { useCampana, useEstado } from '../api/hooks'
 import type { Motivo } from '../api/tipos'
 import { Aviso } from '../componentes/Aviso'
 import { Cargando } from '../componentes/Cargando'
@@ -19,10 +19,15 @@ export default function Campana() {
     tasaConversion: SUPUESTOS.tasaConversion, costoPorContacto: SUPUESTOS.costoPorContacto, margenNeto: SUPUESTOS.margenNeto,
   })
 
+  // ponytail: la API acepta capacidad 1..100000; el tope real es el total de clientes del dataset.
+  const total = Math.min(useEstado().data?.filas ?? 20000, 100000)
+  const minimo = Math.min(1000, total)
+  const cap = Math.min(capacidad, total) // si el dataset se achica (nuevo CSV), no pasamos del total
+
   useEffect(() => {
-    const t = setTimeout(() => { setDebounced(capacidad) }, 250)
+    const t = setTimeout(() => { setDebounced(cap) }, 250)
     return () => clearTimeout(t)
-  }, [capacidad])
+  }, [cap])
 
   const q = useCampana({ capacidad: debounced, motivo, limit: 1 })
 
@@ -45,7 +50,7 @@ export default function Campana() {
           Descargar lista para CRM
         </a>
       </div>
-      <Controles capacidad={capacidad} onCapacidad={setCapacidad} motivo={motivo}
+      <Controles capacidad={cap} total={total} minimo={minimo} onCapacidad={setCapacidad} motivo={motivo}
         onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} />
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
