@@ -44,8 +44,8 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
     ;(e.currentTarget.children[n] as HTMLElement).focus()
   }
   return (
-    <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col overflow-hidden rounded-xl border border-plugin-borde border-t-4 border-t-core-titulo bg-plugin-panel text-sm shadow-card">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+    <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col overflow-hidden rounded-xl border border-plugin-borde bg-plugin-panel text-sm shadow-card">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-plugin-borde bg-core-titulo/5 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
           <div>
