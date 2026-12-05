@@ -50,7 +50,7 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
           <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
           <div>
             <div className="flex items-center gap-1.5">
-              <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px] rounded-sm object-cover object-left" />
+              <img src="/assets/logo-banco-andino.webp" alt="" className="h-7 w-7" />
               <span className="text-xs font-bold tracking-[0.06em] text-core-titulo">BANCO ANDINO</span>
             </div>
             <div className="text-[13px] text-plugin-suave">SISCORE · Consulta de cliente</div>
