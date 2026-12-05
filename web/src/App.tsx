@@ -18,24 +18,34 @@ export default function App() {
   const e = estado.data
   return (
     <div className="flex min-h-screen flex-col bg-plugin-fondo text-plugin-texto">
-      <header className="flex items-center gap-4 bg-plugin-primario px-5 py-2 text-white">
-        <img src="/logo.svg" alt="" className="h-7 w-7" />
-        <span className="text-lg font-semibold">CreditPulse</span>
-        <nav className="ml-6 flex gap-1">
+      <header className="flex min-h-[52px] flex-wrap items-stretch gap-7 bg-plugin-primario px-5 text-white">
+        <div className="flex items-center gap-2.5">
+          <img src="/assets/logo-creditpulse-icon.svg" alt="" className="h-7 w-7" />
+          <span className="font-display text-[19px] font-bold tracking-[-0.01em]">
+            Credit<span className="text-plugin-acento-claro">Pulse</span>
+          </span>
+          <span className="rounded-sm bg-plugin-lima px-1.5 py-0.5 font-mono text-[11px] font-medium text-plugin-primario">v9</span>
+        </div>
+        <nav aria-label="Vistas" className="flex items-stretch gap-1">
           {TABS.map((t) => (
             <a
               key={t.ruta}
               href={`#${t.ruta}`}
               aria-current={ruta === t.ruta ? 'page' : undefined}
-              className={`rounded px-3 py-1 text-sm ${ruta === t.ruta ? 'bg-plugin-acento text-plugin-primario font-semibold' : 'hover:bg-white/10'}`}
+              className={`flex items-center border-y-[3px] border-t-transparent px-3.5 text-sm no-underline ${ruta === t.ruta ? 'border-b-plugin-lima font-semibold text-white' : 'border-b-transparent font-medium text-plugin-nav hover:text-white'}`}
             >
               {t.texto}
             </a>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3 text-xs">
-          {e?.motor === 'mock' && <span className="rounded bg-medio px-2 py-0.5 font-semibold text-plugin-primario">MOCK</span>}
-          {e && <span>{e.dataset} · {num(e.filas)} filas · corte {e.fecha_corte}</span>}
+        <div className="ml-auto flex items-center gap-3">
+          {e?.motor === 'mock' && <span className="rounded-sm bg-medio px-2 py-0.5 text-xs font-bold text-medio-texto">MOCK</span>}
+          {e && (
+            <div className="flex items-center gap-2 rounded-md border border-plugin-ink-linea px-2.5 py-1.5 font-mono text-xs text-plugin-sobre-ink">
+              <span className="h-2 w-2 rounded-full bg-plugin-lima" />
+              {e.dataset} · {num(e.filas)} filas · corte {e.fecha_corte}
+            </div>
+          )}
         </div>
       </header>
       {estado.error && <Aviso mensaje={estado.error.message} onReintentar={() => estado.refetch()} />}

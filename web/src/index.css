@@ -1,32 +1,66 @@
 @import "tailwindcss";
 
+/* Tokens del diseño v9 (design/mockups/Tokens.dc.html). Ver design/TOKENS.md */
 @theme {
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-core: "Arimo", Arial, sans-serif;
+  --font-core-mono: "Cousine", "Courier New", monospace;
 
-  /* Core (sistema legado, grises) */
-  --color-core-fondo: #d9d9d6;
-  --color-core-panel: #ececea;
-  --color-core-borde: #9a9a96;
-  --color-core-titulo: #4a4a48;
-  --color-core-texto: #222221;
-  --color-core-etiqueta: #66665f;
+  /* Core Banco Andino (ciruela + beige, estilo 2000) */
+  --color-core-fondo: #d4d0c8;
+  --color-core-panel: #ece9d8;
+  --color-core-borde: #9c9789;
+  --color-core-titulo: #4b2142;
+  --color-core-texto: #1a1a1a;
+  --color-core-etiqueta: #4a463c;
+  --color-core-ciruela2: #6b3360;
+  --color-core-sombra: #7e7a6e;
 
-  /* Plug-in (moderno, navy / teal) */
-  --color-plugin-primario: #0b2545;
-  --color-plugin-acento: #13c4a3;
-  --color-plugin-fondo: #f4f7fa;
+  /* Plug-in CreditPulse (ink + teal, lima solo como pulso) */
+  --color-plugin-primario: #0b1a1e; /* ink */
+  --color-plugin-ink2: #13282e;
+  --color-plugin-acento: #0f766e; /* teal 700 */
+  --color-plugin-acento-hover: #0b5953;
+  --color-plugin-acento-claro: #5eead4; /* texto sobre ink */
+  --color-plugin-tinte: #e6f4f2;
+  --color-plugin-lima: #b6f03c; /* solo sobre ink */
+  --color-plugin-fondo: #f4f6f6;
   --color-plugin-panel: #ffffff;
-  --color-plugin-borde: #d5dde6;
-  --color-plugin-texto: #14213d;
-  --color-plugin-suave: #5b6b80;
+  --color-plugin-borde: #d9e1e2;
+  --color-plugin-input: #c3ced0;
+  --color-plugin-texto: #0b1a1e;
+  --color-plugin-suave: #4b5e63; /* muted */
+  --color-plugin-ink-linea: #2a444b;
+  --color-plugin-sobre-ink: #d5e2e4;
+  --color-plugin-nav: #a9bcc0;
+  --color-plugin-esqueleto: #e4eaeb;
+  --color-plugin-esqueleto2: #edf1f2;
+  --color-plugin-grafico1: #b9c7c9;
+  --color-plugin-grafico2: #5e7a80;
 
-  /* Semáforo */
-  --color-critico: #d62839;
-  --color-alto: #f77f00;
-  --color-medio: #f2b705;
-  --color-bajo: #2a9d5c;
+  /* Semáforo (AA) + tintes */
+  --color-critico: #b42318;
+  --color-critico-tinte: #fee4e2;
+  --color-alto: #c2540a;
+  --color-alto-tinte: #fdead7;
+  --color-medio: #f2c230;
+  --color-medio-tinte: #fef7c3;
+  --color-medio-texto: #3a2a00;
+  --color-bajo: #067647;
+  --color-bajo-tinte: #dcfae6;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --shadow-sm: 0 1px 2px rgb(11 26 30 / 0.06);
+  --shadow-card: 0 1px 2px rgb(11 26 30 / 0.06), 0 8px 24px rgb(11 26 30 / 0.06);
+  --shadow-hero: 0 8px 24px rgb(15 118 110 / 0.14);
+  --shadow-bevel: inset 1px 1px 0 #fff, inset -1px -1px 0 #7e7a6e;
 }
 
 html, body, #root { height: 100%; }
-body { margin: 0; font-family: var(--font-sans); }
+body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
