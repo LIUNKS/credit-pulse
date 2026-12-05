@@ -40,6 +40,8 @@ export interface FichaCore {
   calificacion_rcc: string
   peor_atraso_rcc: number
   ingreso: number | null
+  ingreso_anterior?: number | null
+  cambio_ingreso?: number | null
   deuda_otras_entidades: number
   uso_tarjetas_rcc: number
   entidades_tarjeta: number

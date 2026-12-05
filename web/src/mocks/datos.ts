@@ -56,7 +56,10 @@ function generar(): Fila[] {
       avance_cuotas: r2(0.2 + rnd() * 0.7),
       calificacion_rcc: rnd() < 0.9 ? '0.NORMAL' : rnd() < 0.6 ? '1.CPP' : '2.DEFICIENTE',
       peor_atraso_rcc: rnd() < 0.8 ? 0 : Math.round(rnd() * 45),
-      ingreso, deuda_otras_entidades: otras, uso_tarjetas_rcc: usoTarj, entidades_tarjeta: tarjetas,
+      ingreso,
+      ingreso_anterior: alerta ? 3200 : ingreso != null ? ingreso : null,
+      cambio_ingreso: alerta ? -3200 : ingreso != null ? 0 : null,
+      deuda_otras_entidades: otras, uso_tarjetas_rcc: usoTarj, entidades_tarjeta: tarjetas,
       sow_ent: sow, participacion_cmac: cmac, antiguedad_sf: Math.round(12 + rnd() * 120),
       edad, genero: rnd() < 0.52 ? 'F' : 'M',
     }

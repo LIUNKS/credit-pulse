@@ -10,12 +10,16 @@ const calif = (v: string) => {
 
 export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void; onRefrescar: () => void }) {
   const [tab, setTab] = useState(0)
+  const deltaIng = c.ingreso != null && c.cambio_ingreso != null && c.cambio_ingreso !== 0
+    ? ` (${c.cambio_ingreso > 0 ? '+' : '−'}${soles(Math.abs(c.cambio_ingreso))})`
+    : ''
   const grupos: { t: string; filas: [string, string][] }[] = [
     { t: 'Datos generales', filas: [
       ['Código de cliente', c.id],
       ['Fecha de corte', c.fecha_corte],
       ['Edad / género', `${num(c.edad)} / ${c.genero ?? '—'}`],
-      ['Ingreso declarado', soles(c.ingreso)],
+      ['Ingreso declarado', `${soles(c.ingreso)}${deltaIng}`],
+      ['Ingreso mes anterior', soles(c.ingreso_anterior ?? null)],
       ['Tiempo en el sistema financiero (meses)', num(c.antiguedad_sf)],
     ] },
     { t: 'Créditos', filas: [
