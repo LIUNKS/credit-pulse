@@ -21,13 +21,15 @@ interface Props {
   onSupuestos: (s: SupuestosUI) => void
   /** contactos reales cuando hay menos clientes que la capacidad pedida */
   limitadoA?: number | null
+  /** llamadas necesarias para captar cada fracción de los créditos esperados; n = tamaño de la lista */
+  captura?: { puntos: { fraccion: number; llamadas: number }[]; n: number } | null
 }
 
 const campo = 'h-10 w-full rounded-md border border-plugin-input bg-white px-2.5 text-sm text-plugin-texto'
 const ayuda = 'text-[11px] leading-snug text-plugin-suave'
 const etq = 'text-[13px] font-medium text-plugin-suave'
 
-export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMotivo, supuestos, onSupuestos, limitadoA }: Props) {
+export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMotivo, supuestos, onSupuestos, limitadoA, captura }: Props) {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-4">
       <div className="min-w-0 sm:col-span-2">
@@ -47,6 +49,18 @@ export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMot
             Todos ({total.toLocaleString('en-US')})
           </button>
         </div>
+        {captura && captura.puntos.length === 2 && (
+          <p className={`mt-1 ${ayuda}`}>
+            {captura.puntos.map((p, i) => (
+              <span key={p.fraccion}>
+                {i === 0 ? 'Con ' : '; con '}{num(p.llamadas)} llamadas ({Math.round((p.llamadas / captura.n) * 100)}% de la cartera) captas el {Math.round(p.fraccion * 100)}% de los créditos esperados
+                {' '}<button type="button" onClick={() => onCapacidad(Math.min(total, Math.max(minimo, p.llamadas)))}
+                  className="rounded border border-plugin-input px-1.5 font-semibold text-plugin-texto hover:bg-white">Usar {Math.round(p.fraccion * 100)}%</button>
+              </span>
+            ))}
+            . Después de eso, cada llamada rinde menos.
+          </p>
+        )}
         {limitadoA != null && <p className={`mt-1 ${ayuda}`}>Solo hay {num(limitadoA)} clientes con este motivo: se contactan esos.</p>}
       </div>
       <div className="flex flex-col gap-1.5">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filtrarOrdenar, parseCsv, resumirNiveles } from './listaCampana'
+import { filtrarOrdenar, parseCsv, puntosCaptura, resumirNiveles } from './listaCampana'
 
 const csv = `ID_REGISTRO,p_v9,nivel,motivo,ticket_estimado
 DL1,0.93,CRITICO,RETENCION_URGENTE,7600
@@ -21,5 +21,10 @@ describe('listaCampana', () => {
   })
   it('ordena por monto', () => {
     expect(filtrarOrdenar(filas, [], 'todos', 'monto').map((f) => f.id)).toEqual(['DL2', 'DL1', 'DL3'])
+  })
+  it('puntos de captura 50% y 80%', () => {
+    // suma 1.9: 50% -> 0.95 (2 llamadas: 1.4); 80% -> 1.52 (4 llamadas: 1.6)
+    expect(puntosCaptura([0.1, 0.1, 0.9, 0.1, 0.5, 0.1, 0.1])).toEqual([{ fraccion: 0.5, llamadas: 2 }, { fraccion: 0.8, llamadas: 4 }])
+    expect(puntosCaptura([])).toEqual([])
   })
 })

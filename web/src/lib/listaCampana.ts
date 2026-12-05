@@ -34,3 +34,17 @@ export function filtrarOrdenar(filas: FilaLista[], niveles: Nivel[], rango: Rang
   const out = filas.filter((f) => (niveles.length === 0 || niveles.includes(f.nivel)) && enRango(f.monto, rango))
   return out.sort(orden === 'monto' ? (a, b) => b.monto - a.monto || b.prob - a.prob : (a, b) => b.prob - a.prob)
 }
+
+/** Llamadas mínimas (en orden de prob desc) para captar cada fracción de los créditos esperados (suma de prob). */
+export function puntosCaptura(probs: number[], fracciones = [0.5, 0.8]): { fraccion: number; llamadas: number }[] {
+  if (probs.length === 0) return []
+  const orden = [...probs].sort((a, b) => b - a)
+  const meta = orden.reduce((s, p) => s + p, 0)
+  return fracciones.map((fraccion) => {
+    let acum = 0
+    let llamadas = 0
+    // epsilon: evita que el error de coma flotante pida una llamada de más
+    while (llamadas < orden.length && acum < fraccion * meta - 1e-9) acum += orden[llamadas++]
+    return { fraccion, llamadas }
+  })
+}

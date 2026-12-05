@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { urlCampanaCsv } from '../api/cliente'
-import { useCampana, useEstado } from '../api/hooks'
+import { useCampana, useEstado, useListaCampana } from '../api/hooks'
 import type { Motivo } from '../api/tipos'
 import { Aviso } from '../componentes/Aviso'
 import { Cargando } from '../componentes/Cargando'
+import { puntosCaptura } from '../lib/listaCampana'
 import { Overline } from '../componentes/ui'
 import { SUPUESTOS } from '../supuestos'
 import { Comparativa } from './campana/Comparativa'
@@ -29,6 +30,13 @@ export default function Campana() {
     const t = setTimeout(() => { setDebounced(cap) }, 250)
     return () => clearTimeout(t)
   }, [cap])
+
+  // lista completa del motivo (misma key que TablaTop si cap == total; si no, react-query la trae una vez)
+  const lista = useListaCampana({ capacidad: total, motivo })
+  const captura = useMemo(
+    () => (lista.data ? { puntos: puntosCaptura(lista.data.map((f) => f.prob)), n: lista.data.length } : null),
+    [lista.data],
+  )
 
   const q = useCampana({ capacidad: debounced, motivo, limit: 1 })
 
@@ -59,7 +67,7 @@ export default function Campana() {
         </a>
       </div>
       <Controles capacidad={cap} total={total} minimo={minimo} onCapacidad={setCapacidad} motivo={motivo}
-        onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} limitadoA={limitado ? efectivo : null} />
+        onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} limitadoA={limitado ? efectivo : null} captura={captura} />
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
