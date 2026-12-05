@@ -1,23 +1,27 @@
+import type { ReactNode } from 'react'
 import type { ResultadoModelo } from '../../api/tipos'
+import { Contar } from '../../componentes/Contar'
 import { aplicarSupuestos } from '../../lib/campana'
 import { num, soles } from '../../lib/formato'
 import type { SupuestosUI } from './Controles'
 
 const NOMBRE = { aleatorio: 'Llamar al azar', v1: 'Versión inicial', v9: 'Versión final' } as const
 const miles = (n: number) => n.toLocaleString('en-US')
+const mas = (n: number) => (n === 1 ? '1 crédito más' : `${miles(n)} créditos más`)
+const solesN = (n: number) => soles(n)
+const numN = (n: number) => num(n)
 
 export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultados: ResultadoModelo[]; contactos: number; casiToda: boolean; supuestos: SupuestosUI }) {
   const A = Object.fromEntries(resultados.map((r) => [r.modelo, aplicarSupuestos(r, contactos, supuestos)]))
   const v9 = A.v9, v1 = A.v1, al = A.aleatorio
   const pc = Math.round(supuestos.tasaConversion * 100)
   const mg = Math.round(supuestos.margenNeto * 1000) / 10
-  const mas = (n: number) => (n === 1 ? '1 crédito más' : `${miles(n)} créditos más`)
-  const filas = (a: NonNullable<typeof v9>) => [
-    ['Clientes que tomarán un crédito', num(Math.round(a.clientes)), `De las ${miles(contactos)} personas contactadas, cuántas sacarán un crédito nuevo el próximo mes en cualquier banco o caja. Suma de las probabilidades.`],
-    ['Créditos que ganamos con la llamada', miles(a.creditosGanados), `Clientes que tomarán un crédito × ${pc}% (supuesto): los que lo toman con nosotros en vez de la competencia.`],
-    ['Monto colocado', soles(a.montoColocado), `Soles en juego de esos clientes × ${pc}%: lo que desembolsaríamos nosotros.`],
-    ['Ingreso por intereses (año 1)', soles(a.ingreso), `Monto colocado × ${mg}% (supuesto): margen neto anual tras costo de fondeo y riesgo.`],
-    ['Costo de la campaña', `− ${soles(a.costo)}`, `${miles(contactos)} contactos × S/ ${supuestos.costoPorContacto} por contacto.`],
+  const filas = (a: NonNullable<typeof v9>): [string, ReactNode, string][] => [
+    ['Clientes que tomarán un crédito', <Contar valor={Math.round(a.clientes)} fmt={numN} />, `De las ${miles(contactos)} personas contactadas, cuántas sacarán un crédito nuevo el próximo mes en cualquier banco o caja. Suma de las probabilidades.`],
+    ['Créditos que ganamos con la llamada', <Contar valor={a.creditosGanados} fmt={miles} />, `Clientes que tomarán un crédito × ${pc}% (supuesto): los que lo toman con nosotros en vez de la competencia.`],
+    ['Monto colocado', <Contar valor={a.montoColocado} fmt={solesN} />, `Soles en juego de esos clientes × ${pc}%: lo que desembolsaríamos nosotros.`],
+    ['Ingreso por intereses (año 1)', <Contar valor={a.ingreso} fmt={solesN} />, `Monto colocado × ${mg}% (supuesto): margen neto anual tras costo de fondeo y riesgo.`],
+    ['Costo de la campaña', <>− <Contar valor={a.costo} fmt={solesN} /></>, `${miles(contactos)} contactos × S/ ${supuestos.costoPorContacto} por contacto.`],
   ]
   return (
     <>
@@ -25,8 +29,8 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
         <div className="rounded-xl bg-plugin-primario px-[26px] py-5 text-white">
           <p className="max-w-[980px] font-display text-[26px] font-medium leading-tight tracking-[-0.01em]">
             {v9.creditosGanados - v1.creditosGanados > 0 ? (
-              <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - v1.creditosGanados)}</span> que
-              la versión inicial y <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - al.creditosGanados)}</span> que llamar al azar.</>
+              <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold text-plugin-lima"><Contar valor={v9.creditosGanados - v1.creditosGanados} fmt={mas} /></span> que
+              la versión inicial y <span className="font-bold text-plugin-lima"><Contar valor={v9.creditosGanados - al.creditosGanados} fmt={mas} /></span> que llamar al azar.</>
             ) : 'La versión final y la versión inicial rinden igual con esta capacidad.'}
           </p>
           {casiToda && (
@@ -35,7 +39,7 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
             </p>
           )}
           <p className="mt-1.5 text-sm text-white/80">
-            ≈ {soles(v9.neto - v1.neto)} más de ganancia neta estimada en el primer año que con la versión inicial ({soles(v9.neto - al.neto)} más que al azar).
+            ≈ <Contar valor={v9.neto - v1.neto} fmt={solesN} /> más de ganancia neta estimada en el primer año que con la versión inicial ({soles(v9.neto - al.neto)} más que al azar).
           </p>
         </div>
       )}
@@ -64,7 +68,7 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
                 <span className="text-[13px] font-semibold">Ganancia neta estimada{' '}
                   <span role="img" aria-label="Ingreso por intereses menos costo de la campaña." title="Ingreso por intereses menos costo de la campaña." className="cursor-help text-plugin-acento">ⓘ</span>
                 </span>
-                <span className={`font-display font-bold ${esV9 ? 'text-[26px] text-plugin-acento' : 'text-xl'}`}>{soles(a.neto)}</span>
+                <span className={`font-display font-bold ${esV9 ? 'text-[26px] text-plugin-acento' : 'text-xl'}`}>{esV9 ? <span key={Math.round(a.neto)} className="pulso-neto inline-block"><Contar valor={a.neto} fmt={solesN} /></span> : <Contar valor={a.neto} fmt={solesN} />}</span>
               </div>
             </article>
           )

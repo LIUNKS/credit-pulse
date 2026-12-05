@@ -56,3 +56,17 @@ html, body, #root { height: 100%; }
 /* las vistas dejan ver el fondo animado; las tarjetas siguen sólidas */
 main > div { background-color: transparent; }
 body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+
+/* Entrada de vistas: las tarjetas suben y aparecen con escalonado corto */
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .entrar > * > * { animation: entrar 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .entrar > * > :nth-child(2) { animation-delay: 70ms; }
+  .entrar > * > :nth-child(3) { animation-delay: 140ms; }
+  .entrar > * > :nth-child(4) { animation-delay: 210ms; }
+  .entrar > * > :nth-child(n+5) { animation-delay: 280ms; }
+  .pulso-neto { animation: pulso-neto 0.9s ease-out; }
+  .factor-barra { transform-origin: left; animation: barra 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}
+@keyframes pulso-neto { 30% { transform: scale(1.08); text-shadow: 0 0 14px #b6f03c; } }
+@keyframes barra { from { transform: scaleX(0); } }

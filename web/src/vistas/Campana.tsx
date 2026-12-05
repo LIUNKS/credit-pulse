@@ -39,7 +39,7 @@ export default function Campana() {
   const casiToda = efectivo !== null && cartera !== null && efectivo >= 0.9 * cartera
 
   return (
-    <div className="flex flex-col gap-6 bg-plugin-fondo px-8 pb-10 pt-7 text-plugin-texto">
+    <div className="flex flex-col gap-6 px-8 pb-10 pt-7 text-plugin-texto">
       <div className="flex flex-wrap items-center gap-4">
         <div>
           <Overline>Jefe comercial</Overline>

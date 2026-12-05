@@ -51,7 +51,7 @@ export default function App() {
         </div>
       </header>
       {estado.error && <Aviso mensaje={estado.error.message} onReintentar={() => estado.refetch()} />}
-      <main className="flex-1">
+      <main key={ruta} className="entrar flex-1">
         {ruta === 'asesor' && <Asesor />}
         {ruta === 'campana' && <Campana />}
         {ruta === 'riesgos' && <Riesgos />}

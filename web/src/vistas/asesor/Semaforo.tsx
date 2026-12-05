@@ -1,6 +1,9 @@
 import type { Motivo, Nivel, Plugin } from '../../api/tipos'
 import { Overline } from '../../componentes/ui'
+import { Contar } from '../../componentes/Contar'
 import { pct } from '../../lib/formato'
+
+const fmtPct = (n: number) => pct(n)
 
 export const MOTIVO: Record<Motivo, string> = {
   RETENCION_URGENTE: 'Retención urgente',
@@ -25,7 +28,7 @@ export default function Semaforo({ p }: { p: Plugin }) {
         <span className="font-mono text-[11px] text-plugin-suave">Versión inicial: {pct(p.p_v1)}</span>
       </div>
       <div className="mt-0.5 flex items-baseline gap-3" aria-label={`Probabilidad ${pct(p.p_v9)}, nivel ${p.nivel}`}>
-        <span className={`font-display text-[52px] font-bold leading-[1.05] tracking-[-0.03em] tabular-nums ${n.texto}`}>{pct(p.p_v9)}</span>
+        <span className={`font-display text-[52px] font-bold leading-[1.05] tracking-[-0.03em] tabular-nums ${n.texto}`}><Contar valor={p.p_v9} fmt={fmtPct} dur={0.8} desde0 /> </span>
         <span className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-[0.06em] ${n.pastilla}`}>{p.nivel === 'CRITICO' ? 'CRÍTICO' : p.nivel}</span>
       </div>
       <div className="relative mb-1 mt-2" aria-hidden="true">
@@ -33,7 +36,7 @@ export default function Semaforo({ p }: { p: Plugin }) {
           <span className="w-1/4 bg-bajo" /><span className="w-1/4 bg-medio" /><span className="w-1/5 bg-alto" /><span className="w-[30%] bg-critico" />
         </div>
         <span className="absolute -top-[3px] h-3.5 w-0.5 bg-plugin-suave" style={{ left: `${Math.min(p.p_v1, 1) * 100}%` }} />
-        <span className="absolute -top-0.5 -ml-1.5 h-3 w-3 rounded-full border-[3px] border-plugin-primario bg-white" style={{ left: `${Math.min(p.p_v9, 1) * 100}%` }} />
+        <span className="absolute -top-0.5 -ml-1.5 h-3 w-3 rounded-full transition-[left] duration-[800ms] ease-out starting:left-0 motion-reduce:transition-none border-[3px] border-plugin-primario bg-white" style={{ left: `${Math.min(p.p_v9, 1) * 100}%` }} />
       </div>
       <div className="flex justify-between font-mono text-[10px] text-plugin-suave" aria-hidden="true"><span>BAJO</span><span>MEDIO</span><span>ALTO</span><span>CRÍTICO</span></div>
       {p.alerta_roja && (

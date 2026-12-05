@@ -27,7 +27,7 @@ export default function Buscador({ actual, onElegir, inputRef }: { actual: strin
     }
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-plugin-borde bg-white px-4 py-2.5">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 relative z-10 border-b border-plugin-borde bg-white/60 px-4 py-2.5 backdrop-blur-md">
       <form
         className="relative flex items-center gap-2"
         onSubmit={(e) => { e.preventDefault(); if (lista && items[sel]) elegir(items[sel].id); else if (q.trim()) elegir(q) }}
