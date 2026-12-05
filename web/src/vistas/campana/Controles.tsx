@@ -50,16 +50,24 @@ export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMot
           </button>
         </div>
         {captura && captura.puntos.length === 2 && (
-          <p className={`mt-1 ${ayuda}`}>
-            {captura.puntos.map((p, i) => (
-              <span key={p.fraccion}>
-                {i === 0 ? 'Con ' : '; con '}{num(p.llamadas)} llamadas ({Math.round((p.llamadas / captura.n) * 100)}% de la cartera) captas el {Math.round(p.fraccion * 100)}% de los créditos esperados
-                {' '}<button type="button" onClick={() => onCapacidad(Math.min(total, Math.max(minimo, p.llamadas)))}
-                  className="rounded border border-plugin-input px-1.5 font-semibold text-plugin-texto hover:bg-white">Usar {Math.round(p.fraccion * 100)}%</button>
-              </span>
-            ))}
-            . Después de eso, cada llamada rinde menos.
-          </p>
+          <div className="mt-3">
+            <p className={ayuda}>¿Cuántas llamadas necesitas? Clic para usar:</p>
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
+              {captura.puntos.map((p) => {
+                const activo = capacidad === Math.min(total, Math.max(minimo, p.llamadas))
+                return (
+                  <button key={p.fraccion} type="button" aria-pressed={activo}
+                    onClick={() => onCapacidad(Math.min(total, Math.max(minimo, p.llamadas)))}
+                    className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-plugin-acento ${activo ? 'border-plugin-acento bg-plugin-tinte' : 'border-plugin-borde bg-white hover:bg-plugin-tinte'}`}>
+                    <span className="block text-xs text-plugin-suave">{p.fraccion === 0.5 ? 'La mitad' : `El ${Math.round(p.fraccion * 100)}%`} de los créditos</span>
+                    <span className="block font-mono text-sm font-semibold text-plugin-texto">{num(p.llamadas)} llamadas</span>
+                    <span className="block text-xs text-plugin-suave">{Math.round((p.llamadas / captura.n) * 100)}% de la cartera</span>
+                  </button>
+                )
+              })}
+            </div>
+            <p className={`mt-1.5 ${ayuda}`}>Llamando primero a los de mayor probabilidad. Más allá del 80%, cada llamada rinde menos.</p>
+          </div>
         )}
         {limitadoA != null && <p className={`mt-1 ${ayuda}`}>Solo hay {num(limitadoA)} clientes con este motivo: se contactan esos.</p>}
       </div>
