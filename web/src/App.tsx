@@ -1,4 +1,5 @@
 import { useEstado } from './api/hooks'
+import Fondo from './componentes/Fondo'
 import { Aviso } from './componentes/Aviso'
 import { useHash, type Ruta } from './lib/useHash'
 import { num } from './lib/formato'
@@ -17,7 +18,8 @@ export default function App() {
   const estado = useEstado()
   const e = estado.data
   return (
-    <div className="flex min-h-screen flex-col bg-plugin-fondo text-plugin-texto">
+    <div className="relative isolate flex min-h-screen flex-col bg-plugin-fondo text-plugin-texto">
+      <Fondo />
       <header className="flex min-h-[52px] flex-wrap items-stretch gap-7 bg-plugin-primario px-5 text-white">
         <div className="flex items-center gap-2.5">
           <img src="/assets/logo-creditpulse-icon.svg" alt="" className="h-7 w-7" />

@@ -5,18 +5,9 @@
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-core: "Arimo", Arial, sans-serif;
-  --font-core-mono: "Cousine", "Courier New", monospace;
 
-  /* Core Banco Andino (ciruela + beige, estilo 2000) */
-  --color-core-fondo: #d4d0c8;
-  --color-core-panel: #ece9d8;
-  --color-core-borde: #9c9789;
+  /* Core Banco Andino (ciruela, solo como acento de marca) */
   --color-core-titulo: #4b2142;
-  --color-core-texto: #1a1a1a;
-  --color-core-etiqueta: #4a463c;
-  --color-core-ciruela2: #6b3360;
-  --color-core-sombra: #7e7a6e;
 
   /* Plug-in CreditPulse (ink + teal, lima solo como pulso) */
   --color-plugin-primario: #0b1a1e; /* ink */
@@ -59,8 +50,9 @@
   --shadow-sm: 0 1px 2px rgb(11 26 30 / 0.06);
   --shadow-card: 0 1px 2px rgb(11 26 30 / 0.06), 0 8px 24px rgb(11 26 30 / 0.06);
   --shadow-hero: 0 8px 24px rgb(15 118 110 / 0.14);
-  --shadow-bevel: inset 1px 1px 0 #fff, inset -1px -1px 0 #7e7a6e;
 }
 
 html, body, #root { height: 100%; }
+/* las vistas dejan ver el fondo animado; las tarjetas siguen sólidas */
+main > div { background-color: transparent; }
 body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }

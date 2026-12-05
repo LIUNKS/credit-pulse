@@ -2,19 +2,9 @@ import type { ReactNode } from 'react'
 
 export type Nivel = 'critico' | 'alto' | 'medio' | 'bajo'
 
-/** Superficie blanca del plug-in. `core` = ventana beige con bevel (Banco Andino). */
-export function Card({ children, className = '', core = false }: { children: ReactNode; className?: string; core?: boolean }) {
-  return (
-    <div
-      className={
-        (core
-          ? 'border border-core-borde bg-core-panel font-core text-core-texto shadow-bevel '
-          : 'rounded-xl border border-plugin-borde bg-plugin-panel shadow-card ') + className
-      }
-    >
-      {children}
-    </div>
-  )
+/** Superficie blanca. */
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`rounded-xl border border-plugin-borde bg-plugin-panel shadow-card ${className}`}>{children}</div>
 }
 
 const NIVEL: Record<Nivel, string> = {

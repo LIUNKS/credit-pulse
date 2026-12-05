@@ -45,7 +45,7 @@ export default function Asesor() {
         />
       )}
       <div className="flex flex-wrap items-stretch gap-5 px-6 pb-6 pt-5">
-        {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} onBuscar={() => buscarRef.current?.focus()} onRefrescar={() => void q.refetch()} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
+        {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} onRefrescar={() => void q.refetch()} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
         {!vista ? (
           <Cargando cls="min-w-0 flex-[999_1_560px]" />
         ) : activo ? (

@@ -8,9 +8,7 @@ const calif = (v: string) => {
   return !t ? '—' : t.length <= 3 ? t : t.charAt(0) + t.slice(1).toLowerCase()
 }
 
-const MENUS =[['A', 'rchivo'], ['C', 'onsulta'], ['O', 'peraciones'], ['R', 'eportes']]
-
-export default function FichaCore({ c, cargando, activo, onToggle, onBuscar, onRefrescar }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void; onBuscar: () => void; onRefrescar: () => void }) {
+export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void; onRefrescar: () => void }) {
   const [tab, setTab] = useState(0)
   const grupos: { t: string; filas: [string, string][] }[] = [
     { t: 'Datos generales', filas: [
@@ -45,54 +43,45 @@ export default function FichaCore({ c, cargando, activo, onToggle, onBuscar, onR
     setTab(n)
     ;(e.currentTarget.children[n] as HTMLElement).focus()
   }
-  const FKEYS: [string, string, () => void][] = [['F3', 'Buscar', onBuscar], ['F5', 'Refrescar', onRefrescar]]
   return (
-    <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col border border-core-sombra bg-core-panel font-core text-xs text-core-texto shadow-[inset_1px_1px_0_#fff]">
-      <div className="flex h-7 items-center gap-2 bg-core-titulo px-2 text-white">
-        <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px]" />
-        <span className="font-bold tracking-[0.04em]">BANCO ANDINO</span>
-        <span className="text-[#e3c9dd]">· SISCORE 4.2 · Consulta de Cliente</span>
-        <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="ml-auto h-5 w-5 rounded-full object-cover" />
-        <span className="flex gap-[3px]" aria-hidden="true">
-          <span className="h-3 w-3.5 border border-white bg-core-fondo" />
-          <span className="h-3 w-3.5 border border-white bg-core-fondo" />
-        </span>
-      </div>
-      <div className="flex items-center gap-3.5 border-b border-core-borde bg-core-fondo px-2 py-[3px]">
-        {MENUS.map(([a, b]) => <span key={a} aria-hidden="true"><u>{a}</u>{b}</span>)}
-        <span aria-hidden="true">Ay<u>u</u>da</span>
+    <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col overflow-hidden rounded-xl border border-plugin-borde border-t-4 border-t-core-titulo bg-plugin-panel text-sm shadow-card">
+      <div className="flex items-center gap-3 px-4 py-3">
+        <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5">
+            <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px] rounded-sm object-cover object-left" />
+            <span className="text-xs font-bold tracking-[0.06em] text-core-titulo">BANCO ANDINO</span>
+          </div>
+          <div className="truncate text-[13px] text-plugin-suave">SISCORE · Consulta de cliente · <span className="font-mono">{c.id}</span></div>
+        </div>
+        <button type="button" onClick={onRefrescar} aria-label="Refrescar datos del cliente" title="Refrescar"
+          className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-plugin-input bg-white text-plugin-suave hover:bg-plugin-fondo focus-visible:outline-2 focus-visible:outline-plugin-acento">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+        </button>
         <button type="button" onClick={onToggle} aria-pressed={activo}
-          className={`ml-auto border border-plugin-acento px-2 py-px font-core text-[11px] font-bold focus-visible:outline-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento'}`}>
+          className={`shrink-0 rounded-md border border-plugin-acento px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento hover:bg-plugin-tinte'}`}>
           {activo ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9'}
         </button>
       </div>
-      <div role="tablist" aria-label="Pestañas del Core" onKeyDown={teclas} className="flex gap-0.5 border-b border-core-sombra px-2 pt-1.5">
+      <div role="tablist" aria-label="Pestañas del Core" onKeyDown={teclas} className="flex gap-1 border-b border-plugin-borde px-4">
         {grupos.map(({ t }, i) => (
           <button key={t} type="button" role="tab" id={`core-tab-${i}`} aria-selected={i === tab} aria-controls="core-panel" tabIndex={i === tab ? 0 : -1} onClick={() => setTab(i)}
-            className={`px-2.5 py-1 font-core text-xs focus-visible:outline-2 focus-visible:outline-plugin-acento ${i === tab ? '-mb-px border border-core-sombra border-b-white bg-white font-bold' : 'border border-b-0 border-core-borde bg-core-fondo'}`}>
+            className={`-mb-px border-b-2 px-2.5 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-plugin-acento ${i === tab ? 'border-core-titulo font-semibold text-plugin-texto' : 'border-transparent text-plugin-suave hover:text-plugin-texto'}`}>
             {t}
           </button>
         ))}
-        <span className="ml-auto flex items-center pb-0.5 font-core-mono text-[11px] text-[#3e3a30]">
-          ID {c.id}
-        </span>
       </div>
-      <div id="core-panel" role="tabpanel" aria-labelledby={`core-tab-${tab}`} className={`mx-2 flex-1 overflow-auto border border-t-0 border-core-sombra bg-white ${cargando ? 'opacity-50' : ''}`}>
+      <div id="core-panel" role="tabpanel" aria-labelledby={`core-tab-${tab}`} className={`flex-1 overflow-auto px-4 py-1 ${cargando ? 'opacity-50' : ''}`}>
         <table className="w-full border-collapse">
           <tbody>
             {filas.map(([k, v]) => (
-              <tr key={k}>
-                <th scope="row" className="w-[48%] border-b border-r border-[#e0dccb] bg-[#f1efe4] px-2 py-[3px] text-left font-normal text-[#3e3a30]">{k}</th>
-                <td className="border-b border-[#e0dccb] px-2 py-[3px] text-right font-core-mono">{v}</td>
+              <tr key={k} className="border-b border-plugin-esqueleto last:border-0">
+                <th scope="row" className="w-[55%] py-2 pr-3 text-left font-normal text-plugin-suave">{k}</th>
+                <td className="py-2 text-right font-medium tabular-nums">{v}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="mt-1.5 flex flex-wrap gap-1 border-t border-white bg-core-fondo px-2 py-1.5">
-        {FKEYS.map(([k, t, f]) => (
-          <button key={k} type="button" onClick={f} className="border border-core-sombra bg-core-panel px-1.5 py-0.5 font-core text-[11px] hover:bg-white focus-visible:outline-2 focus-visible:outline-plugin-acento"><b>{k}</b> {t}</button>
-        ))}
       </div>
     </section>
   )
