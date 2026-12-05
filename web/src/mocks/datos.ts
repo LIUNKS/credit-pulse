@@ -39,7 +39,7 @@ function generar(): Fila[] {
     let p9 = Math.min(0.95, 0.01 + Math.pow(rnd(), 2.6) * 0.8 + (alerta ? 0.25 : 0))
     if (forzado >= 0) p9 = [0.78, 0.52, 0.45, 0.41][forzado]
     p9 = Math.round(p9 * 1e4) / 1e4
-    const p1 = Math.round(Math.min(0.95, Math.max(0.005, p9 * 0.65 + rnd() * 0.12)) * 1e4) / 1e4
+    const p1 = Math.round(Math.min(0.95, 0.01 + p9 * 0.3 + Math.pow(rnd(), 2.6) * 0.55) * 1e4) / 1e4
 
     const motivo: Motivo =
       alerta || p9 >= 0.6 ? 'RETENCION_URGENTE'

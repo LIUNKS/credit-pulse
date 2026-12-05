@@ -1,6 +1,6 @@
 import ReactECharts from 'echarts-for-react'
 import type { Gobernanza } from '../../api/tipos'
-import { num, pct } from '../../lib/formato'
+import { num } from '../../lib/formato'
 
 const COLOR = { v9: '#13c4a3', v1: '#5b6b80', aleatorio: '#f77f00' }
 const TXT = '#5b6b80'
@@ -8,11 +8,11 @@ const TXT = '#5b6b80'
 export function Metricas({ g }: { g: Gobernanza }) {
   const opcion = {
     animation: false,
-    grid: { left: 48, right: 12, top: 28, bottom: 32 },
-    tooltip: { trigger: 'axis', valueFormatter: (v: number) => pct(v) },
+    grid: { left: 72, right: 12, top: 28, bottom: 32 },
+    tooltip: { trigger: 'axis', valueFormatter: (v: number) => num(v) },
     legend: { top: 0, textStyle: { color: TXT } },
     xAxis: { type: 'category', name: 'Capacidad', nameLocation: 'middle', nameGap: 22, data: g.lift.map((p) => num(p.capacidad)), axisLabel: { color: TXT } },
-    yAxis: { type: 'value', name: 'Lift', axisLabel: { color: TXT, formatter: (v: number) => pct(v) } },
+    yAxis: { type: 'value', name: 'Desembolsos reales', nameGap: 52, nameLocation: 'middle', axisLabel: { color: TXT, formatter: (v: number) => num(v) } },
     series: (['v9', 'v1', 'aleatorio'] as const).map((k) => ({
       name: k === 'aleatorio' ? 'Aleatorio' : k, type: 'line', smooth: true, symbol: 'none',
       lineStyle: { color: COLOR[k], width: k === 'v9' ? 3 : 2 }, itemStyle: { color: COLOR[k] },

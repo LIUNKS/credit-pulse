@@ -12,10 +12,12 @@ const pagina = (items: ClienteResumen[], offset: number, limit: number) => ({
 })
 const num = (v: string | null, def: number) => (v !== null && v !== '' && !Number.isNaN(+v) ? +v : def)
 
-// Todo se calcula sobre las 500 filas del mock; capacidad > 500 se recorta.
+// Las 500 filas del mock son una muestra de las 68,248 que declara Estado: n se reduce a escala y los totales se reescalan.
+const TOTAL = 68248
+const ESCALA = TOTAL / N_CLIENTES
 function calcCampana(capacidad: number, motivo: Motivo | null): { n: number; res: ResultadoModelo[]; v9: ClienteResumen[] } {
   const base = motivo ? resumenes.filter((c) => c.motivo === motivo) : resumenes
-  const n = Math.min(capacidad, base.length)
+  const n = Math.min(Math.max(1, Math.round((capacidad * N_CLIENTES) / TOTAL)), base.length)
   const suma = (xs: ClienteResumen[]) => ({
     d: xs.reduce((s, c) => s + c.p_v9, 0),
     s: xs.reduce((s, c) => s + c.p_v9 * c.ticket_estimado, 0),
@@ -25,9 +27,9 @@ function calcCampana(capacidad: number, motivo: Motivo | null): { n: number; res
   const todo = suma(base)
   const k = base.length ? n / base.length : 0
   const res: ResultadoModelo[] = [
-    { modelo: 'v9', desembolsos_esperados: suma(v9).d, soles_en_juego: suma(v9).s },
-    { modelo: 'v1', desembolsos_esperados: suma(v1).d, soles_en_juego: suma(v1).s },
-    { modelo: 'aleatorio', desembolsos_esperados: todo.d * k, soles_en_juego: todo.s * k },
+    { modelo: 'v9', desembolsos_esperados: suma(v9).d * ESCALA, soles_en_juego: suma(v9).s * ESCALA },
+    { modelo: 'v1', desembolsos_esperados: suma(v1).d * ESCALA, soles_en_juego: suma(v1).s * ESCALA },
+    { modelo: 'aleatorio', desembolsos_esperados: todo.d * k * ESCALA, soles_en_juego: todo.s * k * ESCALA },
   ]
   return { n, res, v9 }
 }
@@ -36,7 +38,7 @@ const err = (status: number, detail: string) => HttpResponse.json({ detail }, { 
 
 export const handlers = [
   http.get('*/api/estado', () =>
-    HttpResponse.json<Estado>({ dataset, filas: N_CLIENTES, fecha_corte: FECHA_CORTE, motor: 'mock', actualizado })),
+    HttpResponse.json<Estado>({ dataset, filas: TOTAL, fecha_corte: FECHA_CORTE, motor: 'mock', actualizado })),
 
   http.get('*/api/clientes', ({ request }) => {
     const u = new URL(request.url).searchParams

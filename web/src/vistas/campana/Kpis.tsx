@@ -1,15 +1,7 @@
 import type { ResultadoModelo } from '../../api/tipos'
-import { SUPUESTOS } from '../../supuestos'
+import { aplicarSupuestos } from '../../lib/campana'
 import { num, soles } from '../../lib/formato'
 import type { SupuestosUI } from './Controles'
-
-// Envuelve la lógica de lib/campana con supuestos editables (aplicarSupuestos usa los fijos).
-export const conSupuestos = (r: ResultadoModelo, capacidad: number, s: SupuestosUI) => {
-  const creditos = r.desembolsos_esperados * s.tasaConversion
-  const sol = r.soles_en_juego * s.tasaConversion
-  const costo = capacidad * s.costoPorContacto
-  return { creditos, soles: sol, costo, neto: sol * SUPUESTOS.margenNeto - costo }
-}
 
 const NOMBRE = { aleatorio: 'Sin modelo (aleatorio)', v1: 'Baseline v1', v9: 'Modelo v9' } as const
 const signo = (n: number) => (n >= 0 ? '+' : '−')
@@ -23,15 +15,17 @@ export function Kpis({ resultados, capacidad, supuestos }: { resultados: Resulta
     <div className="space-y-2">
       {d1 && (
         <p className="rounded bg-plugin-primario px-4 py-2 text-lg font-semibold text-white">
-          v9 gana <span className="text-plugin-acento">{num(Math.abs(d1.c))} créditos</span> y{' '}
-          <span className="text-plugin-acento">{soles(Math.abs(d1.s))}</span> {d1.c >= 0 ? 'más' : 'menos'} que v1 con la misma capacidad ({capacidad.toLocaleString('en-US')} contactos).
+          {d1.c > 0 ? (
+            <>v9 captura <span className="text-plugin-acento">{num(d1.c)} créditos</span> y{' '}
+            <span className="text-plugin-acento">{soles(Math.max(0, d1.s))}</span> más que v1 con la misma capacidad ({capacidad.toLocaleString('en-US')} contactos).</>
+          ) : 'v9 y v1 rinden igual con esta capacidad'}
         </p>
       )}
       <div className="grid grid-cols-3 gap-3">
         {(['aleatorio', 'v1', 'v9'] as const).map((m) => {
           const r = por(m)
           if (!r) return null
-          const a = conSupuestos(r, capacidad, supuestos)
+          const a = aplicarSupuestos(r, capacidad, supuestos)
           const esV9 = m === 'v9'
           return (
             <div key={m} className={`rounded border p-3 ${esV9 ? 'border-plugin-acento bg-white ring-2 ring-plugin-acento' : 'border-plugin-borde bg-plugin-panel'}`}>

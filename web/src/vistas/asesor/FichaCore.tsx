@@ -16,7 +16,7 @@ export default function FichaCore({ c, cargando }: { c: Ficha; cargando?: boolea
     ['PEOR ATRASO RCC (DÍAS)', num(c.peor_atraso_rcc)],
     ['INGRESO', soles(c.ingreso)],
     ['DEUDA OTRAS ENTIDADES', soles(c.deuda_otras_entidades)],
-    ['USO TARJETAS RCC', pct(c.uso_tarjetas_rcc)],
+    ['USO TARJETAS RCC', soles(c.uso_tarjetas_rcc)],
     ['ENTIDADES CON TARJETA', num(c.entidades_tarjeta)],
     ['PARTICIPACIÓN CMAC', pct(c.participacion_cmac)],
     ['ANTIGÜEDAD SF (MESES)', num(c.antiguedad_sf)],
