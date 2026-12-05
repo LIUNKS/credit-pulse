@@ -32,10 +32,18 @@ async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
     throw new ErrorApi(0, 'No se pudo conectar con la API')
   }
   if (!r.ok) {
-    let detail = `Error ${r.status}`
+    let detail = r.status === 500 ? `Error del servidor (${r.status}). Intenta de nuevo.` : `Error ${r.status}`
     try {
       const j = await r.json()
       if (typeof j?.detail === 'string') detail = j.detail
+      else if (Array.isArray(j?.detail)) {
+        // 422 de FastAPI: [{loc, msg, type}]
+        const partes = j.detail.map((d: { loc?: unknown[]; msg?: string }) => {
+          const campo = d.loc?.at(-1)
+          return campo !== undefined ? `${campo}: ${d.msg}` : String(d.msg)
+        })
+        if (partes.length) detail = partes.join('; ')
+      }
     } catch {
       /* cuerpo no JSON: se deja el mensaje genérico */
     }
