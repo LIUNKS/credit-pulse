@@ -28,15 +28,15 @@ export function Sesgos({ sesgos }: { sesgos: Sesgo[] }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap gap-3.5 text-xs text-plugin-suave">
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-grafico2" />Probabilidad media</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-acento" />Selección en el top</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-grafico2" />Probabilidad promedio de nuevo crédito</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-acento" />Clientes elegidos para la campaña</span>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
         <Grupo titulo="Por género" datos={sesgos.filter((s) => s.variable === 'GENERO')} />
         <Grupo titulo="Por rango de edad" datos={sesgos.filter((s) => s.variable === 'EDAD')} />
       </div>
       <p className="mt-1.5 rounded-md bg-plugin-fondo px-3 py-2.5 text-[13px] leading-normal">
-        <b>Cómo leerlo:</b> si la tasa de selección en el top difiere mucho entre grupos con probabilidad media similar,
+        <b>Cómo leerlo:</b> si la proporción de clientes elegidos difiere mucho entre grupos con probabilidad promedio similar,
         la campaña podría estar excluyendo a un grupo sin justificación de riesgo. Barras parejas indican trato equitativo.
       </p>
     </div>

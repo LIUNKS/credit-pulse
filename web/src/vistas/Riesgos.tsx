@@ -51,11 +51,11 @@ export default function Riesgos() {
       {g.error ? null : (
         <>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-            <Panel titulo="AUC por esquema de validación">{g.isPending ? <Esqueleto h={150} /> : <Tabla g={g.data} />}</Panel>
-            <Panel titulo="Validación con TARGET (datos históricos)">{g.isPending ? <Esqueleto h={250} /> : <Lift g={g.data} />}</Panel>
+            <Panel titulo="Precisión del modelo por versión">{g.isPending ? <Esqueleto h={150} /> : <Tabla g={g.data} />}</Panel>
+            <Panel titulo="Créditos reales encontrados según cuántos clientes se llaman (datos de agosto)">{g.isPending ? <Esqueleto h={250} /> : <Lift g={g.data} />}</Panel>
           </div>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <Panel titulo="Sesgos">{g.isPending ? <Esqueleto h={250} /> : <Sesgos sesgos={g.data.sesgos} />}</Panel>
+            <Panel titulo="¿El modelo trata igual a todos?">{g.isPending ? <Esqueleto h={250} /> : <Sesgos sesgos={g.data.sesgos} />}</Panel>
             <UsoResponsable />
           </div>
         </>

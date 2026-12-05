@@ -1,27 +1,27 @@
 import type { FichaCore as Ficha } from '../../api/tipos'
 import { num, pct, soles } from '../../lib/formato'
 
-const TABS = ['Datos generales', 'Créditos', 'RCC', 'Garantías', 'Historial']
+const TABS = ['Datos generales', 'Créditos', 'Deudas en el sistema', 'Garantías', 'Historial']
 const MENUS = [['A', 'rchivo'], ['C', 'onsulta'], ['O', 'peraciones'], ['R', 'eportes']]
 const FKEYS = [['F3', 'Buscar'], ['F5', 'Refrescar'], ['F8', 'Cronograma'], ['F12', 'Salir']]
 
 export default function FichaCore({ c, cargando, activo, onToggle }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void }) {
   const filas: [string, string][] = [
-    ['ID_REGISTRO', c.id],
+    ['Código de cliente', c.id],
     ['Fecha de corte', c.fecha_corte],
     ['Saldo vigente', soles(c.saldo_vigente)],
-    ['Tasa actual (TEA)', pct(c.tasa_actual)],
+    ['Tasa anual actual (TEA)', pct(c.tasa_actual)],
     ['Cuotas pagadas', num(c.cuotas_pagadas)],
     ['Meses pendientes', num(c.meses_pendientes)],
-    ['Avance de cuotas', pct(c.avance_cuotas)],
-    ['Calificación RCC', c.calificacion_rcc || '—'],
-    ['Peor atraso RCC (días)', num(c.peor_atraso_rcc)],
+    ['Avance de cuotas pagadas (%)', pct(c.avance_cuotas)],
+    ['Calificación en el sistema (SBS)', c.calificacion_rcc || '—'],
+    ['Peor atraso reciente (días)', num(c.peor_atraso_rcc)],
     ['Ingreso declarado', soles(c.ingreso)],
     ['Deuda en otras entidades', soles(c.deuda_otras_entidades)],
-    ['Uso de tarjetas RCC (S/)', soles(c.uso_tarjetas_rcc)],
+    ['Uso de tarjetas en otros bancos (S/)', soles(c.uso_tarjetas_rcc)],
     ['Entidades con tarjeta', num(c.entidades_tarjeta)],
-    ['Participación CMAC', pct(c.participacion_cmac)],
-    ['Antigüedad SF', `${num(c.antiguedad_sf)} meses`],
+    ['Deuda en Cajas Municipales (% del total)', pct(c.participacion_cmac)],
+    ['Tiempo en el sistema financiero (meses)', num(c.antiguedad_sf)],
     ['Edad / género', `${num(c.edad)} / ${c.genero ?? '—'}`],
   ]
   return (

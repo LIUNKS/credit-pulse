@@ -22,7 +22,7 @@ export default function WhatIf({ c, tasa, monto, onTasa, onMonto }: {
       </div>
       <div className="mt-2 grid grid-cols-2 gap-3">
         <div>
-          <label htmlFor="wi-tasa" className={lbl}>Tasa (TEA) <b className="font-mono text-plugin-texto">{pct(tasa)}</b></label>
+          <label htmlFor="wi-tasa" className={lbl}>Tasa anual (TEA) <b className="font-mono text-plugin-texto">{pct(tasa)}</b></label>
           <input id="wi-tasa" type="range" className={rango} min={c.tasa_min} max={c.tasa_max} step={0.005} value={tasa} onChange={(e) => onTasa(+e.target.value)} />
           <div className={marca}><span>{pct(c.tasa_min)}</span><span>actual {pct(c.tasa_actual)}</span><span>{pct(c.tasa_max)}</span></div>
         </div>
@@ -42,7 +42,7 @@ export default function WhatIf({ c, tasa, monto, onTasa, onMonto }: {
           <div className={`font-display text-[22px] font-semibold tabular-nums ${color}`}>{s.margen < 0 ? '−' : ''}{soles(Math.abs(s.margen))}</div>
         </div>
       </div>
-      <div className="mt-1 text-[10px] text-plugin-suave">Piso de rentabilidad: TEA {pct(c.tasa_rentable_min)}</div>
+      <div className="mt-1 text-[10px] text-plugin-suave">Tasa mínima rentable: {pct(c.tasa_rentable_min)} anual</div>
     </div>
   )
 }
