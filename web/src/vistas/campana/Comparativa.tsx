@@ -35,7 +35,7 @@ export function Comparativa({ resultados, capacidad }: { resultados: ResultadoMo
       <h2 className="mb-1 font-display text-[17px] font-semibold">Comparativo con {capacidad.toLocaleString('en-US')} contactos</h2>
       <div className="mb-3.5 text-xs text-plugin-suave">Créditos esperados y S/ en juego por modelo</div>
       <div className="space-y-3.5">
-        {barras('Créditos esperados', datos.map((d) => d?.desembolsos_esperados ?? 0), num)}
+        {barras('Créditos esperados', datos.map((d) => d?.desembolsos_esperados ?? 0), (v) => num(Math.round(v)))}
         {barras('S/ en juego', datos.map((d) => d?.soles_en_juego ?? 0), soles)}
       </div>
     </section>

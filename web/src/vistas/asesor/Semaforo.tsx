@@ -21,7 +21,7 @@ export default function Semaforo({ p }: { p: Plugin }) {
   return (
     <div className={`rounded-lg border px-3.5 py-3 ${n.caja}`}>
       <div className="flex items-center justify-between gap-2">
-        <Overline>Probabilidad de fuga · 6 meses</Overline>
+        <Overline>Probabilidad de nuevo crédito · próximo mes</Overline>
         <span className="font-mono text-[11px] text-plugin-suave">Baseline v1: {pct(p.p_v1)}</span>
       </div>
       <div className="mt-0.5 flex items-baseline gap-3" aria-label={`Probabilidad ${pct(p.p_v9)}, nivel ${p.nivel}`}>
