@@ -56,7 +56,7 @@ export default function Asesor() {
               <img src="/assets/ilustraciones/plugin-vacio.webp" alt="" aria-hidden="true" loading="lazy" className="h-44 w-auto" />
               <div className="font-display text-xl font-semibold">Score, acción y guion sobre este mismo cliente</div>
               <p className="max-w-[420px] text-sm text-plugin-suave">CreditPulse lee solo el ID_REGISTRO y los campos visibles del Core. No modifica datos del sistema.</p>
-              <Boton onClick={() => setActivo(true)} className="min-h-11 px-[22px] text-[15px]">Activar CreditPulse v9</Boton>
+              <Boton onClick={() => setActivo(true)} className="min-h-11 px-[22px] text-[15px]">Activar CreditPulse (versión final)</Boton>
             </div>
           </Marco>
         )}

@@ -3,7 +3,7 @@ import { aplicarSupuestos } from '../../lib/campana'
 import { num, soles } from '../../lib/formato'
 import type { SupuestosUI } from './Controles'
 
-const NOMBRE = { aleatorio: 'Llamar al azar', v1: 'Modelo anterior (v1)', v9: 'Modelo v9' } as const
+const NOMBRE = { aleatorio: 'Llamar al azar', v1: 'Versión inicial', v9: 'Versión final' } as const
 const miles = (n: number) => n.toLocaleString('en-US')
 
 export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultados: ResultadoModelo[]; contactos: number; casiToda: boolean; supuestos: SupuestosUI }) {
@@ -25,9 +25,9 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
         <div className="rounded-xl bg-plugin-primario px-[26px] py-5 text-white">
           <p className="max-w-[980px] font-display text-[26px] font-medium leading-tight tracking-[-0.01em]">
             {v9.creditosGanados - v1.creditosGanados > 0 ? (
-              <>Con {miles(contactos)} llamadas, v9 consigue <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - v1.creditosGanados)}</span> que
-              el modelo anterior (v1) y <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - al.creditosGanados)}</span> que llamar al azar.</>
-            ) : 'v9 y v1 rinden igual con esta capacidad.'}
+              <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - v1.creditosGanados)}</span> que
+              la versión inicial y <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - al.creditosGanados)}</span> que llamar al azar.</>
+            ) : 'La versión final y la versión inicial rinden igual con esta capacidad.'}
           </p>
           {casiToda && (
             <p className="mt-1.5 text-sm text-white/80">
@@ -35,7 +35,7 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
             </p>
           )}
           <p className="mt-1.5 text-sm text-white/80">
-            ≈ {soles(v9.neto - v1.neto)} más de ganancia neta estimada en el primer año que con v1 ({soles(v9.neto - al.neto)} más que al azar).
+            ≈ {soles(v9.neto - v1.neto)} más de ganancia neta estimada en el primer año que con la versión inicial ({soles(v9.neto - al.neto)} más que al azar).
           </p>
         </div>
       )}

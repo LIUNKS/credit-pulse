@@ -63,7 +63,7 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
           </button>
           <button type="button" onClick={onToggle} aria-pressed={activo}
             className={`shrink-0 rounded-md border border-plugin-acento px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento hover:bg-plugin-tinte'}`}>
-            {activo ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9'}
+            {activo ? 'CreditPulse (versión final) · ON' : 'Activar CreditPulse (versión final)'}
           </button>
         </div>
       </div>

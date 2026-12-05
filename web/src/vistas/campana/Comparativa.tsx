@@ -6,13 +6,13 @@ import type { SupuestosUI } from './Controles'
 
 // Tokens de gráfico (hex fijos: ECharts no lee CSS vars)
 const ORDEN = ['aleatorio', 'v1', 'v9'] as const
-const ETQ = ['Sin modelo', 'Baseline v1', 'Modelo v9']
+const ETQ = ['Sin modelo', 'Versión inicial', 'Versión final']
 const COLOR = ['#B9C7C9', '#5E7A80', '#0F766E']
 
 function barras(titulo: string, valores: number[], fmt: (n: number) => string) {
   const opcion = {
     animation: false,
-    grid: { left: 84, right: 90, top: 4, bottom: 4 },
+    grid: { left: 104, right: 90, top: 4, bottom: 4 },
     tooltip: { trigger: 'item', valueFormatter: (v: number) => fmt(v) },
     xAxis: { type: 'value' as const, show: false },
     yAxis: { type: 'category' as const, inverse: true, data: ETQ, axisTick: { show: false }, axisLine: { show: false },

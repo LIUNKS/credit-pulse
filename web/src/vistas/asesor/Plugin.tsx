@@ -9,10 +9,10 @@ import WhatIf from './WhatIf'
 /** Marco del plug-in: cabecera + estado de acople. */
 export function Marco({ id, acoplado, children }: { id: string; acoplado: boolean; children: ReactNode }) {
   return (
-    <aside aria-label="Plug-in CreditPulse v9" className="relative flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-xl border border-plugin-borde bg-plugin-panel shadow-card transition duration-500 ease-out starting:translate-x-10 starting:opacity-0 motion-reduce:transition-none">
+    <aside aria-label="Plug-in CreditPulse (versión final)" className="relative flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-xl border border-plugin-borde bg-plugin-panel shadow-card transition duration-500 ease-out starting:translate-x-10 starting:opacity-0 motion-reduce:transition-none">
       <div className="flex items-center gap-2.5 border-b border-plugin-esqueleto px-3.5 py-2">
         <img src="/assets/logo-creditpulse-icon.svg" alt="" className="h-6 w-6" />
-        <span className="font-display text-[15px] font-semibold">CreditPulse v9</span>
+        <span className="font-display text-[15px] font-semibold">CreditPulse (versión final)</span>
         <span className="text-xs text-plugin-suave">acoplado a SISCORE · ID {id}</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-plugin-acento">
           <span className={`h-[7px] w-[7px] rounded-full ${acoplado ? 'bg-plugin-acento' : 'bg-plugin-grafico2'}`} />

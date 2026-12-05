@@ -26,7 +26,7 @@ export default function App() {
           <span className="font-display text-[19px] font-bold tracking-[-0.01em]">
             Credit<span className="text-plugin-acento-claro">Pulse</span>
           </span>
-          <span className="rounded-sm bg-plugin-lima px-1.5 py-0.5 font-mono text-[11px] font-medium text-plugin-primario">v9</span>
+          <span className="rounded-sm bg-plugin-lima px-1.5 py-0.5 font-mono text-[11px] font-medium text-plugin-primario">Versión final</span>
         </div>
         <nav aria-label="Vistas" className="flex items-stretch gap-1">
           {TABS.map((t) => (

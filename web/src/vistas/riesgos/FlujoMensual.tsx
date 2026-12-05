@@ -1,4 +1,4 @@
-const PASOS = ['Cierre de mes', 'Validación de calidad', 'Scoring v9', 'Plug-in Core', 'Listas CRM']
+const PASOS = ['Cierre de mes', 'Validación de calidad', 'Scoring versión final', 'Plug-in Core', 'Listas CRM']
 const ICONOS = ['1-cierre', '2-calidad', '3-scoring', '4-plugin', '5-crm']
 
 /** activo: índice iluminado (-1 ninguno); completos: cantidad de pasos terminados */

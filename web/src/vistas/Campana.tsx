@@ -46,7 +46,7 @@ export default function Campana() {
           <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
         </div>
         <img src="/assets/ilustraciones/campana-hero.webp" alt="" aria-hidden="true" loading="lazy"
-          className="ml-auto mr-4 hidden h-32 w-auto lg:block [filter:drop-shadow(0_0_28px_rgba(45,212,191,.25))]" />
+          className="ml-auto mr-2 hidden h-20 w-20 shrink-0 object-contain lg:block [filter:drop-shadow(0_0_20px_rgba(45,212,191,.25))]" />
         {/* sin imagen en pantallas chicas: el botón sigue a la derecha */}
         <span className="ml-auto lg:hidden" />
         <a href={urlCampanaCsv({ capacidad: debounced, motivo })} download

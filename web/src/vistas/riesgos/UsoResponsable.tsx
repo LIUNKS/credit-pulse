@@ -23,7 +23,7 @@ export function UsoResponsable() {
           <SectionTitle>Declaración de uso de IA</SectionTitle>
         </div>
         <p className="mt-2.5 text-[13px] leading-[1.6]">
-          [Texto provisional] El modelo apoya, no reemplaza, la decisión del asesor. (texto final: Integrante 3)
+          Se utiliza un modelo de lenguaje (LLM) para generar los guiones y mensajes sugeridos para los clientes. La IA apoya al asesor comercial y no reemplaza su decisión.
         </p>
       </Card>
     </section>
