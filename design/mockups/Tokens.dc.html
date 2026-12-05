@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>CreditPulse v9 · Tokens y logos</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Arimo:wght@400;700&amp;family=Cousine:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0F766E}a:hover{color:#0B5953}
+</style>
+</helmet>
+<div style="width: 1366px; height: 1560px; box-sizing: border-box; padding: 48px 56px; display: flex; flex-direction: column; gap: 28px; font-family: Inter, system-ui, sans-serif; color: #0B1A1E; background: #FFFFFF; overflow: hidden">
+
+<div style="display: flex; align-items: flex-end; gap: 16px">
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4B5E63">Hoja de tokens · React + Tailwind</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">CreditPulse v9 · Sistema visual</h1>
+</div>
+<div style="margin-left: auto; font-size: 13px; color: #4B5E63; max-width: 420px; text-align: right">Plug-in moderno sobre ink y teal, con lima solo como acento de pulso. El Core de Banco Andino va en ciruela y gris beige, al estilo de un sistema bancario de los 2000.</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+
+<!-- CreditPulse -->
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">CreditPulse · marca</h2>
+<sc-for list="{{ cp }}" as="c" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid #EDF1F2">
+<span style="{{ c.sw }}"></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{ c.name }}</span><span style="font-size: 11px; color: #4B5E63">{{ c.use }}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ c.hex }}</span>
+</div>
+</sc-for>
+</section>
+
+<!-- Semáforo -->
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Semáforo de riesgo (AA)</h2>
+<sc-for list="{{ sem }}" as="c" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EDF1F2">
+<span style="{{ c.pill }}">{{ c.name }}</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ c.hex }} · tinte {{ c.tint }}</span><span style="font-size: 11px; color: #4B5E63">{{ c.range }}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">{{ c.ratio }}</span>
+</div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 12px; color: #4B5E63; line-height: 1.5">Siempre con etiqueta de texto: el color nunca es la única señal. Rojo y verde quedan separados por la flecha ↑/↓ y el nombre del nivel.</p>
+<h2 style="margin: 22px 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Neutros</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ neutrals }}" as="c" hint-placeholder-count="8">
+<div><span style="{{ c.sw }}"></span><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 4px">{{ c.hex }}</div><div style="font-size: 10px; color: #4B5E63">{{ c.name }}</div></div>
+</sc-for>
+</div>
+</section>
+
+<!-- Banco Andino -->
+<section style="font-family: Arimo, Arial, sans-serif">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Banco Andino · Core legado</h2>
+<sc-for list="{{ ba }}" as="c" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid #EDF1F2">
+<span style="{{ c.sw }}"></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 700">{{ c.name }}</span><span style="font-size: 11px; color: #4B5E63">{{ c.use }}</span></span>
+<span style="font-family: Cousine, monospace; font-size: 12px">{{ c.hex }}</span>
+</div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 12px; color: #4B5E63; line-height: 1.5; font-family: Inter, sans-serif">Ciruela + gris beige: no usa rojo/blanco, azul/naranja, azul/amarillo ni rojo sólido. Tipos: Arimo (métrica de Arial) y Cousine (métrica de Courier).</p>
+</section>
+</div>
+
+<!-- Tipografía + escalas -->
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px">
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Tipografía (Google Fonts, empaquetar local)</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">display-xl · 52/1.05</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: #B42318">78.0%</span><span style="font-size: 11px; color: #4B5E63">Space Grotesk 700</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">display · 30/1.25</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 500">v9 captura 1,718 créditos</span><span style="font-size: 11px; color: #4B5E63">Space Grotesk 500</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">h1 · 26/1.2</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Campaña del mes</span><span style="font-size: 11px; color: #4B5E63">Space Grotesk 600</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">h2 · 17/1.3</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Clientes a contactar</span><span style="font-size: 11px; color: #4B5E63">Space Grotesk 600</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">body · 13–14/1.5</span><span style="font-size: 14px">Retención urgente · contactar hoy</span><span style="font-size: 11px; color: #4B5E63">Inter 400/600</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">overline · 11/+6%</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5E63">Por qué este score</span><span style="font-size: 11px; color: #4B5E63">Inter 600</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #EDF1F2"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">data · 12–13</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">S/ 16,237,777 · 29.1% · 0048213</span><span style="font-size: 11px; color: #4B5E63">JetBrains Mono 400/500</span></div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; align-items: baseline; padding: 6px 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">core · 12</span><span style="font-family: Arimo, Arial, sans-serif; font-size: 12px">Saldo vigente <span style="font-family: Cousine, monospace">S/ 8,500.00</span></span><span style="font-size: 11px; color: #4B5E63">Arimo + Cousine</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<div>
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Espaciado (base 4)</h2>
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<sc-for list="{{ space }}" as="s" hint-placeholder-count="9">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="{{ s.box }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">{{ s.v }}</span></div>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Radios</h2>
+<div style="display: flex; gap: 14px">
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 0"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">0 core</span></div>
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 4px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">4 sm</span></div>
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 8px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">8 md</span></div>
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 10px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">10 lg</span></div>
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 12px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">12 xl</span></div>
+<div style="text-align: center"><span style="display: block; width: 56px; height: 40px; background: #E6F4F2; border: 1px solid #0F766E; border-radius: 999px"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px">full</span></div>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Sombras</h2>
+<div style="display: flex; gap: 18px; background: #F4F6F6; padding: 16px; border-radius: 10px">
+<div style="flex: 1; background: #FFFFFF; border-radius: 10px; height: 56px; box-shadow: 0 1px 2px rgba(11,26,30,0.06); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px">sm</div>
+<div style="flex: 1; background: #FFFFFF; border-radius: 10px; height: 56px; box-shadow: 0 1px 2px rgba(11,26,30,0.06), 0 8px 24px rgba(11,26,30,0.06); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px">md · plug-in</div>
+<div style="flex: 1; background: #FFFFFF; border-radius: 10px; height: 56px; box-shadow: 0 8px 24px rgba(15,118,110,0.14); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px">hero · v9</div>
+<div style="flex: 1; background: #ECE9D8; height: 56px; box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #7E7A6E; display: flex; align-items: center; justify-content: center; font-family: Cousine, monospace; font-size: 11px">bevel core</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- Componentes -->
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Componentes base</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px; background: #F4F6F6; border-radius: 12px">
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Primario</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 1px solid #0F766E; border-radius: 8px; background: #FFFFFF; color: #0F766E; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Secundario</button>
+<button type="button" style="min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #0F766E; background: #0F766E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">Chip activo</button>
+<button type="button" style="min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #C3CED0; background: #FFFFFF; color: #0B1A1E; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">Chip</button>
+<span style="background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px">CRÍTICO</span>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; border: 2px solid #067647; color: #067647; transform: rotate(-3deg)">RENTABLE</span>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; border: 2px solid #B42318; color: #B42318; transform: rotate(-3deg)">NO RENTABLE</span>
+<span style="display: flex; align-items: center; gap: 6px; background: #B42318; color: #FFFFFF; border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600">Alerta Roja · Re-evaluación de ingreso</span>
+<span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2A444B; background: #0B1A1E; border-radius: 6px; padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D5E2E4"><span style="width: 8px; height: 8px; border-radius: 50%; background: #B6F03C"></span>dataset activo</span>
+<span style="border: 1px solid #7E7A6E; background: #ECE9D8; padding: 2px 6px; font-size: 11px; font-family: Arimo, Arial, sans-serif"><b>F5</b> Refrescar</span>
+</div>
+</section>
+
+<!-- Logos -->
+<section>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Logos para generar en ComfyUI (PNG transparente)</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<article style="border: 1px solid #D9E1E2; border-radius: 12px; padding: 16px">
+<div style="height: 76px; display: flex; align-items: center; gap: 12px; background: #F4F6F6; border-radius: 8px; padding: 0 16px">
+<svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0B1A1E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em">Credit<span style="color: #0F766E">Pulse</span></span>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; margin-top: 12px">assets/logo-creditpulse.png · 1200×300</div>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #13282E">Horizontal. Ícono a la izquierda + wordmark geométrico sans bold, tracking apretado. "Credit" en #0B1A1E y "Pulse" en #0F766E. Versión sobre fondo oscuro: "Credit" #FFFFFF y "Pulse" #5EEAD4. Plano, sin degradados ni brillos.</p>
+</article>
+<article style="border: 1px solid #D9E1E2; border-radius: 12px; padding: 16px">
+<div style="height: 76px; display: flex; align-items: center; justify-content: center; background: #F4F6F6; border-radius: 8px">
+<svg width="56" height="56" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0B1A1E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; margin-top: 12px">assets/logo-creditpulse-icon.png · 512×512</div>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #13282E">Cuadrado redondeado (radio 25%) en ink #0B1A1E. Dentro, una línea de pulso tipo electrocardiograma en lima #B6F03C, trazo grueso con puntas redondas: plana, un pico, un valle, un pico menor y plana. Lectura: "pulso del crédito". Sin texto.</p>
+</article>
+<article style="border: 1px solid #D9E1E2; border-radius: 12px; padding: 16px">
+<div style="height: 76px; display: flex; align-items: center; gap: 12px; background: #4B2142; border-radius: 8px; padding: 0 16px">
+<svg width="40" height="40" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" fill="#ECE9D8"></rect><polygon points="2,15 5,15 5,11 8,11 8,7 10,7 10,11 13,11 13,15 16,15 16,16 2,16" fill="#4B2142"></polygon><rect x="8" y="3" width="2" height="3" fill="#4B2142"></rect></svg>
+<span style="font-family: Arimo, Arial, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.12em; color: #FFFFFF">BANCO ANDINO</span>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; margin-top: 12px">assets/logo-banco-andino.png · 800×200</div>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: #13282E">Institucional, años 2000. Cuadro beige #ECE9D8 con silueta escalonada simétrica (montaña andina de tres niveles, inspirada en la chakana) en ciruela #4B2142. Wordmark "BANCO ANDINO" en sans grotesca bold, mayúsculas, espaciado amplio, en #FFFFFF sobre #4B2142 o en #4B2142 sobre claro.</p>
+</article>
+</div>
+</section>
+
+<!-- Tailwind -->
+<section style="flex: 1; min-height: 0">
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">tailwind.config.js · theme.extend</h2>
+<pre style="margin: 0; background: #0B1A1E; color: #D5E2E4; border-radius: 12px; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55; white-space: pre; overflow: hidden">colors: {
+  cp: { ink: '#0B1A1E', ink2: '#13282E', teal: '#0F766E', tealDark: '#0B5953', tealLight: '#5EEAD4', tealTint: '#E6F4F2', lime: '#B6F03C', bg: '#F4F6F6', border: '#D9E1E2', muted: '#4B5E63' },
+  risk: { critico: '#B42318', alto: '#C2540A', medio: '#F2C230', medioText: '#3A2A00', bajo: '#067647' },
+  ba: { plum: '#4B2142', chrome: '#D4D0C8', panel: '#ECE9D8', line: '#9C9789', text: '#1A1A1A' },
+},
+fontFamily: { display: ['Space Grotesk', 'sans-serif'], sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], core: ['Arimo', 'Arial', 'sans-serif'], coreMono: ['Cousine', 'monospace'] },
+borderRadius: { sm: '4px', md: '8px', lg: '10px', xl: '12px' },
+boxShadow: { card: '0 1px 2px rgba(11,26,30,.06), 0 8px 24px rgba(11,26,30,.06)', hero: '0 8px 24px rgba(15,118,110,.14)', bevel: 'inset 1px 1px 0 #fff, inset -1px -1px 0 #7E7A6E' },</pre>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+const sw = (hex, border) => 'display: block; width: 44px; height: 32px; border-radius: 6px; background: ' + hex + (border ? '; border: 1px solid #D9E1E2' : '');
+const cp = [
+['Ink', 'header, titulares, fondo oscuro', '#0B1A1E'],
+['Ink 2', 'superficies sobre ink', '#13282E'],
+['Teal 700 · primario', 'botones, enlaces, v9 · 5.5:1 sobre blanco', '#0F766E'],
+['Teal 800', 'hover', '#0B5953'],
+['Teal 300', 'texto sobre ink', '#5EEAD4'],
+['Teal 50', 'fondos de apoyo', '#E6F4F2'],
+['Lima · acento', 'pulso, foco, paso activo · solo sobre ink', '#B6F03C'],
+['Muted', 'texto secundario · 6.8:1', '#4B5E63']
+].map(([name, use, hex]) => ({ name, use, hex, sw: sw(hex, hex === '#E6F4F2') }));
+const sem = [
+['CRÍTICO', '#B42318', '#FEE4E2', '≥ 70%', '6.6:1', '#FFFFFF'],
+['ALTO', '#C2540A', '#FDEAD7', '50 – 69.9%', '4.6:1', '#FFFFFF'],
+['MEDIO', '#F2C230', '#FEF7C3', '25 – 49.9% · texto #3A2A00', '8.3:1', '#3A2A00'],
+['BAJO', '#067647', '#DCFAE6', '< 25%', '5.7:1', '#FFFFFF']
+].map(([name, hex, tint, range, ratio, fg]) => ({ name, hex, tint, range, ratio, pill: 'display: inline-block; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 6px 0; border-radius: 999px; background: ' + hex + '; color: ' + fg }));
+const neutrals = [
+['bg', '#F4F6F6'], ['surface', '#FFFFFF'], ['border', '#D9E1E2'], ['input', '#C3CED0'],
+['chart-1', '#B9C7C9'], ['chart-2', '#5E7A80'], ['ink-line', '#2A444B'], ['text-on-ink', '#D5E2E4']
+].map(([name, hex]) => ({ name, hex, sw: 'display: block; height: 30px; border-radius: 6px; border: 1px solid #D9E1E2; background: ' + hex }));
+const ba = [
+['Ciruela andina', 'barra de título, logo · 13:1 con blanco', '#4B2142'],
+['Ciruela 2', 'hover, selección', '#6B3360'],
+['Chrome', 'menús, barra F-keys', '#D4D0C8'],
+['Panel', 'fondo de ventana', '#ECE9D8'],
+['Línea', 'bordes 1px', '#9C9789'],
+['Texto', 'etiquetas y valores', '#1A1A1A']
+].map(([name, use, hex]) => ({ name, use, hex, sw: 'display: block; width: 44px; height: 32px; background: ' + hex + '; border: 1px solid #7E7A6E' }));
+const space = [4, 8, 12, 16, 20, 24, 32, 40, 56].map((v) => ({ v: String(v), box: 'display: block; width: ' + v + 'px; height: ' + v + 'px; background: #0F766E; border-radius: 2px' }));
+return { cp, sem, neutrals, ba, space };
+}
+}
+</script>
+</body>
+</html>

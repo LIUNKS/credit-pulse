@@ -1,0 +1,79 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 768,
+      "title": "Vista 1 · Asesor",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Campana.dc.html",
+      "x": 1446,
+      "y": 0,
+      "w": 1366,
+      "h": 1240,
+      "title": "Vista 2 · Campaña del mes",
+      "expand": "fill"
+    },
+    {
+      "file": "Riesgos.dc.html",
+      "x": 2892,
+      "y": 0,
+      "w": 1366,
+      "h": 1380,
+      "title": "Vista 3 · Riesgos y TI",
+      "expand": "fill"
+    },
+    {
+      "file": "Tokens.dc.html",
+      "x": 0,
+      "y": 1800,
+      "w": 1366,
+      "h": 1560,
+      "title": "Tokens, componentes y logos"
+    },
+    {
+      "file": "Estados.dc.html",
+      "x": 1446,
+      "y": 1800,
+      "w": 1366,
+      "h": 1000,
+      "title": "Estados vacío · cargando · error"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4258,
+      "text": "CreditPulse v9 · Vistas (1366×768)",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 1500,
+      "w": 240,
+      "maxW": 2812,
+      "text": "Sistema: tokens, logos y estados",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": -560,
+      "y": 0,
+      "w": 460,
+      "text": "Cifras: 78.0%, 57.8%, 1,718 créditos y S/ 16,237,777 vienen del brief. El resto (AUC, sesgos, lista de clientes, campos del Core) son valores de ejemplo para el layout: reemplazar con la salida de npm run dev:mock.\n\nLos logos son placeholders vectoriales en los slots assets/logo-creditpulse.png, assets/logo-creditpulse-icon.png y assets/logo-banco-andino.png. Las descripciones para ComfyUI están en la hoja de tokens.",
+      "fill": "orange"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

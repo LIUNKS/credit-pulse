@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>CreditPulse v9 · Asesor</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Arimo:wght@400;700&amp;family=Cousine:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#0F766E}a:hover{color:#0B5953}
+input[type=range]{accent-color:#0F766E}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 768px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #0B1A1E; background: #F4F6F6">
+
+<!-- SHELL -->
+<header style="min-height: 52px; background: #0B1A1E; color: #FFFFFF; display: flex; align-items: stretch; gap: 28px; padding: 0 20px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px">
+<!-- slot: assets/logo-creditpulse.png -->
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#13282E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">Credit<span style="color: #5EEAD4">Pulse</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #0B1A1E; background: #B6F03C; padding: 2px 6px; border-radius: 4px; font-weight: 500">v9</span>
+</div>
+<nav aria-label="Vistas" style="display: flex; gap: 4px; align-items: stretch">
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; padding: 0 14px; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 3px solid #B6F03C; border-top: 3px solid transparent">Asesor</a>
+<a href="Campana.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Campaña</a>
+<a href="Riesgos.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Riesgos y TI</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px; border: 1px solid #2A444B; border-radius: 6px; padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D5E2E4">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #B6F03C"></span>
+prueba.csv · 68,248 filas · corte 2025-09-30
+</div>
+</div>
+</header>
+
+<!-- TOOLBAR -->
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; background: #FFFFFF; border-bottom: 1px solid #D9E1E2">
+<label for="buscar" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar por ID de cliente</label>
+<div style="display: flex; align-items: center; gap: 8px; border: 1px solid #C3CED0; border-radius: 8px; padding: 0 10px; height: 34px; width: 260px; background: #FFFFFF">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B5E63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+<input id="buscar" type="text" value="0048213" placeholder="ID_REGISTRO" style="border: 0; outline: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; width: 100%; color: #0B1A1E; background: transparent">
+</div>
+<span style="font-size: 12px; color: #4B5E63; font-weight: 500">Casos:</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{ toggleRoja }}" aria-pressed="{{ soloRoja }}" style="margin-left: auto; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; font-family: Inter, sans-serif; font-size: 13px; color: #0B1A1E; cursor: pointer; min-height: 34px">
+<span style="{{ switchTrack }}"><span style="{{ switchKnob }}"></span></span>
+Solo alerta roja
+</button>
+</div>
+
+<!-- MAIN -->
+<main style="flex: 1; display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 16px 14px; align-items: stretch">
+
+<!-- CORE LEGADO BANCO ANDINO -->
+<section aria-label="Core Banco Andino" style="flex: 1 1 470px; max-width: 520px; min-width: 0; display: flex; flex-direction: column; background: #ECE9D8; border: 1px solid #7E7A6E; font-family: Arimo, Arial, sans-serif; font-size: 12px; color: #1A1A1A; box-shadow: 1px 1px 0 #FFFFFF inset">
+<div style="height: 28px; background: #4B2142; color: #FFFFFF; display: flex; align-items: center; gap: 8px; padding: 0 8px">
+<!-- slot: assets/logo-banco-andino.png -->
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" fill="#ECE9D8"></rect><polygon points="2,15 5,15 5,11 8,11 8,7 10,7 10,11 13,11 13,15 16,15 16,16 2,16" fill="#4B2142"></polygon><rect x="8" y="3" width="2" height="3" fill="#4B2142"></rect></svg>
+<span style="font-weight: 700; letter-spacing: 0.04em">BANCO ANDINO</span>
+<span style="color: #E3C9DD">· SISCORE 4.2 · Consulta de Cliente [CLI0310]</span>
+<span style="margin-left: auto; display: flex; gap: 3px" aria-hidden="true">
+<span style="width: 14px; height: 12px; background: #D4D0C8; border: 1px solid #FFFFFF"></span>
+<span style="width: 14px; height: 12px; background: #D4D0C8; border: 1px solid #FFFFFF"></span>
+</span>
+</div>
+<div style="display: flex; gap: 14px; padding: 3px 8px; background: #D4D0C8; border-bottom: 1px solid #9C9789; font-size: 12px">
+<span><u>A</u>rchivo</span><span><u>C</u>onsulta</span><span><u>O</u>peraciones</span><span><u>R</u>eportes</span><span>Ay<u>u</u>da</span>
+<button type="button" onClick="{{ toggleActive }}" style="margin-left: auto; font-family: Arimo, Arial, sans-serif; font-size: 11px; font-weight: 700; border: 1px solid #0F766E; background: {{ dockBtnBg }}; color: {{ dockBtnFg }}; padding: 1px 8px; cursor: pointer">{{ dockLabel }}</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 8px; border-bottom: 1px solid #9C9789; background: #F5F3E8">
+<div><div style="color: #5A5648; font-size: 11px">ID_REGISTRO</div><div style="font-family: Cousine, monospace; font-weight: 700; font-size: 13px">0048213</div></div>
+<div><div style="color: #5A5648; font-size: 11px">Producto</div><div style="font-weight: 700">CRÉDITO CONSUMO</div></div>
+<div><div style="color: #5A5648; font-size: 11px">Fecha de corte</div><div style="font-family: Cousine, monospace; font-weight: 700">2025-09-30</div></div>
+</div>
+<div role="tablist" aria-label="Pestañas del Core" style="display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid #7E7A6E">
+<span role="tab" aria-selected="true" style="padding: 4px 10px; background: #FFFFFF; border: 1px solid #7E7A6E; border-bottom: 1px solid #FFFFFF; margin-bottom: -1px; font-weight: 700">Datos generales</span>
+<span role="tab" aria-selected="false" style="padding: 4px 10px; background: #D4D0C8; border: 1px solid #9C9789; border-bottom: 0">Créditos</span>
+<span role="tab" aria-selected="false" style="padding: 4px 10px; background: #D4D0C8; border: 1px solid #9C9789; border-bottom: 0">RCC</span>
+<span role="tab" aria-selected="false" style="padding: 4px 10px; background: #D4D0C8; border: 1px solid #9C9789; border-bottom: 0">Garantías</span>
+<span role="tab" aria-selected="false" style="padding: 4px 10px; background: #D4D0C8; border: 1px solid #9C9789; border-bottom: 0">Historial</span>
+</div>
+<div style="flex: 1; background: #FFFFFF; margin: 0 8px; border: 1px solid #7E7A6E; border-top: 0; overflow: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 12px">
+<tbody>
+<sc-for list="{{ coreRows }}" as="r" hint-placeholder-count="16">
+<tr>
+<th scope="row" style="text-align: left; font-weight: 400; color: #3E3A30; background: #F1EFE4; padding: 3px 8px; border-bottom: 1px solid #E0DCCB; border-right: 1px solid #E0DCCB; width: 48%">{{ r.label }}</th>
+<td style="padding: 3px 8px; border-bottom: 1px solid #E0DCCB; font-family: Cousine, monospace; text-align: right">{{ r.value }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px; background: #D4D0C8; border-top: 1px solid #FFFFFF; margin-top: 6px">
+<span style="border: 1px solid #7E7A6E; background: #ECE9D8; padding: 2px 6px; font-size: 11px"><b>F3</b> Buscar</span>
+<span style="border: 1px solid #7E7A6E; background: #ECE9D8; padding: 2px 6px; font-size: 11px"><b>F5</b> Refrescar</span>
+<span style="border: 1px solid #7E7A6E; background: #ECE9D8; padding: 2px 6px; font-size: 11px"><b>F8</b> Cronograma</span>
+<span style="border: 1px solid #7E7A6E; background: #ECE9D8; padding: 2px 6px; font-size: 11px"><b>F12</b> Salir</span>
+<span style="margin-left: auto; font-size: 11px; color: #3E3A30; align-self: center">USR: ASESOR07 · AG. 104</span>
+</div>
+</section>
+
+<!-- PLUG-IN CREDITPULSE -->
+<section aria-label="Plug-in CreditPulse v9" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; box-shadow: 0 1px 2px rgba(11,26,30,0.06), 0 8px 24px rgba(11,26,30,0.06); overflow: hidden; position: relative">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid #E4EAEB; background: #FFFFFF">
+<!-- slot: assets/logo-creditpulse-icon.png -->
+<svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0B1A1E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">CreditPulse v9</span>
+<span style="font-size: 12px; color: #4B5E63">acoplado a SISCORE · ID 0048213</span>
+<span style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #0F766E; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: #0F766E"></span>{{ statusLabel }}</span>
+</div>
+
+<sc-if value="{{ inactive }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: 16px; border: 2px dashed #B9C7C9; border-radius: 12px; padding: 40px; text-align: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0z"></path><path d="M12 16v5"></path></svg>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Score, acción y guion sobre este mismo cliente</div>
+<div style="font-size: 14px; color: #4B5E63; max-width: 420px">CreditPulse lee solo el ID_REGISTRO y los campos visibles del Core. No modifica datos del sistema.</div>
+<button type="button" onClick="{{ toggleActive }}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Activar CreditPulse v9</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ active }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; padding: 12px 14px">
+
+<!-- COL A -->
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<!-- 1 Semáforo -->
+<div style="border: 1px solid #F3C4BF; background: #FFF6F5; border-radius: 10px; padding: 12px 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4B5E63; text-transform: uppercase">Probabilidad de fuga · 6 meses</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4B5E63">Baseline v1: 57.8%</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 2px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: #B42318; font-variant-numeric: tabular-nums">78.0%</span>
+<span style="background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px">CRÍTICO</span>
+</div>
+<div style="position: relative; margin: 8px 0 4px">
+<div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden">
+<span style="width: 25%; background: #067647"></span><span style="width: 25%; background: #F2C230"></span><span style="width: 20%; background: #C2540A"></span><span style="width: 30%; background: #B42318"></span>
+</div>
+<span style="position: absolute; left: 57.8%; top: -3px; width: 2px; height: 14px; background: #4B5E63"></span>
+<span style="position: absolute; left: 78%; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #FFFFFF; border: 3px solid #0B1A1E; box-sizing: border-box; top: -2px"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 10px; color: #4B5E63; font-family: 'JetBrains Mono', monospace"><span>BAJO</span><span>MEDIO</span><span>ALTO</span><span>CRÍTICO</span></div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; background: #B42318; color: #FFFFFF; border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"></path><line x1="12" y1="10" x2="12" y2="14"></line><line x1="12" y1="17" x2="12" y2="17.5"></line></svg>
+Alerta Roja · Re-evaluación de ingreso
+</div>
+</div>
+<!-- 2 Acción -->
+<div style="border: 1px solid #D9E1E2; border-radius: 10px; padding: 10px 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4B5E63; text-transform: uppercase">Acción recomendada</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Retención urgente</span>
+<span style="font-size: 11px; color: #0F766E; background: #E6F4F2; padding: 2px 8px; border-radius: 999px; font-weight: 600">contactar hoy</span>
+</div>
+<div style="font-size: 12px; color: #4B5E63; margin-top: 2px">Alternativas: Compra de deuda externa · Consolidación de tarjeta · Renovación</div>
+</div>
+<!-- 3 Por qué -->
+<div style="border: 1px solid #D9E1E2; border-radius: 10px; padding: 10px 14px; flex: 1">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4B5E63; text-transform: uppercase; margin-bottom: 6px">Por qué este score</div>
+<sc-for list="{{ factors }}" as="f" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 16px minmax(0, 1fr) 90px 42px; align-items: center; gap: 8px; padding: 4px 0; font-size: 12px">
+<span style="{{ f.arrowStyle }}">{{ f.arrow }}</span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ f.label }} <span style="color: #4B5E63; font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ f.val }}</span></span>
+<span style="height: 6px; background: #E4EAEB; border-radius: 3px; overflow: hidden"><span style="{{ f.barStyle }}"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: right; color: #4B5E63">{{ f.w }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- COL B -->
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<!-- 4 What-if -->
+<div style="border: 1px solid #D9E1E2; border-radius: 10px; padding: 10px 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4B5E63; text-transform: uppercase">Simulador What-If</span>
+<span style="{{ stampStyle }}">{{ stamp }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px">
+<div>
+<label for="tea" style="display: flex; justify-content: space-between; font-size: 12px; color: #4B5E63">Tasa (TEA) <b style="color: #0B1A1E; font-family: 'JetBrains Mono', monospace">{{ teaLabel }}</b></label>
+<input id="tea" type="range" min="12" max="40" step="0.1" value="{{ tea }}" onChange="{{ onTea }}" style="width: 100%; height: 24px">
+<div style="display: flex; justify-content: space-between; font-size: 10px; color: #4B5E63; font-family: 'JetBrains Mono', monospace"><span>12%</span><span>actual 29.1%</span><span>40%</span></div>
+</div>
+<div>
+<label for="monto" style="display: flex; justify-content: space-between; font-size: 12px; color: #4B5E63">Monto <b style="color: #0B1A1E; font-family: 'JetBrains Mono', monospace">{{ montoLabel }}</b></label>
+<input id="monto" type="range" min="3000" max="20000" step="100" value="{{ monto }}" onChange="{{ onMonto }}" style="width: 100%; height: 24px">
+<div style="display: flex; justify-content: space-between; font-size: 10px; color: #4B5E63; font-family: 'JetBrains Mono', monospace"><span>S/ 3,000</span><span>S/ 20,000</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px">
+<div style="background: #F4F6F6; border-radius: 8px; padding: 8px 10px"><div style="font-size: 11px; color: #4B5E63">Cuota mensual (24 m)</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums">{{ cuotaLabel }}</div></div>
+<div style="background: #F4F6F6; border-radius: 8px; padding: 8px 10px"><div style="font-size: 11px; color: #4B5E63">Margen del banco (24 m)</div><div style="{{ margenStyle }}">{{ margenLabel }}</div></div>
+</div>
+<div style="font-size: 10px; color: #4B5E63; margin-top: 4px">Piso de rentabilidad: TEA 18.5% (fondeo 8.5% + riesgo 7.0% + operativo 3.0%)</div>
+</div>
+<!-- 5 Guion -->
+<div style="border: 1px solid #D9E1E2; border-radius: 10px; padding: 10px 14px; flex: 1; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4B5E63; text-transform: uppercase; margin-right: auto">Guion en 1 clic</span>
+<button type="button" onClick="{{ pickCall }}" aria-pressed="{{ isCall }}" style="{{ callBtnStyle }}">Guion llamada</button>
+<button type="button" onClick="{{ pickWa }}" aria-pressed="{{ isWa }}" style="{{ waBtnStyle }}">Guion WhatsApp</button>
+</div>
+<p style="flex: 1; margin: 8px 0; font-size: 13px; line-height: 1.5; color: #0B1A1E; background: #F4F6F6; border-radius: 8px; padding: 10px 12px; white-space: pre-line">{{ scriptText }}</p>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 11px; color: #4B5E63">Sin datos personales: completar [Nombre] en la llamada.</span>
+<button type="button" onClick="{{ copy }}" style="margin-left: auto; display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid #0F766E; border-radius: 6px; background: #FFFFFF; color: #0F766E; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+{{ copyLabel }}
+</button>
+</div>
+</div>
+</div>
+
+</div>
+</sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { active: true, tea: 29.1, monto: 8500, script: 'call', copied: false, soloRoja: true, chip: 'roja' };
+}
+renderVals() {
+const s = this.state;
+const fmt = (n) => 'S/ ' + Math.round(n).toLocaleString('en-US');
+const r = Math.pow(1 + s.tea / 100, 1 / 12) - 1;
+const cuota = s.monto * r / (1 - Math.pow(1 + r, -24));
+const intereses = cuota * 24 - s.monto;
+const piso = 18.5;
+const margen = intereses * (1 - piso / s.tea);
+const ok = margen > 0;
+const chipDefs = [['roja', 'Alerta roja'], ['cajas', 'Fuga a Cajas'], ['tarjetero', 'Tarjetero multi-entidad'], ['renov', 'Renovación']];
+const chips = chipDefs.map(([id, label]) => {
+const on = s.chip === id;
+return {
+label, on,
+pick: () => this.setState({ chip: id }),
+style: 'min-height: 30px; padding: 0 12px; border-radius: 999px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid ' + (on ? '#0F766E' : '#C3CED0') + '; background: ' + (on ? '#0F766E' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0B1A1E')
+};
+});
+const factorDefs = [
+['up', 'Deuda en otras entidades', 'S/ 14,750', 31],
+['up', 'Participación CMAC', '41.0%', 24],
+['up', 'Uso de tarjetas RCC', 'S/ 6,980', 18],
+['down', 'Avance de cuotas', '58.3%', 9]
+];
+const factors = factorDefs.map(([d, label, val, w]) => ({
+label, val, w: (d === 'up' ? '+' : '−') + (w / 100).toFixed(2),
+arrow: d === 'up' ? '↑' : '↓',
+arrowStyle: 'font-weight: 700; font-size: 14px; color: ' + (d === 'up' ? '#B42318' : '#067647'),
+barStyle: 'display: block; height: 100%; width: ' + Math.round(w / 31 * 100) + '%; background: ' + (d === 'up' ? '#B42318' : '#067647')
+}));
+const coreRows = [
+['ID_REGISTRO', '0048213'], ['Fecha de corte', '2025-09-30'], ['Saldo vigente', 'S/ 8,500.00'], ['Tasa actual (TEA)', '29.10%'],
+['Cuotas pagadas', '14'], ['Meses pendientes', '10'], ['Avance de cuotas', '58.3%'], ['Calificación RCC', 'NOR (0)'],
+['Peor atraso RCC (días)', '12'], ['Ingreso declarado', 'S/ 3,200.00'], ['Deuda en otras entidades', 'S/ 14,750.00'], ['Uso de tarjetas RCC (S/)', 'S/ 6,980.00'],
+['Entidades con tarjeta', '3'], ['Participación CMAC', '41.0%'], ['Antigüedad SF', '76 meses'], ['Edad / género', '38 / F']
+].map(([label, value]) => ({ label, value }));
+const tabOn = 'min-height: 28px; padding: 0 10px; border-radius: 6px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #0B1A1E; background: #0B1A1E; color: #FFFFFF';
+const tabOff = 'min-height: 28px; padding: 0 10px; border-radius: 6px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #C3CED0; background: #FFFFFF; color: #0B1A1E';
+const teaTxt = s.tea.toFixed(1) + '%';
+const scriptText = s.script === 'call'
+? 'Buenos días, ¿hablo con [Nombre]? Le saluda [Asesor] de Banco Andino. Le llamo porque es un cliente que valoramos y queremos mejorar las condiciones de su crédito.\nHoy puedo ofrecerle una TEA preferente de ' + teaTxt + ', con una cuota aproximada de ' + fmt(cuota) + ' a 24 meses.\n¿Tiene unos minutos para revisarlo juntos?'
+: 'Hola, [Nombre]. Soy [Asesor] de Banco Andino.\nTenemos una propuesta para su crédito: TEA preferente de ' + teaTxt + ' y cuota aprox. de ' + fmt(cuota) + ' (24 meses).\n¿Le llamo hoy o mañana para contarle los detalles?';
+return {
+active: s.active, inactive: !s.active,
+statusLabel: s.active ? 'Acoplado' : 'Desacoplado',
+dockLabel: s.active ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9',
+dockBtnBg: s.active ? '#0F766E' : '#FFFFFF', dockBtnFg: s.active ? '#FFFFFF' : '#0F766E',
+toggleActive: () => this.setState({ active: !s.active }),
+soloRoja: s.soloRoja,
+toggleRoja: () => this.setState({ soloRoja: !s.soloRoja }),
+switchTrack: 'position: relative; width: 36px; height: 20px; border-radius: 999px; background: ' + (s.soloRoja ? '#B42318' : '#C3CED0'),
+switchKnob: 'position: absolute; top: 2px; left: ' + (s.soloRoja ? '18px' : '2px') + '; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF',
+chips, factors, coreRows,
+tea: s.tea, monto: s.monto,
+onTea: (e) => this.setState({ tea: parseFloat(e.target.value), copied: false }),
+onMonto: (e) => this.setState({ monto: parseInt(e.target.value, 10), copied: false }),
+teaLabel: teaTxt, montoLabel: fmt(s.monto), cuotaLabel: fmt(cuota),
+margenLabel: (margen < 0 ? '−' : '') + fmt(Math.abs(margen)),
+margenStyle: "font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: " + (ok ? '#067647' : '#B42318'),
+stamp: ok ? 'RENTABLE' : 'NO RENTABLE',
+stampStyle: 'font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; border: 2px solid ' + (ok ? '#067647' : '#B42318') + '; color: ' + (ok ? '#067647' : '#B42318') + '; transform: rotate(-3deg)',
+isCall: s.script === 'call', isWa: s.script === 'wa',
+pickCall: () => this.setState({ script: 'call', copied: false }),
+pickWa: () => this.setState({ script: 'wa', copied: false }),
+callBtnStyle: s.script === 'call' ? tabOn : tabOff,
+waBtnStyle: s.script === 'wa' ? tabOn : tabOff,
+scriptText,
+copyLabel: s.copied ? 'Copiado' : 'Copiar',
+copy: () => { try { navigator.clipboard.writeText(scriptText); } catch (e) {} this.setState({ copied: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

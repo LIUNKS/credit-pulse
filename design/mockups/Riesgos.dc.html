@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>CreditPulse v9 · Riesgos y TI</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#0F766E}a:hover{color:#0B5953}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #0B1A1E; background: #F4F6F6">
+
+<header style="min-height: 52px; background: #0B1A1E; color: #FFFFFF; display: flex; align-items: stretch; gap: 28px; padding: 0 20px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px">
+<!-- slot: assets/logo-creditpulse.png -->
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#13282E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">Credit<span style="color: #5EEAD4">Pulse</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #0B1A1E; background: #B6F03C; padding: 2px 6px; border-radius: 4px; font-weight: 500">v9</span>
+</div>
+<nav aria-label="Vistas" style="display: flex; gap: 4px; align-items: stretch">
+<a href="Main.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Asesor</a>
+<a href="Campana.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Campaña</a>
+<a href="Riesgos.dc.html" aria-current="page" style="display: flex; align-items: center; padding: 0 14px; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 3px solid #B6F03C; border-top: 3px solid transparent">Riesgos y TI</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px; border: 1px solid #2A444B; border-radius: 6px; padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D5E2E4">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #B6F03C"></span>
+prueba.csv · 68,248 filas · corte 2025-09-30
+</div>
+</div>
+</header>
+
+<main style="display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 28px">
+
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5E63">Riesgos y TI</div>
+<h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Operación mensual y uso responsable</h1>
+</div>
+
+<!-- Flujo -->
+<section aria-label="Flujo mensual" style="background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<li style="{{ s.box }}">
+<span style="{{ s.dot }}">{{ s.n }}</span>
+<span style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">{{ s.name }}</span>
+<span style="{{ s.subStyle }}">{{ s.sub }}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<!-- Carga + alertas -->
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-label="Carga de lote" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Carga de lote</h2>
+<div style="border: 2px dashed #9FB3B6; border-radius: 10px; background: #F7FAFA; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><polyline points="7,8 12,3 17,8"></polyline><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg>
+<div style="font-size: 14px; font-weight: 600">Arrastra aquí el CSV del cierre de mes</div>
+<div style="font-size: 12px; color: #4B5E63">Separador coma · UTF-8 · máx. 200 MB · columnas según diccionario v9</div>
+<label for="csv" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #0F766E; border-radius: 8px; color: #0F766E; font-size: 13px; font-weight: 600; cursor: pointer; background: #FFFFFF">Seleccionar archivo</label>
+<input id="csv" type="file" accept=".csv" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+</div>
+<div style="border: 1px solid #D9E1E2; border-radius: 10px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="14,3 14,9 20,9"></polyline></svg>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 500">cierre_2025-10.csv</span>
+<span style="color: #4B5E63">· 12.4 MB</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 500">64%</span>
+</div>
+<div role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de carga" style="height: 8px; background: #E4EAEB; border-radius: 4px; overflow: hidden; margin-top: 8px"><span style="display: block; width: 64%; height: 100%; background: #0F766E"></span></div>
+<div style="font-size: 12px; color: #4B5E63; margin-top: 6px">Paso 3 de 5 · Scoring v9 · 43,679 de 68,248 filas</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #E6F4F2; border-radius: 10px; padding: 10px 14px; font-size: 13px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12 10,17 19,7"></polyline></svg>
+<span>Último lote (corte 2025-09-30): <b style="font-family: 'JetBrains Mono', monospace">68,248</b> filas · <b style="font-family: 'JetBrains Mono', monospace">4,912</b> alertas rojas</span>
+</div>
+</section>
+
+<section aria-label="Alertas de calidad" style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Alertas de calidad</h2>
+<span style="margin-left: auto; font-size: 12px; color: #4B5E63">2 altas · 2 medias · 2 info</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ alerts }}" as="a" hint-placeholder-count="6">
+<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #EDF1F2">
+<span style="{{ a.pill }}">{{ a.sev }}</span>
+<span style="font-size: 13px">{{ a.msg }}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4B5E63; text-align: right">{{ a.rows }}</span>
+</li>
+</sc-for>
+</ul>
+</section>
+</div>
+
+<!-- Métricas -->
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-label="AUC" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">AUC por esquema de validación</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #4B5E63; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em">
+<th scope="col" style="text-align: left; padding: 8px 0; border-bottom: 1px solid #D9E1E2; font-weight: 600">Modelo</th>
+<th scope="col" style="text-align: right; padding: 8px 0; border-bottom: 1px solid #D9E1E2; font-weight: 600">Temporal</th>
+<th scope="col" style="text-align: right; padding: 8px 0; border-bottom: 1px solid #D9E1E2; font-weight: 600">Anidado</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 12px 0; border-bottom: 1px solid #EDF1F2; font-weight: 500">Baseline v1</th><td style="text-align: right; font-family: 'JetBrains Mono', monospace; border-bottom: 1px solid #EDF1F2">0.712</td><td style="text-align: right; font-family: 'JetBrains Mono', monospace; border-bottom: 1px solid #EDF1F2">0.726</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 12px 0; font-weight: 700; color: #0F766E">Modelo v9</th><td style="text-align: right; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #0F766E">0.803</td><td style="text-align: right; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #0F766E">0.817</td></tr>
+</tbody>
+</table>
+<p style="margin: 12px 0 0; font-size: 12px; color: #4B5E63; line-height: 1.5">Temporal: entrena con cortes anteriores y valida en el último. Anidado: validación cruzada interna sin fuga de información entre folds.</p>
+</section>
+
+<section aria-label="Curva de lift" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Validación con TARGET (datos históricos)</h2>
+<div style="margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: #4B5E63">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 0; border-top: 2px dashed #8FA3A7"></span>Aleatorio</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 3px; background: #5E7A80"></span>Baseline v1</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 3px; background: #0F766E"></span>Modelo v9</span>
+</div>
+</div>
+<svg viewBox="0 0 520 250" width="100%" height="250" role="img" aria-label="Curva de lift acumulada: con el 20% de la población contactada, v9 captura 59% de las fugas, v1 40% y aleatorio 20%" style="margin-top: 8px; font-family: 'JetBrains Mono', monospace">
+<g stroke="#EDF1F2" stroke-width="1">
+<line x1="50" y1="20" x2="500" y2="20"></line><line x1="50" y1="67.5" x2="500" y2="67.5"></line><line x1="50" y1="115" x2="500" y2="115"></line><line x1="50" y1="162.5" x2="500" y2="162.5"></line>
+</g>
+<line x1="50" y1="210" x2="500" y2="210" stroke="#9FB3B6"></line>
+<line x1="50" y1="20" x2="50" y2="210" stroke="#9FB3B6"></line>
+<g font-size="10" fill="#4B5E63" text-anchor="end">
+<text x="44" y="24">100%</text><text x="44" y="71">75%</text><text x="44" y="119">50%</text><text x="44" y="166">25%</text><text x="44" y="214">0</text>
+</g>
+<g font-size="10" fill="#4B5E63" text-anchor="middle">
+<text x="50" y="226">0%</text><text x="140" y="226">20%</text><text x="230" y="226">40%</text><text x="320" y="226">60%</text><text x="410" y="226">80%</text><text x="500" y="226">100%</text>
+</g>
+<text x="275" y="244" font-size="10" fill="#4B5E63" text-anchor="middle">Población contactada (ordenada por score)</text>
+<polyline points="50,210 500,20" fill="none" stroke="#8FA3A7" stroke-width="2" stroke-dasharray="5 4"></polyline>
+<polyline points="50,210 95,164.4 140,134 185,111.2 230,92.2 275,75.1 320,61.8 365,48.5 410,37.1 455,27.6 500,20" fill="none" stroke="#5E7A80" stroke-width="2.5" stroke-linejoin="round"></polyline>
+<polyline points="50,210 95,137.8 140,97.9 185,73.2 230,56.1 275,44.7 320,35.2 365,29.5 410,25.7 455,21.9 500,20" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-linejoin="round"></polyline>
+<line x1="140" y1="20" x2="140" y2="210" stroke="#0B1A1E" stroke-width="1" stroke-dasharray="2 3"></line>
+<circle cx="140" cy="97.9" r="4.5" fill="#0F766E"></circle>
+<rect x="148" y="84" width="104" height="22" rx="4" fill="#0B1A1E"></rect>
+<text x="200" y="99" font-size="11" fill="#FFFFFF" text-anchor="middle">top 20% → 59%</text>
+</svg>
+</section>
+</div>
+
+<!-- Sesgos + uso responsable -->
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-label="Sesgos" style="flex: 999 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Sesgos</h2>
+<div style="margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: #4B5E63">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #5E7A80"></span>Probabilidad media</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #0F766E"></span>% de la selección top</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 2px; height: 12px; background: #0B1A1E"></span>% en la población</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div>
+<div style="font-size: 12px; font-weight: 600; color: #4B5E63; margin-bottom: 8px">Por género</div>
+<sc-for list="{{ genero }}" as="g" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 10px">
+<span style="font-size: 12px">{{ g.label }}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 6px"><span style="{{ g.pBar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ g.p }}</span></div>
+<div style="display: flex; align-items: center; gap: 6px; position: relative"><span style="{{ g.sBar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ g.s }}</span><span style="{{ g.popMark }}"></span></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div>
+<div style="font-size: 12px; font-weight: 600; color: #4B5E63; margin-bottom: 8px">Por rango de edad</div>
+<sc-for list="{{ edad }}" as="g" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 10px">
+<span style="font-size: 12px">{{ g.label }}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 6px"><span style="{{ g.pBar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ g.p }}</span></div>
+<div style="display: flex; align-items: center; gap: 6px; position: relative"><span style="{{ g.sBar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">{{ g.s }}</span><span style="{{ g.popMark }}"></span></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; background: #F4F6F6; border-radius: 8px; padding: 10px 12px"><b>Cómo leerlo:</b> si la barra verde queda cerca de la marca negra, el grupo entra a la selección en la misma proporción en que existe en la cartera. Hoy la mayor brecha es 18–29 años (+5 pp). Género y edad no se usan para decidir la oferta; se revisa en cada corte.</p>
+</section>
+
+<section aria-label="Uso responsable" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px; flex: 1">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Privacidad</h2>
+</div>
+<ul style="margin: 10px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6">
+<li>Solo se procesa <span style="font-family: 'JetBrains Mono', monospace">ID_REGISTRO</span> anonimizado.</li>
+<li>Sin PII: ni nombres, DNI, teléfonos ni direcciones.</li>
+<li>Los datos no salen de la infraestructura del banco.</li>
+</ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px; flex: 1">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><line x1="12" y1="8" x2="12" y2="8.5"></line></svg>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Declaración de uso de IA</h2>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.6">CreditPulse v9 prioriza a quién contactar y sugiere un guion. No aprueba ni rechaza créditos: la decisión final la toma siempre una persona del banco.</p>
+</div>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":1380}}'>
+class Component extends DCLogic {
+renderVals() {
+const stepDefs = [
+['Cierre de mes', 'listo · 2025-10-31', 'done'],
+['Validación de calidad', '6 alertas', 'done'],
+['Scoring v9', 'en curso · 64%', 'active'],
+['Plug-in Core', 'pendiente', 'todo'],
+['Listas CRM', 'pendiente', 'todo']
+];
+const steps = stepDefs.map(([name, sub, st], i) => ({
+n: st === 'done' ? '✓' : String(i + 1), name, sub,
+box: 'display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; ' + (st === 'active' ? 'background: #0B1A1E; color: #FFFFFF; box-shadow: 0 0 0 3px #B6F03C' : st === 'done' ? 'background: #E6F4F2; color: #0B1A1E' : 'background: #F4F6F6; color: #4B5E63'),
+dot: 'flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; ' + (st === 'active' ? 'background: #B6F03C; color: #0B1A1E' : st === 'done' ? 'background: #0F766E; color: #FFFFFF' : 'background: #FFFFFF; color: #4B5E63; border: 1px solid #C3CED0'),
+subStyle: 'font-size: 12px; ' + (st === 'active' ? 'color: #B6F03C' : 'color: #4B5E63')
+}));
+const sev = {
+'ALTA': 'background: #B42318; color: #FFFFFF',
+'MEDIA': 'background: #F2C230; color: #3A2A00',
+'INFO': 'background: #E4EAEB; color: #13282E'
+};
+const alerts = [
+['ALTA', 'INGRESO nulo o igual a cero', '1,284 filas'],
+['ALTA', 'ID_REGISTRO duplicado', '37 filas'],
+['MEDIA', 'Fecha de corte distinta a 2025-09-30', '212 filas'],
+['MEDIA', 'TEA fuera de rango (> 99%)', '18 filas'],
+['INFO', 'Edad imputada con la mediana', '506 filas'],
+['INFO', 'Columnas extra ignoradas (2)', 'todas']
+].map(([s, msg, rows]) => ({ sev: s, msg, rows, pill: 'display: inline-block; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 3px 0; border-radius: 4px; ' + sev[s] }));
+const mk = ([label, p, s, pop]) => ({
+label, p: (p * 100).toFixed(1) + '%', s: s + '%',
+pBar: 'display: block; height: 10px; border-radius: 2px; background: #5E7A80; width: ' + Math.round(p * 100 * 1.6) + '%',
+sBar: 'display: block; height: 10px; border-radius: 2px; background: #0F766E; width: ' + Math.round(s * 0.9) + '%',
+popMark: 'position: absolute; top: -2px; left: ' + (pop * 0.9) + '%; width: 2px; height: 14px; background: #0B1A1E'
+});
+const genero = [['F', 0.29, 47, 46], ['M', 0.27, 53, 54]].map(mk);
+const edad = [['18–29', 0.34, 24, 19], ['30–44', 0.30, 41, 38], ['45–59', 0.24, 27, 31], ['60+', 0.19, 8, 12]].map(mk);
+return { steps, alerts, genero, edad };
+}
+}
+</script>
+</body>
+</html>

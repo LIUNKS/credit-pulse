@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>CreditPulse v9 · Campaña del mes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#0F766E}a:hover{color:#0B5953}
+input[type=range]{accent-color:#0F766E}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #0B1A1E; background: #F4F6F6">
+
+<header style="min-height: 52px; background: #0B1A1E; color: #FFFFFF; display: flex; align-items: stretch; gap: 28px; padding: 0 20px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px">
+<!-- slot: assets/logo-creditpulse.png -->
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#13282E"></rect><polyline points="4,16 9,16 11.5,10 15,20 18,13 20,16 24,16" fill="none" stroke="#B6F03C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">Credit<span style="color: #5EEAD4">Pulse</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #0B1A1E; background: #B6F03C; padding: 2px 6px; border-radius: 4px; font-weight: 500">v9</span>
+</div>
+<nav aria-label="Vistas" style="display: flex; gap: 4px; align-items: stretch">
+<a href="Main.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Asesor</a>
+<a href="Campana.dc.html" aria-current="page" style="display: flex; align-items: center; padding: 0 14px; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 3px solid #B6F03C; border-top: 3px solid transparent">Campaña</a>
+<a href="Riesgos.dc.html" style="display: flex; align-items: center; padding: 0 14px; color: #A9BCC0; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; border-top: 3px solid transparent">Riesgos y TI</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px; border: 1px solid #2A444B; border-radius: 6px; padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D5E2E4">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #B6F03C"></span>
+prueba.csv · 68,248 filas · corte 2025-09-30
+</div>
+</div>
+</header>
+
+<main style="display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 28px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5E63">Jefe comercial</div>
+<h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">Campaña del mes</h1>
+</div>
+<button type="button" style="margin-left: auto; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #0F766E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><polyline points="7,10 12,15 17,10"></polyline><path d="M4 19h16"></path></svg>
+Descargar lista para CRM
+</button>
+</div>
+
+<!-- Controles -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 16px 20px">
+<div style="grid-column: span 2; min-width: 0">
+<label for="cap" style="display: flex; justify-content: space-between; font-size: 13px; color: #4B5E63; font-weight: 500">Capacidad de contacto <b style="color: #0B1A1E; font-family: 'JetBrains Mono', monospace">5,000 contactos</b></label>
+<input id="cap" type="range" min="1000" max="20000" step="500" value="5000" style="width: 100%; height: 28px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #4B5E63; font-family: 'JetBrains Mono', monospace"><span>1,000</span><span>20,000</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="motivo" style="font-size: 13px; color: #4B5E63; font-weight: 500">Motivo</label>
+<select id="motivo" style="height: 40px; border: 1px solid #C3CED0; border-radius: 8px; padding: 0 10px; font-family: Inter, sans-serif; font-size: 14px; color: #0B1A1E; background: #FFFFFF">
+<option>Todos los motivos</option><option>Retención urgente</option><option>Compra de deuda externa</option><option>Consolidación de tarjeta</option><option>Renovación</option>
+</select>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="conv" style="font-size: 13px; color: #4B5E63; font-weight: 500">Conversión (%)</label>
+<input id="conv" type="number" value="25" style="height: 40px; box-sizing: border-box; border: 1px solid #C3CED0; border-radius: 8px; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="costo" style="font-size: 13px; color: #4B5E63; font-weight: 500">Costo / contacto (S/)</label>
+<input id="costo" type="number" value="12" style="height: 40px; box-sizing: border-box; border: 1px solid #C3CED0; border-radius: 8px; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; width: 100%">
+</div>
+</div>
+</div>
+
+<!-- Titular -->
+<div style="background: #0B1A1E; color: #FFFFFF; border-radius: 12px; padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; max-width: 980px">v9 captura <span style="color: #B6F03C; font-weight: 700">1,718 créditos</span> y <span style="color: #B6F03C; font-weight: 700">S/ 16,237,777</span> más que v1 con la misma capacidad (5,000 contactos).</p>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9BCC0">Créditos y saldo en riesgo dentro de la lista</span>
+</div>
+
+<!-- Tarjetas -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+<article style="{{ c.box }}">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">{{ c.name }}</h2>
+<sc-if value="{{ c.hero }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: #B6F03C; color: #0B1A1E; padding: 2px 8px; border-radius: 999px">RECOMENDADO</span></sc-if>
+</div>
+<dl style="margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; column-gap: 12px; font-size: 13px">
+<dt style="color: #4B5E63">Créditos esperados</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ c.creditos }}</dd>
+<dt style="color: #4B5E63">S/ en juego</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ c.juego }}</dd>
+<dt style="color: #4B5E63">Captados (25%)</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ c.captados }}</dd>
+<dt style="color: #4B5E63">Costo de campaña</dt><dd style="margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ c.costo }}</dd>
+</dl>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #D9E1E2; margin-top: 12px; padding-top: 10px">
+<span style="font-size: 13px; font-weight: 600">Neto</span>
+<span style="{{ c.netoStyle }}">{{ c.neto }}</span>
+</div>
+<sc-if value="{{ c.hero }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+<div style="background: #E6F4F2; border-radius: 8px; padding: 8px 10px"><div style="font-size: 11px; color: #0B5953; font-weight: 600">vs. Baseline v1</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #0B1A1E">+1,718 créditos</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B1A1E">+S/ 4,059,444 neto</div></div>
+<div style="background: #E6F4F2; border-radius: 8px; padding: 8px 10px"><div style="font-size: 11px; color: #0B5953; font-weight: 600">vs. Aleatorio</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: #0B1A1E">+2,902 créditos</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B1A1E">+S/ 7,075,522 neto</div></div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+
+<!-- Gráfico + tabla -->
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-label="Comparativo de modelos" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Comparativo con 5,000 contactos</h2>
+<div style="font-size: 12px; color: #4B5E63; margin-bottom: 14px">Créditos esperados y S/ en juego por modelo</div>
+<div style="font-size: 12px; font-weight: 600; color: #4B5E63; margin-bottom: 6px">Créditos esperados</div>
+<sc-for list="{{ barsA }}" as="b" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 8px">
+<span style="font-size: 12px">{{ b.label }}</span>
+<div style="display: flex; align-items: center; gap: 8px"><span style="{{ b.bar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ b.val }}</span></div>
+</div>
+</sc-for>
+<div style="font-size: 12px; font-weight: 600; color: #4B5E63; margin: 14px 0 6px">S/ en juego</div>
+<sc-for list="{{ barsB }}" as="b" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 8px">
+<span style="font-size: 12px">{{ b.label }}</span>
+<div style="display: flex; align-items: center; gap: 8px"><span style="{{ b.bar }}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ b.val }}</span></div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 16px; margin-top: 14px; font-size: 11px; color: #4B5E63">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #B9C7C9"></span>Sin modelo</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #5E7A80"></span>Baseline v1</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #0F766E"></span>Modelo v9</span>
+</div>
+</section>
+
+<section aria-label="Clientes a contactar" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #D9E1E2; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Clientes a contactar</h2>
+<span style="font-size: 12px; color: #4B5E63">ordenados por p_v9 · clic en una fila para abrir en Asesor</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px">
+<thead>
+<tr style="text-align: left; color: #4B5E63; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase">
+<th scope="col" style="padding: 8px 10px; border-bottom: 1px solid #D9E1E2; font-weight: 600">ID_REGISTRO</th>
+<th scope="col" style="padding: 8px 10px; border-bottom: 1px solid #D9E1E2; font-weight: 600; text-align: right">p_v9</th>
+<th scope="col" style="padding: 8px 10px; border-bottom: 1px solid #D9E1E2; font-weight: 600">Nivel</th>
+<th scope="col" style="padding: 8px 10px; border-bottom: 1px solid #D9E1E2; font-weight: 600">Motivo</th>
+<th scope="col" style="padding: 8px 10px; border-bottom: 1px solid #D9E1E2; font-weight: 600; text-align: right">Ticket</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<tr>
+<td style="padding: 7px 10px; border-bottom: 1px solid #EDF1F2"><a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">{{ r.id }}</a></td>
+<td style="padding: 7px 10px; border-bottom: 1px solid #EDF1F2; text-align: right; font-family: 'JetBrains Mono', monospace">{{ r.p }}</td>
+<td style="padding: 7px 10px; border-bottom: 1px solid #EDF1F2"><span style="{{ r.pill }}">{{ r.nivel }}</span></td>
+<td style="padding: 7px 10px; border-bottom: 1px solid #EDF1F2">{{ r.motivo }}</td>
+<td style="padding: 7px 10px; border-bottom: 1px solid #EDF1F2; text-align: right; font-family: 'JetBrains Mono', monospace">{{ r.ticket }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<nav aria-label="Paginación" style="display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; font-size: 12px; color: #4B5E63">
+<span style="margin-right: auto">1–10 de 5,000</span>
+<button type="button" aria-label="Página anterior" style="width: 32px; height: 32px; border: 1px solid #C3CED0; border-radius: 6px; background: #FFFFFF; color: #4B5E63; cursor: pointer">‹</button>
+<button type="button" aria-current="page" style="min-width: 32px; height: 32px; border: 1px solid #0F766E; border-radius: 6px; background: #0F766E; color: #FFFFFF; font-weight: 600; cursor: pointer">1</button>
+<button type="button" style="min-width: 32px; height: 32px; border: 1px solid #C3CED0; border-radius: 6px; background: #FFFFFF; color: #0B1A1E; cursor: pointer">2</button>
+<button type="button" style="min-width: 32px; height: 32px; border: 1px solid #C3CED0; border-radius: 6px; background: #FFFFFF; color: #0B1A1E; cursor: pointer">3</button>
+<span>…</span>
+<button type="button" style="min-width: 40px; height: 32px; border: 1px solid #C3CED0; border-radius: 6px; background: #FFFFFF; color: #0B1A1E; cursor: pointer">500</button>
+<button type="button" aria-label="Página siguiente" style="width: 32px; height: 32px; border: 1px solid #C3CED0; border-radius: 6px; background: #FFFFFF; color: #0B1A1E; cursor: pointer">›</button>
+</nav>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+const baseBox = 'background: #FFFFFF; border-radius: 12px; padding: 18px 20px; border: 1px solid #D9E1E2';
+const cards = [
+{ name: 'Sin modelo (aleatorio)', hero: false, creditos: '920', juego: 'S/ 7,820,000', captados: 'S/ 1,955,000', costo: 'S/ 60,000', neto: 'S/ 1,895,000', box: baseBox },
+{ name: 'Baseline v1', hero: false, creditos: '2,104', juego: 'S/ 19,884,310', captados: 'S/ 4,971,078', costo: 'S/ 60,000', neto: 'S/ 4,911,078', box: baseBox },
+{ name: 'Modelo v9', hero: true, creditos: '3,822', juego: 'S/ 36,122,087', captados: 'S/ 9,030,522', costo: 'S/ 60,000', neto: 'S/ 8,970,522', box: 'background: #FFFFFF; border-radius: 12px; padding: 18px 20px; border: 2px solid #0F766E; box-shadow: 0 8px 24px rgba(15,118,110,0.14)' }
+].map((c) => ({ ...c, netoStyle: "font-family: 'Space Grotesk', sans-serif; font-size: " + (c.hero ? '26px' : '20px') + '; font-weight: 700; color: ' + (c.hero ? '#0F766E' : '#0B1A1E') }));
+const colors = ['#B9C7C9', '#5E7A80', '#0F766E'];
+const labels = ['Sin modelo', 'Baseline v1', 'Modelo v9'];
+const bar = (v, max, i) => 'display: block; height: 18px; border-radius: 4px; width: ' + Math.round(v / max * 78) + '%; background: ' + colors[i];
+const a = [920, 2104, 3822];
+const b = [7820000, 19884310, 36122087];
+const barsA = a.map((v, i) => ({ label: labels[i], val: v.toLocaleString('en-US'), bar: bar(v, 3822, i) }));
+const barsB = b.map((v, i) => ({ label: labels[i], val: 'S/ ' + (v / 1e6).toFixed(1) + ' M', bar: bar(v, 36122087, i) }));
+const pills = {
+'CRÍTICO': 'background: #B42318; color: #FFFFFF',
+'ALTO': 'background: #C2540A; color: #FFFFFF'
+};
+const rows = [
+['0048213', 0.780, 'CRÍTICO', 'Retención urgente', 'S/ 8,500'],
+['0102774', 0.761, 'CRÍTICO', 'Compra de deuda externa', 'S/ 12,300'],
+['0066530', 0.744, 'CRÍTICO', 'Retención urgente', 'S/ 6,900'],
+['0031198', 0.731, 'CRÍTICO', 'Consolidación de tarjeta', 'S/ 4,800'],
+['0119052', 0.718, 'CRÍTICO', 'Compra de deuda externa', 'S/ 15,600'],
+['0087401', 0.702, 'CRÍTICO', 'Renovación', 'S/ 9,200'],
+['0012966', 0.694, 'ALTO', 'Consolidación de tarjeta', 'S/ 5,400'],
+['0094318', 0.688, 'ALTO', 'Retención urgente', 'S/ 7,750'],
+['0058827', 0.679, 'ALTO', 'Compra de deuda externa', 'S/ 11,000'],
+['0140035', 0.671, 'ALTO', 'Renovación', 'S/ 10,400']
+].map(([id, p, nivel, motivo, ticket]) => ({ id, p: p.toFixed(3), nivel, motivo, ticket, pill: 'display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; ' + pills[nivel] }));
+return { cards, barsA, barsB, rows };
+}
+}
+</script>
+</body>
+</html>
