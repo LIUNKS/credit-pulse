@@ -36,7 +36,7 @@ Modelo `v9`: 171 variables estacionarias y ensamble Logit anidado de 4 familias 
    .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
    pip install -r requirements.txt
    ```
-   Importante: `scikit-learn==1.9.0` y `scipy==1.16.3` deben quedar exactamente así; `models/motor_v9_cpu.joblib` se serializó con ellos.
+   Importante: `scikit-learn==1.9.0` y `scipy==1.16.0` deben quedar exactamente así (versiones de `requirements.txt`); `models/motor_v9_cpu.joblib` se serializó con ellos.
 2. Descarga los datos de Kaggle y colócalos en `data/` (`entrenamiento.csv`, `prueba.csv`, `plantilla_envio.csv`, `diccionario.xlsx`).
 3. Entrena `v9` y genera el envío (`--stage prep|trees|nontrees|blend|all`; usa XGBoost, con CUDA si hay GPU):
    ```bash
