@@ -4,6 +4,7 @@ import { useCampana } from '../api/hooks'
 import type { Motivo } from '../api/tipos'
 import { Aviso } from '../componentes/Aviso'
 import { Cargando } from '../componentes/Cargando'
+import { Overline } from '../componentes/ui'
 import { SUPUESTOS } from '../supuestos'
 import { Comparativa } from './campana/Comparativa'
 import { Controles, type SupuestosUI } from './campana/Controles'
@@ -27,20 +28,30 @@ export default function Campana() {
   const q = useCampana({ capacidad: debounced, motivo, offset, limit: POR_PAGINA })
 
   return (
-    <div className="space-y-3 bg-plugin-fondo p-4 text-plugin-texto">
+    <div className="flex flex-col gap-4 bg-plugin-fondo px-6 pb-7 pt-5 text-plugin-texto">
+      <div className="flex flex-wrap items-end gap-3">
+        <div>
+          <Overline>Jefe comercial</Overline>
+          <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
+        </div>
+        <a href={urlCampanaCsv({ capacidad: debounced, motivo })} download
+          className="ml-auto flex min-h-11 items-center gap-2 rounded-md bg-plugin-acento px-[18px] text-sm font-semibold text-white hover:bg-plugin-acento-hover">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12" /><polyline points="7,10 12,15 17,10" /><path d="M4 19h16" />
+          </svg>
+          Descargar lista para CRM
+        </a>
+      </div>
       <Controles capacidad={capacidad} onCapacidad={setCapacidad} motivo={motivo}
         onMotivo={(m) => { setMotivo(m); setOffset(0) }} supuestos={supuestos} onSupuestos={setSupuestos} />
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
-        <div className={q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}>
-          <div className="space-y-3">
-            <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
-            <div className="grid grid-cols-[2fr_3fr] gap-3">
-              <Comparativa resultados={q.data.resultados} />
-              <TablaTop top={q.data.top} offset={offset} onOffset={setOffset}
-                csv={urlCampanaCsv({ capacidad: debounced, motivo })} />
-            </div>
+        <div className={`flex flex-col gap-4 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
+          <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
+          <div className="flex flex-wrap items-stretch gap-4">
+            <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} />
+            <TablaTop top={q.data.top} offset={offset} onOffset={setOffset} />
           </div>
         </div>
       )}
