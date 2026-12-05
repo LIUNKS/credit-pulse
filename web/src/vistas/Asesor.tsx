@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useCliente, useDestacados } from '../api/hooks'
 import type { ClienteDetalle } from '../api/tipos'
 import { Aviso } from '../componentes/Aviso'
@@ -24,6 +24,12 @@ export default function Asesor() {
   const id = params.get('id') ?? dest.data?.[0]?.id ?? null
   const q = useCliente(id)
   const [previo, setPrevio] = useState<{ id: string; d: ClienteDetalle }>()
+  const buscarRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const f3 = (e: KeyboardEvent) => { if (e.key === 'F3') { e.preventDefault(); buscarRef.current?.focus() } }
+    window.addEventListener('keydown', f3)
+    return () => window.removeEventListener('keydown', f3)
+  }, [])
   const [activo, setActivo] = useState(false)
   useEffect(() => { if (q.data && id) setPrevio({ id, d: q.data }) }, [q.data, id])
   // 404: se conserva la ficha anterior
@@ -31,7 +37,7 @@ export default function Asesor() {
   const no404 = q.error?.message
   return (
     <div>
-      <Buscador actual={vista?.id ?? ''} onElegir={(x) => { location.hash = `asesor?id=${encodeURIComponent(x)}` }} />
+      <Buscador inputRef={buscarRef} actual={vista?.id ?? ''} onElegir={(x) => { location.hash = `asesor?id=${encodeURIComponent(x)}` }} />
       {q.error && (
         <Aviso
           mensaje={(q.error as { status?: number }).status === 404 ? `Cliente no encontrado: ${id}` : no404 ?? 'Error'}
@@ -39,7 +45,7 @@ export default function Asesor() {
         />
       )}
       <div className="flex flex-wrap items-stretch gap-5 px-6 pb-6 pt-5">
-        {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
+        {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} onBuscar={() => buscarRef.current?.focus()} onRefrescar={() => void q.refetch()} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
         {!vista ? (
           <Cargando cls="min-w-0 flex-[999_1_560px]" />
         ) : activo ? (
