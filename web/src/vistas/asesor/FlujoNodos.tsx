@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { Background, BackgroundVariant, Controls, Handle, Position, ReactFlow, type Edge, type Node, type NodeProps } from '@xyflow/react'
+import '@xyflow/react/dist/style.css'
 import type { ClienteDetalle, Nivel } from '../../api/tipos'
 import { pct, soles } from '../../lib/formato'
 import { simular } from '../../lib/finanzas'
@@ -18,18 +20,26 @@ const Fila = ({ k, v, cls = '' }: { k: string; v: ReactNode; cls?: string }) => 
   </div>
 )
 
-const Puerto = ({ lado, top = 22, data }: { lado: 'in' | 'out'; top?: number; data: string }) => (
-  <span aria-hidden="true" {...{ [`data-${lado}`]: data }} style={{ top }}
-    className={`absolute z-10 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-white bg-plugin-acento ring-1 ring-plugin-acento ${lado === 'in' ? '-left-1.5' : '-right-1.5'}`} />
-)
+const manija = '!h-3 !w-3 !border-2 !border-white !bg-plugin-acento'
 
-type Wire = { d: string }
+type Datos = { t: string; i: number; ent: boolean; sal: boolean; cuerpo: ReactNode }
+function NodoFlujo({ data }: NodeProps<Node<Datos>>) {
+  const { t, i, ent, sal, cuerpo } = data
+  return (
+    <div style={{ animationDelay: `${i * 120}ms` }} className="flujo-nodo w-[230px] rounded-lg border border-plugin-borde bg-white shadow-card">
+      <div className="rounded-t-lg bg-plugin-primario px-3 py-1.5 font-display text-[13px] font-semibold text-plugin-sobre-ink">{t}</div>
+      <div className="px-3 py-2">{cuerpo}</div>
+      {ent && <Handle type="target" position={Position.Left} className={manija} style={{ top: 16 }} />}
+      {sal && <Handle type="source" position={Position.Right} className={manija} style={{ top: 16 }} />}
+    </div>
+  )
+}
+const tipos = { paso: NodoFlujo }
 
 export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
   const { core: c, plugin: p } = d
   const [abierto, setAbierto] = useState(true)
-  const [wires, setWires] = useState<Wire[]>([])
-  const caja = useRef<HTMLDivElement>(null)
+  const reducido = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   const o = p.contraoferta
   const s = simular(o, o.tasa_actual, o.ticket_estimado)
 
@@ -72,35 +82,26 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
     </> },
     { t: 'Guion', puertos: 'in2', cuerpo: <>
       <div className="text-xs text-plugin-suave">Listo para generar</div>
-      {['Llamada', 'WhatsApp'].map((k, i) => (
+      {['Llamada', 'WhatsApp'].map((k) => (
         <div key={k} className="relative mt-2 rounded-md bg-plugin-fondo px-2 py-1 text-xs font-semibold">
-          {k}<Puerto lado="out" data={`6-${i}`} top={14} />
+          {k}<Handle id={k} type="source" position={Position.Right} className={manija} />
         </div>
       ))}
     </> },
   ]
 
-  useLayoutEffect(() => {
-    const el = caja.current
-    if (!el || !abierto) return
-    const calc = () => {
-      const r = el.getBoundingClientRect()
-      const pos = (q: string) => { const b = el.querySelector(q)?.getBoundingClientRect(); return b ? { x: b.left + b.width / 2 - r.left, y: b.top + b.height / 2 - r.top } : null }
-      const w: Wire[] = []
-      for (let i = 1; i < nodos.length; i++) {
-        const a = pos(`[data-out="${i}"]`), b = pos(`[data-in="${i + 1}"]`)
-        if (!a || !b) continue
-        const k = Math.max(40, Math.abs(b.x - a.x) / 2)
-        w.push({ d: `M${a.x} ${a.y} C${a.x + k} ${a.y} ${b.x - k} ${b.y} ${b.x} ${b.y}` })
-      }
-      setWires(w)
-    }
-    calc()
-    const ro = new ResizeObserver(calc)
-    ro.observe(el)
-    return () => ro.disconnect()
+  const resumen = nodos.map((n, i) => `Paso ${i + 1}: ${n.t}`)
+  const { rfNodos, rfAristas } = useMemo(() => ({
+    rfNodos: nodos.map((n, i): Node<Datos> => ({
+      id: String(i), type: 'paso', position: { x: i * 290, y: 0 }, draggable: false, selectable: false,
+      data: { t: n.t, i, ent: n.puertos === 'ambos' || n.puertos === 'in2', sal: n.puertos === 'ambos' || n.puertos === 'out', cuerpo: n.cuerpo },
+    })),
+    rfAristas: nodos.slice(1).map((_, i): Edge => ({
+      id: `e${i}`, source: String(i), target: String(i + 1), animated: !reducido, selectable: false,
+      sourceHandle: undefined, style: { stroke: '#0f766e', strokeWidth: 2 },
+    })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [abierto, d])
+  }), [d, reducido])
 
   return (
     <section aria-label="Cómo llegó CreditPulse a esta recomendación" className="mx-6 mb-6 rounded-xl border border-plugin-borde bg-plugin-panel shadow-card">
@@ -115,27 +116,14 @@ export default function FlujoNodos({ d }: { d: ClienteDetalle }) {
         </button>
       </div>
       {abierto && (
-        <div className="overflow-x-auto border-t border-plugin-esqueleto">
-          <div ref={caja} className="relative min-w-[900px] bg-plugin-fondo p-5 min-[1100px]:min-w-0">
-            <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-              {wires.map((w, i) => (
-                <g key={i}>
-                  <path d={w.d} fill="none" stroke="#0f766e" strokeOpacity="0.35" strokeWidth="2" />
-                  <path d={w.d} fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinecap="round" className="flujo-pulso" style={{ animationDelay: `${i * 350}ms` }} />
-                </g>
-              ))}
-            </svg>
-            <ol key={c.id} className="relative flex flex-wrap justify-center gap-x-10 gap-y-6">
-              {nodos.map((n, i) => (
-                <li key={n.t} aria-label={`Paso ${i + 1}: ${n.t}`} style={{ animationDelay: `${i * 120}ms` }}
-                  className="flujo-nodo relative min-w-[190px] flex-1 basis-[190px] rounded-lg border border-plugin-borde bg-white shadow-card">
-                  <div className="rounded-t-lg bg-plugin-primario px-3 py-1.5 font-display text-[13px] font-semibold text-plugin-sobre-ink">{n.t}</div>
-                  <div className="px-3 py-2">{n.cuerpo}</div>
-                  {(n.puertos === 'ambos' || n.puertos === 'in2') && <Puerto lado="in" data={String(i + 1)} />}
-                  {(n.puertos === 'ambos' || n.puertos === 'out') && <Puerto lado="out" data={String(i + 1)} />}
-                </li>
-              ))}
-            </ol>
+        <div className="border-t border-plugin-esqueleto">
+          <ol className="sr-only">{resumen.map((r) => <li key={r}>{r}</li>)}</ol>
+          <div role="group" aria-label="Diagrama del flujo: datos del Core, modelo, factores, acción, oferta y guion" className="h-[320px] bg-plugin-fondo">
+            <ReactFlow key={c.id} nodes={rfNodos} edges={rfAristas} nodeTypes={tipos} fitView fitViewOptions={{ padding: 0.1 }} minZoom={0.2}
+              nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} zoomOnScroll={false} panOnDrag>
+              <Background variant={BackgroundVariant.Dots} color="#b9c7c9" gap={18} />
+              <Controls showInteractive={false} />
+            </ReactFlow>
           </div>
         </div>
       )}

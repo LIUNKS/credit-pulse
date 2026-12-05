@@ -71,11 +71,10 @@ body { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1
 @keyframes pulso-neto { 30% { transform: scale(1.08); text-shadow: 0 0 14px #b6f03c; } }
 @keyframes barra { from { transform: scaleX(0); } }
 
-/* Flujo de nodos: pulso de datos sobre los cables y entrada escalonada */
-@keyframes flujo-pulso { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -160; } }
+/* Flujo de nodos: entrada escalonada y atribución discreta */
 @keyframes flujo-nodo { from { opacity: 0; transform: translateY(8px); } }
-.flujo-pulso { stroke-dasharray: 0; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .flujo-pulso { stroke-dasharray: 14 66; opacity: 1; animation: flujo-pulso 2.4s linear infinite; }
   .flujo-nodo { animation: flujo-nodo 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 }
+.react-flow__attribution { opacity: 0.5; font-size: 9px; }
+.react-flow__controls-button { width: 22px; height: 22px; }
