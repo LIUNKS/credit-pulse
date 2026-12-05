@@ -2,45 +2,72 @@ import type { FichaCore as Ficha } from '../../api/tipos'
 import { num, pct, soles } from '../../lib/formato'
 
 const TABS = ['Datos generales', 'Créditos', 'RCC', 'Garantías', 'Historial']
+const MENUS = [['A', 'rchivo'], ['C', 'onsulta'], ['O', 'peraciones'], ['R', 'eportes']]
+const FKEYS = [['F3', 'Buscar'], ['F5', 'Refrescar'], ['F8', 'Cronograma'], ['F12', 'Salir']]
 
-export default function FichaCore({ c, cargando }: { c: Ficha; cargando?: boolean }) {
+export default function FichaCore({ c, cargando, activo, onToggle }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void }) {
   const filas: [string, string][] = [
     ['ID_REGISTRO', c.id],
-    ['FECHA CORTE', c.fecha_corte],
-    ['SALDO VIGENTE', soles(c.saldo_vigente)],
-    ['TASA ACTUAL (TEA)', pct(c.tasa_actual)],
-    ['CUOTAS PAGADAS', num(c.cuotas_pagadas)],
-    ['MESES PENDIENTES', num(c.meses_pendientes)],
-    ['AVANCE CUOTAS', pct(c.avance_cuotas)],
-    ['CALIFICACIÓN RCC', c.calificacion_rcc || '—'],
-    ['PEOR ATRASO RCC (DÍAS)', num(c.peor_atraso_rcc)],
-    ['INGRESO', soles(c.ingreso)],
-    ['DEUDA OTRAS ENTIDADES', soles(c.deuda_otras_entidades)],
-    ['USO TARJETAS RCC', soles(c.uso_tarjetas_rcc)],
-    ['ENTIDADES CON TARJETA', num(c.entidades_tarjeta)],
-    ['PARTICIPACIÓN CMAC', pct(c.participacion_cmac)],
-    ['ANTIGÜEDAD SF (MESES)', num(c.antiguedad_sf)],
-    ['EDAD / GÉNERO', `${num(c.edad)} / ${c.genero ?? '—'}`],
+    ['Fecha de corte', c.fecha_corte],
+    ['Saldo vigente', soles(c.saldo_vigente)],
+    ['Tasa actual (TEA)', pct(c.tasa_actual)],
+    ['Cuotas pagadas', num(c.cuotas_pagadas)],
+    ['Meses pendientes', num(c.meses_pendientes)],
+    ['Avance de cuotas', pct(c.avance_cuotas)],
+    ['Calificación RCC', c.calificacion_rcc || '—'],
+    ['Peor atraso RCC (días)', num(c.peor_atraso_rcc)],
+    ['Ingreso declarado', soles(c.ingreso)],
+    ['Deuda en otras entidades', soles(c.deuda_otras_entidades)],
+    ['Uso de tarjetas RCC (S/)', soles(c.uso_tarjetas_rcc)],
+    ['Entidades con tarjeta', num(c.entidades_tarjeta)],
+    ['Participación CMAC', pct(c.participacion_cmac)],
+    ['Antigüedad SF', `${num(c.antiguedad_sf)} meses`],
+    ['Edad / género', `${num(c.edad)} / ${c.genero ?? '—'}`],
   ]
   return (
-    <section aria-label="Core bancario" className="flex flex-col border-2 border-core-borde bg-core-panel font-mono text-core-texto shadow-[inset_1px_1px_0_#fff]">
-      <div className="bg-core-titulo px-3 py-1 text-xs font-bold tracking-wide text-white">Banco Andino · Consulta de Cliente</div>
-      <div className="flex gap-px border-b border-core-borde bg-core-fondo px-2 pt-1 text-[11px]" role="tablist">
+    <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col border border-core-sombra bg-core-panel font-core text-xs text-core-texto shadow-[inset_1px_1px_0_#fff]">
+      <div className="flex h-7 items-center gap-2 bg-core-titulo px-2 text-white">
+        <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px]" />
+        <span className="font-bold tracking-[0.04em]">BANCO ANDINO</span>
+        <span className="text-[#e3c9dd]">· SISCORE 4.2 · Consulta de Cliente</span>
+        <span className="ml-auto flex gap-[3px]" aria-hidden="true">
+          <span className="h-3 w-3.5 border border-white bg-core-fondo" />
+          <span className="h-3 w-3.5 border border-white bg-core-fondo" />
+        </span>
+      </div>
+      <div className="flex items-center gap-3.5 border-b border-core-borde bg-core-fondo px-2 py-[3px]">
+        {MENUS.map(([a, b]) => <span key={a} aria-hidden="true"><u>{a}</u>{b}</span>)}
+        <span aria-hidden="true">Ay<u>u</u>da</span>
+        <button type="button" onClick={onToggle} aria-pressed={activo}
+          className={`ml-auto border border-plugin-acento px-2 py-px font-core text-[11px] font-bold focus-visible:outline-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento'}`}>
+          {activo ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9'}
+        </button>
+      </div>
+      <div role="tablist" aria-label="Pestañas del Core" className="flex gap-0.5 border-b border-core-sombra px-2 pt-1.5">
         {TABS.map((t, i) => (
-          <span key={t} role="tab" aria-selected={i === 0} className={`border border-b-0 border-core-borde px-2 py-0.5 ${i === 0 ? 'bg-core-panel font-bold' : 'text-core-etiqueta'}`}>
+          <span key={t} role="tab" aria-selected={i === 0}
+            className={i === 0 ? '-mb-px border border-core-sombra border-b-white bg-white px-2.5 py-1 font-bold' : 'border border-b-0 border-core-borde bg-core-fondo px-2.5 py-1'}>
             {t}
           </span>
         ))}
       </div>
-      <dl className={`grid grid-cols-[auto_1fr] text-xs ${cargando ? 'opacity-50' : ''}`}>
-        {filas.map(([k, v]) => (
-          <div key={k} className="contents">
-            <dt className="border-b border-r border-core-borde/60 bg-core-fondo/60 px-2 py-1 text-core-etiqueta">{k}</dt>
-            <dd className="border-b border-core-borde/60 px-2 py-1 text-right font-semibold">{v}</dd>
-          </div>
+      <div className={`mx-2 flex-1 overflow-auto border border-t-0 border-core-sombra bg-white ${cargando ? 'opacity-50' : ''}`}>
+        <table className="w-full border-collapse">
+          <tbody>
+            {filas.map(([k, v]) => (
+              <tr key={k}>
+                <th scope="row" className="w-[48%] border-b border-r border-[#e0dccb] bg-[#f1efe4] px-2 py-[3px] text-left font-normal text-[#3e3a30]">{k}</th>
+                <td className="border-b border-[#e0dccb] px-2 py-[3px] text-right font-core-mono">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-1 border-t border-white bg-core-fondo px-2 py-1.5" aria-hidden="true">
+        {FKEYS.map(([k, t]) => (
+          <span key={k} className="border border-core-sombra bg-core-panel px-1.5 py-0.5 text-[11px]"><b>{k}</b> {t}</span>
         ))}
-      </dl>
-      <div className="mt-auto bg-core-fondo px-3 py-0.5 text-[10px] text-core-etiqueta">F3=Salir  F5=Refrescar  F12=Cancelar</div>
+      </div>
     </section>
   )
 }

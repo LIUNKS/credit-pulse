@@ -2,12 +2,21 @@ import { useEffect, useState } from 'react'
 import { useCliente, useDestacados } from '../api/hooks'
 import type { ClienteDetalle } from '../api/tipos'
 import { Aviso } from '../componentes/Aviso'
+import { Boton } from '../componentes/ui'
 import { useHash } from '../lib/useHash'
 import Buscador from './asesor/Buscador'
 import FichaCore from './asesor/FichaCore'
-import Plugin from './asesor/Plugin'
+import Plugin, { Marco } from './asesor/Plugin'
 
-const Esqueleto = ({ h }: { h: string }) => <div role="status" aria-label="Cargando" className={`animate-pulse rounded bg-plugin-borde ${h}`} />
+const Cargando = ({ cls }: { cls: string }) => (
+  <div role="status" aria-label="Cargando" aria-busy="true" className={`flex flex-col gap-2.5 rounded-xl border border-plugin-borde bg-plugin-panel p-5 ${cls}`}>
+    <span className="block h-12 w-[45%] animate-pulse rounded-md bg-plugin-esqueleto" />
+    <span className="block h-2 w-full animate-pulse rounded-sm bg-plugin-esqueleto" />
+    <span className="block h-3.5 w-[70%] animate-pulse rounded-sm bg-plugin-esqueleto2" />
+    <span className="block h-3.5 w-[85%] animate-pulse rounded-sm bg-plugin-esqueleto2" />
+    <span className="block h-3.5 w-[60%] animate-pulse rounded-sm bg-plugin-esqueleto2" />
+  </div>
+)
 
 export default function Asesor() {
   const { params } = useHash()
@@ -23,28 +32,30 @@ export default function Asesor() {
   return (
     <div>
       <Buscador actual={vista?.id ?? ''} onElegir={(x) => { location.hash = `asesor?id=${encodeURIComponent(x)}` }} />
-      <div className="mx-auto max-w-[1500px] space-y-3 p-4">
-        {q.error && (
-          <Aviso
-            mensaje={(q.error as { status?: number }).status === 404 ? `Cliente no encontrado: ${id}` : no404 ?? 'Error'}
-            onReintentar={() => q.refetch()}
-          />
-        )}
-        <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start gap-4">
-          {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} /> : <Esqueleto h="h-[28rem]" />}
-          {!vista ? (
-            <Esqueleto h="h-[28rem]" />
-          ) : activo ? (
-            <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} />
-          ) : (
-            <div className="flex h-full min-h-[20rem] flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-plugin-borde bg-plugin-panel p-6 text-center">
-              <p className="text-sm text-plugin-suave">Este cliente solo muestra datos operativos del core.</p>
-              <button onClick={() => setActivo(true)} className="rounded-lg bg-plugin-acento px-6 py-3 text-base font-bold text-plugin-primario shadow hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-primario">
-                Activar CreditPulse v9
-              </button>
+      {q.error && (
+        <Aviso
+          mensaje={(q.error as { status?: number }).status === 404 ? `Cliente no encontrado: ${id}` : no404 ?? 'Error'}
+          onReintentar={() => q.refetch()}
+        />
+      )}
+      <div className="flex flex-wrap items-stretch gap-3 px-4 pb-3.5 pt-3">
+        {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
+        {!vista ? (
+          <Cargando cls="min-w-0 flex-[999_1_560px]" />
+        ) : activo ? (
+          <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} />
+        ) : (
+          <Marco id={vista.id} acoplado={false}>
+            <div className="m-4 flex flex-1 flex-col items-center justify-center gap-3.5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-10 text-center">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0z" /><path d="M12 16v5" />
+              </svg>
+              <div className="font-display text-xl font-semibold">Score, acción y guion sobre este mismo cliente</div>
+              <p className="max-w-[420px] text-sm text-plugin-suave">CreditPulse lee solo el ID_REGISTRO y los campos visibles del Core. No modifica datos del sistema.</p>
+              <Boton onClick={() => setActivo(true)} className="min-h-11 px-[22px] text-[15px]">Activar CreditPulse v9</Boton>
             </div>
-          )}
-        </div>
+          </Marco>
+        )}
       </div>
     </div>
   )

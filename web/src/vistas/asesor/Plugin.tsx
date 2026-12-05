@@ -1,17 +1,28 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Plugin as P } from '../../api/tipos'
 import { cuota } from '../../lib/finanzas'
 import Factores from './Factores'
 import Guion from './Guion'
-import Semaforo from './Semaforo'
+import Semaforo, { Accion } from './Semaforo'
 import WhatIf from './WhatIf'
 
-const Sec = ({ t, children }: { t: string; children: React.ReactNode }) => (
-  <section className="border-t border-plugin-borde pt-2.5">
-    <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-plugin-suave">{t}</h3>
-    {children}
-  </section>
-)
+/** Marco del plug-in: cabecera + estado de acople. */
+export function Marco({ id, acoplado, children }: { id: string; acoplado: boolean; children: ReactNode }) {
+  return (
+    <aside aria-label="Plug-in CreditPulse v9" className="relative flex min-w-0 flex-[999_1_560px] flex-col overflow-hidden rounded-xl border border-plugin-borde bg-plugin-panel shadow-card transition duration-500 ease-out starting:translate-x-10 starting:opacity-0 motion-reduce:transition-none">
+      <div className="flex items-center gap-2.5 border-b border-plugin-esqueleto px-3.5 py-2">
+        <img src="/assets/logo-creditpulse-icon.svg" alt="" className="h-6 w-6" />
+        <span className="font-display text-[15px] font-semibold">CreditPulse v9</span>
+        <span className="text-xs text-plugin-suave">acoplado a SISCORE · ID {id}</span>
+        <span className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-plugin-acento">
+          <span className={`h-[7px] w-[7px] rounded-full ${acoplado ? 'bg-plugin-acento' : 'bg-plugin-grafico2'}`} />
+          {acoplado ? 'Acoplado' : 'Desacoplado'}
+        </span>
+      </div>
+      {children}
+    </aside>
+  )
+}
 
 // Se monta con key={id}: el What-If arranca en la contraoferta de cada cliente.
 export default function Plugin({ id, p }: { id: string; p: P }) {
@@ -19,14 +30,18 @@ export default function Plugin({ id, p }: { id: string; p: P }) {
   const [tasa, setTasa] = useState(c.tasa_actual)
   const [monto, setMonto] = useState(c.ticket_estimado)
   return (
-    <aside aria-label="Plug-in CreditPulse v9" className="space-y-2.5 rounded-lg border border-plugin-borde bg-plugin-panel p-4 shadow-lg transition duration-500 ease-out starting:translate-x-10 starting:opacity-0 motion-reduce:transition-none">
-      <div className="-mx-4 -mt-4 flex items-center gap-2 rounded-t-lg bg-plugin-primario px-4 py-1.5 text-sm font-semibold text-white">
-        <span className="h-2 w-2 rounded-full bg-plugin-acento" /> CreditPulse v9
+    <Marco id={id} acoplado>
+      <div className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3 px-3.5 py-3">
+        <div className="flex min-w-0 flex-col gap-2.5">
+          <Semaforo p={p} />
+          <Accion motivo={p.motivo} />
+          <Factores f={p.factores} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-2.5">
+          <WhatIf c={c} tasa={tasa} monto={monto} onTasa={setTasa} onMonto={setMonto} />
+          <Guion id={id} motivo={p.motivo} tasa={tasa} monto={monto} cuota={cuota(monto, tasa, c.plazo_meses)} plazo={c.plazo_meses} />
+        </div>
       </div>
-      <Semaforo p={p} />
-      <Sec t="Por qué este score"><Factores f={p.factores} /></Sec>
-      <Sec t="Simulador What-If"><WhatIf c={c} tasa={tasa} monto={monto} onTasa={setTasa} onMonto={setMonto} /></Sec>
-      <Sec t="Guion en 1 clic"><Guion id={id} motivo={p.motivo} tasa={tasa} monto={monto} cuota={cuota(monto, tasa, c.plazo_meses)} plazo={c.plazo_meses} /></Sec>
-    </aside>
+    </Marco>
   )
 }
