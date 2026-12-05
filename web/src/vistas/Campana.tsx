@@ -31,6 +31,13 @@ export default function Campana() {
 
   const q = useCampana({ capacidad: debounced, motivo, limit: 1 })
 
+  // contactos reales: la API recorta a min(capacidad, clientes del motivo) y lo devuelve en top.total
+  const efectivo = q.data ? (q.data.top?.total ?? Math.min(q.data.capacidad, total)) : null
+  const limitado = q.data && efectivo !== null && efectivo < q.data.capacidad
+  // sin motivo la cartera es `total`; con motivo solo sabemos el tamaño si la capacidad lo superó
+  const cartera = limitado ? efectivo : motivo ? null : total
+  const casiToda = efectivo !== null && cartera !== null && efectivo >= 0.9 * cartera
+
   return (
     <div className="flex flex-col gap-6 bg-plugin-fondo px-8 pb-10 pt-7 text-plugin-texto">
       <div className="flex flex-wrap items-center gap-4">
@@ -51,14 +58,14 @@ export default function Campana() {
         </a>
       </div>
       <Controles capacidad={cap} total={total} minimo={minimo} onCapacidad={setCapacidad} motivo={motivo}
-        onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} />
+        onMotivo={setMotivo} supuestos={supuestos} onSupuestos={setSupuestos} limitadoA={limitado ? efectivo : null} />
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
         <div className={`flex flex-col gap-6 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
-          <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
+          <Kpis resultados={q.data.resultados} contactos={efectivo ?? 0} casiToda={casiToda} supuestos={supuestos} />
           <div className="flex flex-wrap items-stretch gap-6">
-            <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
+            <Comparativa resultados={q.data.resultados} contactos={efectivo ?? 0} supuestos={supuestos} />
             <TablaTop capacidad={debounced} motivo={motivo} />
           </div>
         </div>

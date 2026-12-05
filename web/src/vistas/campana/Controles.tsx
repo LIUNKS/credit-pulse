@@ -1,4 +1,5 @@
 import type { Motivo } from '../../api/tipos'
+import { num } from '../../lib/formato'
 
 export const MOTIVOS: { v: Motivo; t: string }[] = [
   { v: 'RETENCION_URGENTE', t: 'Retención urgente' },
@@ -18,13 +19,15 @@ interface Props {
   onMotivo: (m: Motivo | null) => void
   supuestos: SupuestosUI
   onSupuestos: (s: SupuestosUI) => void
+  /** contactos reales cuando hay menos clientes que la capacidad pedida */
+  limitadoA?: number | null
 }
 
 const campo = 'h-10 w-full rounded-md border border-plugin-input bg-white px-2.5 text-sm text-plugin-texto'
 const ayuda = 'text-[11px] leading-snug text-plugin-suave'
 const etq = 'text-[13px] font-medium text-plugin-suave'
 
-export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMotivo, supuestos, onSupuestos }: Props) {
+export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMotivo, supuestos, onSupuestos, limitadoA }: Props) {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-4">
       <div className="min-w-0 sm:col-span-2">
@@ -44,6 +47,7 @@ export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMot
             Todos ({total.toLocaleString('en-US')})
           </button>
         </div>
+        {limitadoA != null && <p className={`mt-1 ${ayuda}`}>Solo hay {num(limitadoA)} clientes con este motivo: se contactan esos.</p>}
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="motivo" className={etq}>Motivo</label>

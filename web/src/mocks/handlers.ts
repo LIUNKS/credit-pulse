@@ -15,7 +15,7 @@ const num = (v: string | null, def: number) => (v !== null && v !== '' && !Numbe
 // Las 500 filas del mock son una muestra de las 68,248 que declara Estado: n se reduce a escala y los totales se reescalan.
 const TOTAL = 68248
 const ESCALA = TOTAL / N_CLIENTES
-function calcCampana(capacidad: number, motivo: Motivo | null): { n: number; res: ResultadoModelo[]; v9: ClienteResumen[] } {
+function calcCampana(capacidad: number, motivo: Motivo | null): { n: number; kEff: number; res: ResultadoModelo[]; v9: ClienteResumen[] } {
   const base = motivo ? resumenes.filter((c) => c.motivo === motivo) : resumenes
   const n = Math.min(Math.max(1, Math.round((capacidad * N_CLIENTES) / TOTAL)), base.length)
   const suma = (xs: ClienteResumen[]) => ({
@@ -31,7 +31,9 @@ function calcCampana(capacidad: number, motivo: Motivo | null): { n: number; res
     { modelo: 'v1', desembolsos_esperados: suma(v1).d * ESCALA, soles_en_juego: suma(v1).s * ESCALA },
     { modelo: 'aleatorio', desembolsos_esperados: todo.d * k * ESCALA, soles_en_juego: todo.s * k * ESCALA },
   ]
-  return { n, res, v9 }
+  // k_eff de la API: min(capacidad, clientes del subconjunto) a escala real
+  const kEff = Math.min(capacidad, Math.round(base.length * ESCALA))
+  return { n, kEff, res, v9 }
 }
 
 const err = (status: number, detail: string) => HttpResponse.json({ detail }, { status })
@@ -63,9 +65,9 @@ export const handlers = [
     const capacidad = num(u.get('capacidad'), 5000)
     if (capacidad < 1 || capacidad > 100000) return err(422, 'La capacidad debe estar entre 1 y 100000')
     const motivo = (u.get('motivo') || null) as Motivo | null
-    const { res, v9 } = calcCampana(capacidad, motivo)
+    const { res, v9, kEff } = calcCampana(capacidad, motivo)
     return HttpResponse.json<Campana>({
-      capacidad, motivo, resultados: res, top: pagina(v9, num(u.get('offset'), 0), num(u.get('limit'), 50)),
+      capacidad, motivo, resultados: res, top: { ...pagina(v9, num(u.get('offset'), 0), num(u.get('limit'), 50)), total: kEff },
     })
   }),
 

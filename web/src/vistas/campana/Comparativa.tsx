@@ -30,11 +30,11 @@ function barras(titulo: string, valores: number[], fmt: (n: number) => string) {
   )
 }
 
-export function Comparativa({ resultados, capacidad, supuestos }: { resultados: ResultadoModelo[]; capacidad: number; supuestos: SupuestosUI }) {
-  const datos = ORDEN.map((m) => { const r = resultados.find((x) => x.modelo === m); return r ? aplicarSupuestos(r, capacidad, supuestos) : null })
+export function Comparativa({ resultados, contactos, supuestos }: { resultados: ResultadoModelo[]; contactos: number; supuestos: SupuestosUI }) {
+  const datos = ORDEN.map((m) => { const r = resultados.find((x) => x.modelo === m); return r ? aplicarSupuestos(r, contactos, supuestos) : null })
   return (
     <section aria-label="Comparativo de modelos" className="min-w-0 flex-[1_1_380px] rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-[18px]">
-      <h2 className="mb-1 font-display text-[17px] font-semibold">Comparativo con {capacidad.toLocaleString('en-US')} llamadas</h2>
+      <h2 className="mb-1 font-display text-[17px] font-semibold">Comparativo con {contactos.toLocaleString('en-US')} llamadas</h2>
       <div className="mb-3.5 text-xs text-plugin-suave">Créditos que ganamos y ganancia neta estimada (año 1) por modelo</div>
       <div className="space-y-3.5">
         {barras('Créditos que ganamos', datos.map((d) => d?.creditosGanados ?? 0), (v) => num(v))}

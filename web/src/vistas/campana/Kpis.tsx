@@ -6,18 +6,18 @@ import type { SupuestosUI } from './Controles'
 const NOMBRE = { aleatorio: 'Llamar al azar', v1: 'Modelo anterior (v1)', v9: 'Modelo v9' } as const
 const miles = (n: number) => n.toLocaleString('en-US')
 
-export function Kpis({ resultados, capacidad, supuestos }: { resultados: ResultadoModelo[]; capacidad: number; supuestos: SupuestosUI }) {
-  const A = Object.fromEntries(resultados.map((r) => [r.modelo, aplicarSupuestos(r, capacidad, supuestos)]))
+export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultados: ResultadoModelo[]; contactos: number; casiToda: boolean; supuestos: SupuestosUI }) {
+  const A = Object.fromEntries(resultados.map((r) => [r.modelo, aplicarSupuestos(r, contactos, supuestos)]))
   const v9 = A.v9, v1 = A.v1, al = A.aleatorio
   const pc = Math.round(supuestos.tasaConversion * 100)
   const mg = Math.round(supuestos.margenNeto * 1000) / 10
   const mas = (n: number) => (n === 1 ? '1 crédito más' : `${miles(n)} créditos más`)
   const filas = (a: NonNullable<typeof v9>) => [
-    ['Clientes que tomarán un crédito', num(Math.round(a.clientes)), `De las ${miles(capacidad)} personas contactadas, cuántas sacarán un crédito nuevo el próximo mes en cualquier banco o caja. Suma de las probabilidades.`],
+    ['Clientes que tomarán un crédito', num(Math.round(a.clientes)), `De las ${miles(contactos)} personas contactadas, cuántas sacarán un crédito nuevo el próximo mes en cualquier banco o caja. Suma de las probabilidades.`],
     ['Créditos que ganamos con la llamada', miles(a.creditosGanados), `Clientes que tomarán un crédito × ${pc}% (supuesto): los que lo toman con nosotros en vez de la competencia.`],
     ['Monto colocado', soles(a.montoColocado), `Soles en juego de esos clientes × ${pc}%: lo que desembolsaríamos nosotros.`],
     ['Ingreso por intereses (año 1)', soles(a.ingreso), `Monto colocado × ${mg}% (supuesto): margen neto anual tras costo de fondeo y riesgo.`],
-    ['Costo de la campaña', `− ${soles(a.costo)}`, `${miles(capacidad)} contactos × S/ ${supuestos.costoPorContacto} por contacto.`],
+    ['Costo de la campaña', `− ${soles(a.costo)}`, `${miles(contactos)} contactos × S/ ${supuestos.costoPorContacto} por contacto.`],
   ]
   return (
     <>
@@ -25,10 +25,15 @@ export function Kpis({ resultados, capacidad, supuestos }: { resultados: Resulta
         <div className="rounded-xl bg-plugin-primario px-[26px] py-5 text-white">
           <p className="max-w-[980px] font-display text-[26px] font-medium leading-tight tracking-[-0.01em]">
             {v9.creditosGanados - v1.creditosGanados > 0 ? (
-              <>Con {miles(capacidad)} llamadas, v9 consigue <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - v1.creditosGanados)}</span> que
+              <>Con {miles(contactos)} llamadas, v9 consigue <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - v1.creditosGanados)}</span> que
               el modelo anterior (v1) y <span className="font-bold text-plugin-lima">{mas(v9.creditosGanados - al.creditosGanados)}</span> que llamar al azar.</>
             ) : 'v9 y v1 rinden igual con esta capacidad.'}
           </p>
+          {casiToda && (
+            <p className="mt-1.5 text-sm text-white/80">
+              Con casi toda la cartera, los tres métodos eligen a los mismos clientes: el modelo aporta cuando la capacidad es limitada.
+            </p>
+          )}
           <p className="mt-1.5 text-sm text-white/80">
             ≈ {soles(v9.neto - v1.neto)} más de ganancia neta estimada en el primer año que con v1 ({soles(v9.neto - al.neto)} más que al azar).
           </p>
@@ -68,11 +73,11 @@ export function Kpis({ resultados, capacidad, supuestos }: { resultados: Resulta
       <details className="rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-3 text-[13px]">
         <summary className="cursor-pointer font-semibold">¿De dónde salen estos números?</summary>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-plugin-suave">
-          <li>Clientes que tomarán un crédito = suma de las probabilidades de los {miles(capacidad)} contactados.</li>
+          <li>Clientes que tomarán un crédito = suma de las probabilidades de los {miles(contactos)} contactados.</li>
           <li>Créditos que ganamos = clientes × {pc}% de conversión.</li>
           <li>Monto colocado = soles en juego × {pc}%.</li>
           <li>Ingreso por intereses = monto colocado × {mg}% de margen neto anual.</li>
-          <li>Costo de la campaña = {miles(capacidad)} contactos × S/ {supuestos.costoPorContacto}.</li>
+          <li>Costo de la campaña = {miles(contactos)} contactos × S/ {supuestos.costoPorContacto}.</li>
           <li>Ganancia neta estimada = ingreso por intereses − costo de la campaña.</li>
         </ol>
         <p className="mt-2 text-plugin-suave">
