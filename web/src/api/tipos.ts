@@ -43,6 +43,16 @@ export interface FichaCore {
   ingreso_anterior?: number | null
   cambio_ingreso?: number | null
   deuda_otras_entidades: number
+  entidades_consumo_3m?: number | null
+  entidades_sistema?: number | null
+  desembolsos_60m?: number | null
+  monto_desembolsado?: number | null
+  cambio_deuda_otras?: number | null
+  cambio_uso_tarjetas?: number | null
+  cambio_peor_atraso?: number | null
+  cambio_participacion_cmac?: number | null
+  cambio_entidades_sistema?: number | null
+  cambio_ratio_saldo?: number | null
   uso_tarjetas_rcc: number
   entidades_tarjeta: number
   sow_ent: number

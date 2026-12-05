@@ -64,7 +64,19 @@ interface FichaCore {            // datos crudos, lo que mostraría el Core
   calificacion_rcc: string       // PEOR_CALIFICACION_RCC_ULT12M, ej. "0.NORMAL"
   peor_atraso_rcc: number        // PEOR_ATRASO_RCC (días)
   ingreso: number | null         // INGRESO
+  ingreso_anterior?: number | null        // INGRESO - D1_INGRESO (ingreso del mes anterior)
+  cambio_ingreso?: number | null          // D1_INGRESO (variación mensual, S/)
   deuda_otras_entidades: number  // SALDO_OTRAS_RCC (derivada tuya)
+  entidades_consumo_3m?: number | null    // NROENT_DIR_CONSUMO_RCC_3M
+  entidades_sistema?: number | null       // NROENT_TOT_RCC
+  desembolsos_60m?: number | null         // NRO_DESEMBOLSOS_ENT_ULT60M
+  monto_desembolsado?: number | null      // MONTO_DESEMBOLSADO_ENT (S/)
+  cambio_deuda_otras?: number | null      // D1_SALDO_OTRAS_RCC (S/, variación mensual)
+  cambio_uso_tarjetas?: number | null     // D1_MTOUSO_TARJETA_RCC (S/, variación mensual)
+  cambio_peor_atraso?: number | null      // D1_PEOR_ATRASO_RCC (días, variación mensual)
+  cambio_participacion_cmac?: number | null // D1_SALDO_CMAC_ENTRE_SALDOTOT (fracción, puntos porcentuales/100)
+  cambio_entidades_sistema?: number | null  // D1_NROENT_TOT_RCC (variación mensual)
+  cambio_ratio_saldo?: number | null      // D1_RATIO_SALDO_ENT_1M (variación mensual del ratio de saldo, fracción)
   uso_tarjetas_rcc: number       // MTOUSO_TARJETA_RCC
   entidades_tarjeta: number      // NROENT_USO_TARJ_RCC
   sow_ent: number                // SOW_ENT (fracción)

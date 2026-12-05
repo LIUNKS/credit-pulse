@@ -60,6 +60,10 @@ function generar(): Fila[] {
       ingreso_anterior: alerta ? 3200 : ingreso != null ? ingreso : null,
       cambio_ingreso: alerta ? -3200 : ingreso != null ? 0 : null,
       deuda_otras_entidades: otras, uso_tarjetas_rcc: usoTarj, entidades_tarjeta: tarjetas,
+      entidades_consumo_3m: Math.min(tarjetas + 1, 5), entidades_sistema: Math.min(tarjetas + 2, 7),
+      desembolsos_60m: Math.round(2 + rnd() * 8), monto_desembolsado: Math.round(saldo * (1 + rnd() * 0.6) / 100) * 100,
+      cambio_deuda_otras: alerta ? 1800 : 0, cambio_uso_tarjetas: alerta ? 650 : 0, cambio_peor_atraso: 0,
+      cambio_participacion_cmac: alerta ? 0.05 : 0, cambio_entidades_sistema: alerta ? 1 : 0, cambio_ratio_saldo: alerta ? -0.02 : 0,
       sow_ent: sow, participacion_cmac: cmac, antiguedad_sf: Math.round(12 + rnd() * 120),
       edad, genero: rnd() < 0.52 ? 'F' : 'M',
     }

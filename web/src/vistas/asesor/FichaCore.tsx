@@ -13,6 +13,10 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
   const deltaIng = c.ingreso != null && c.cambio_ingreso != null && c.cambio_ingreso !== 0
     ? ` (${c.cambio_ingreso > 0 ? '+' : '−'}${soles(Math.abs(c.cambio_ingreso))})`
     : ''
+  // variación mensual: solo si es distinta de cero; f formatea el valor absoluto
+  const dl = (v: number | null | undefined, f: (n: number) => string) =>
+    v != null && v !== 0 ? ` (${v > 0 ? '+' : '−'}${f(Math.abs(v))})` : ''
+  const dSoles = (v?: number | null) => dl(v, (n) => soles(n))
   const grupos: { t: string; filas: [string, string][] }[] = [
     { t: 'Datos generales', filas: [
       ['Código de cliente', c.id],
@@ -23,7 +27,9 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
       ['Tiempo en el sistema financiero (meses)', num(c.antiguedad_sf)],
     ] },
     { t: 'Créditos', filas: [
-      ['Saldo vigente', soles(c.saldo_vigente)],
+      ['Saldo vigente', `${soles(c.saldo_vigente)}${dl(c.cambio_ratio_saldo, pct)}`],
+      ['Desembolsos en el banco (últimos 60 meses)', num(c.desembolsos_60m ?? null)],
+      ['Monto desembolsado', soles(c.monto_desembolsado ?? null)],
       ['Tasa anual actual (TEA)', pct(c.tasa_actual)],
       ['Cuotas pagadas', num(c.cuotas_pagadas)],
       ['Meses pendientes', num(c.meses_pendientes)],
@@ -31,12 +37,14 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
     ] },
     { t: 'Deudas en el sistema', filas: [
       ['Calificación en el sistema (SBS)', calif(c.calificacion_rcc)],
-      ['Peor atraso reciente (días)', num(c.peor_atraso_rcc)],
-      ['Deuda en otras entidades', soles(c.deuda_otras_entidades)],
-      ['Uso de tarjetas en otros bancos (S/)', soles(c.uso_tarjetas_rcc)],
+      ['Entidades de consumo (últimos 3 meses)', num(c.entidades_consumo_3m ?? null)],
+      ['Entidades en el sistema', `${num(c.entidades_sistema ?? null)}${dl(c.cambio_entidades_sistema, (n) => num(n))}`],
+      ['Peor atraso reciente (días)', `${num(c.peor_atraso_rcc)}${dl(c.cambio_peor_atraso, (n) => num(n))}`],
+      ['Deuda en otras entidades', `${soles(c.deuda_otras_entidades)}${dSoles(c.cambio_deuda_otras)}`],
+      ['Uso de tarjetas en otros bancos (S/)', `${soles(c.uso_tarjetas_rcc)}${dSoles(c.cambio_uso_tarjetas)}`],
       ['Entidades con tarjeta', num(c.entidades_tarjeta)],
       ['Participación de nuestro banco en su deuda', pct(c.sow_ent)],
-      ['Deuda en Cajas Municipales (% del total)', pct(c.participacion_cmac)],
+      ['Deuda en Cajas Municipales (% del total)', `${pct(c.participacion_cmac)}${dl(c.cambio_participacion_cmac, (n) => `${(n * 100).toFixed(1)} pp`)}`],
     ] },
   ]
   const filas = grupos[tab].filas
