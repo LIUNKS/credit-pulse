@@ -53,7 +53,7 @@ export default function FlujoNodos({ d, tasa, monto }: { d: ClienteDetalle; tasa
     </> },
     { t: 'Modelo CreditPulse', puertos: 'ambos', cuerpo: <>
       <div className="flex items-center gap-2">
-        <span className="font-display text-3xl font-bold tabular-nums">{pct(p.p_v9)}</span>
+        <span className="font-display text-2xl font-bold sm:text-3xl tabular-nums">{pct(p.p_v9)}</span>
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${PASTILLA[p.nivel]}`}>{p.nivel === 'CRITICO' ? 'CRÍTICO' : p.nivel}</span>
       </div>
       <div className="mt-1 text-[11px] text-plugin-suave">prob. de nuevo crédito · próximo mes</div>

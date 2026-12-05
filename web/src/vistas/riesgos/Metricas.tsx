@@ -12,7 +12,7 @@ export function Tabla({ g }: { g: Gobernanza }) {
   return (
     <>
     <p className="mb-2 text-xs text-plugin-suave">AUC: 0.5 = azar, 1.0 = perfecto. v9 acierta mejor que el modelo base en la priorización.</p>
-    <table className="w-full border-collapse text-[13px]">
+    <div className="overflow-x-auto"><table className="w-full min-w-[460px] border-collapse text-[13px]">
       <thead>
         <tr className="text-[11px] uppercase tracking-[0.05em] text-plugin-suave">
           <th scope="col" className="border-b border-plugin-borde py-2 text-left font-semibold">Modelo</th>
@@ -38,7 +38,7 @@ export function Tabla({ g }: { g: Gobernanza }) {
           )
         })}
       </tbody>
-    </table>
+    </table></div>
     </>
   )
 }

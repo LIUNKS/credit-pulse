@@ -11,7 +11,7 @@ import { UsoResponsable } from './riesgos/UsoResponsable'
 
 function Panel({ titulo, children, className = '', extra }: { titulo: string; children: React.ReactNode; className?: string; extra?: React.ReactNode }) {
   return (
-    <Card className={`min-w-0 px-5 py-[18px] ${className}`}>
+    <Card className={`min-w-0 px-4 py-4 sm:px-5 sm:py-[18px] ${className}`}>
       <section aria-label={titulo}>
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <SectionTitle>{titulo}</SectionTitle>
@@ -36,12 +36,12 @@ export default function Riesgos() {
   }, [])
 
   return (
-    <div className="mx-auto flex max-w-[1366px] flex-col gap-4 px-6 pb-7 pt-5">
+    <div className="mx-auto flex max-w-[1366px] flex-col gap-3 px-3 pb-7 pt-3 sm:gap-4 sm:px-6 sm:pt-5">
       <div>
         <Overline>Riesgos y TI</Overline>
-        <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Operación mensual y uso responsable</h1>
+        <h1 className="mt-0.5 font-display text-[22px] sm:text-[26px] font-semibold tracking-[-0.01em]">Operación mensual y uso responsable</h1>
       </div>
-      <Card className="px-5 py-[18px]"><FlujoMensual activo={activo} completos={completos} /></Card>
+      <Card className="px-4 py-4 sm:px-5 sm:py-[18px]"><FlujoMensual activo={activo} completos={completos} /></Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel titulo="Carga de lote"><CargaLote onProgreso={onProgreso} /></Panel>
         <Panel titulo="Alertas de calidad">

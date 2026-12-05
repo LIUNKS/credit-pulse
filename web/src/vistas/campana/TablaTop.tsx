@@ -42,7 +42,7 @@ export function TablaTop({ capacidad, motivo }: Props) {
   const desde = filas.length === 0 ? 0 : offset + 1
   const hasta = offset + items.length
   return (
-    <section aria-label="Clientes a contactar" className="flex min-w-0 flex-[999_1_560px] flex-col rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-[18px]">
+    <section aria-label="Clientes a contactar" className="flex min-w-0 flex-[999_1_560px] flex-col rounded-xl border border-plugin-borde bg-plugin-panel px-4 py-4 sm:px-5 sm:py-[18px]">
       <div className="mb-2.5 flex flex-wrap items-center gap-x-2.5">
         <h2 className="font-display text-[17px] font-semibold">Clientes a contactar</h2>
         <span className="text-xs text-plugin-suave">clic en una fila para abrir en Asesor</span>

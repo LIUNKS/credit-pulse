@@ -31,7 +31,7 @@ const etq = 'text-[13px] font-medium text-plugin-suave'
 
 export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMotivo, supuestos, onSupuestos, limitadoA, captura }: Props) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5 rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-4">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 rounded-xl border border-plugin-borde bg-plugin-panel px-4 py-4 sm:gap-5 sm:px-5">
       <div className="min-w-0 sm:col-span-2">
         <label htmlFor="cap" className={`flex justify-between ${etq}`}>
           Capacidad de contacto

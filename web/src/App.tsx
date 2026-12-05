@@ -20,21 +20,21 @@ export default function App() {
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-plugin-fondo text-plugin-texto">
       <Fondo />
-      <header className="flex min-h-[52px] flex-wrap items-stretch gap-7 bg-plugin-primario px-5 text-white">
+      <header className="flex min-h-[52px] flex-wrap items-stretch gap-x-4 gap-y-0 bg-plugin-primario px-3 text-white sm:gap-7 sm:px-5">
         <div className="flex items-center gap-2.5">
           <img src="/assets/logo-creditpulse-icon.svg" alt="" className="h-7 w-7" />
           <span className="font-display text-[19px] font-bold tracking-[-0.01em]">
             Credit<span className="text-plugin-acento-claro">Pulse</span>
           </span>
-          <span className="rounded-sm bg-plugin-lima px-1.5 py-0.5 font-mono text-[11px] font-medium text-plugin-primario">Versión final</span>
+          <span className="hidden rounded-sm bg-plugin-lima px-1.5 py-0.5 font-mono text-[11px] font-medium text-plugin-primario sm:inline">Versión final</span>
         </div>
-        <nav aria-label="Vistas" className="flex items-stretch gap-1">
+        <nav aria-label="Vistas" className="flex items-stretch gap-1 overflow-x-auto">
           {TABS.map((t) => (
             <a
               key={t.ruta}
               href={`#${t.ruta}`}
               aria-current={ruta === t.ruta ? 'page' : undefined}
-              className={`flex items-center border-y-[3px] border-t-transparent px-3.5 text-sm no-underline ${ruta === t.ruta ? 'border-b-plugin-lima font-semibold text-white' : 'border-b-transparent font-medium text-plugin-nav hover:text-white'}`}
+              className={`flex items-center border-y-[3px] border-t-transparent px-2.5 text-sm sm:px-3.5 no-underline ${ruta === t.ruta ? 'border-b-plugin-lima font-semibold text-white' : 'border-b-transparent font-medium text-plugin-nav hover:text-white'}`}
             >
               {t.texto}
             </a>
@@ -45,7 +45,7 @@ export default function App() {
           {e && (
             <div className="flex items-center gap-2 rounded-md border border-plugin-ink-linea px-2.5 py-1.5 font-mono text-xs text-plugin-sobre-ink">
               <span className="h-2 w-2 rounded-full bg-plugin-lima" />
-              {e.dataset} · {num(e.filas)} filas · corte {e.fecha_corte}
+              <span className="hidden sm:inline">{e.dataset} · </span>{num(e.filas)} filas<span className="hidden sm:inline"> · corte {e.fecha_corte}</span>
             </div>
           )}
         </div>

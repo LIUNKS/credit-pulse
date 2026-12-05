@@ -10,7 +10,7 @@ import FichaCore from './asesor/FichaCore'
 import Plugin, { Marco } from './asesor/Plugin'
 
 const Cargando = ({ cls }: { cls: string }) => (
-  <div role="status" aria-label="Cargando" aria-busy="true" className={`flex flex-col gap-2.5 rounded-xl border border-plugin-borde bg-plugin-panel p-5 ${cls}`}>
+  <div role="status" aria-label="Cargando" aria-busy="true" className={`flex flex-col gap-2.5 rounded-xl border border-plugin-borde bg-plugin-panel p-4 sm:p-5 ${cls}`}>
     <span className="block h-12 w-[45%] animate-pulse rounded-md bg-plugin-esqueleto" />
     <span className="block h-2 w-full animate-pulse rounded-sm bg-plugin-esqueleto" />
     <span className="block h-3.5 w-[70%] animate-pulse rounded-sm bg-plugin-esqueleto2" />
@@ -52,7 +52,7 @@ export default function Asesor() {
           onReintentar={() => q.refetch()}
         />
       )}
-      <div className="flex flex-wrap items-stretch gap-5 px-6 pb-6 pt-5">
+      <div className="flex flex-wrap items-stretch gap-3 px-3 pb-6 pt-3 sm:gap-5 sm:px-6 sm:pt-5">
         {vista ? <FichaCore c={vista.d.core} cargando={q.isFetching} activo={activo} onToggle={() => setActivo(!activo)} onRefrescar={() => void q.refetch()} /> : <Cargando cls="min-w-0 max-w-[520px] flex-[1_1_470px]" />}
         {!vista ? (
           <Cargando cls="min-w-0 flex-[999_1_560px]" />
@@ -60,7 +60,7 @@ export default function Asesor() {
           <Plugin key={vista.id} id={vista.id} p={vista.d.plugin} tasa={tasa} monto={monto} onTasa={onTasa} onMonto={onMonto} />
         ) : (
           <Marco id={vista.id} acoplado={false}>
-            <div className="m-4 flex flex-1 flex-col items-center justify-center gap-5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-8 text-center">
+            <div className="m-4 flex flex-1 flex-col items-center justify-center gap-5 rounded-xl border-2 border-dashed border-plugin-grafico1 p-4 sm:p-8 text-center">
               <img src="/assets/ilustraciones/plugin-vacio.webp" alt="" aria-hidden="true" loading="lazy" className="h-44 w-auto" />
               <div className="font-display text-xl font-semibold">Score, acción y guion sobre este mismo cliente</div>
               <p className="max-w-[420px] text-sm text-plugin-suave">CreditPulse lee solo el ID_REGISTRO y los campos visibles del Core. No modifica datos del sistema.</p>

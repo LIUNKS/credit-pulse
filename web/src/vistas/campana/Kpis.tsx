@@ -29,8 +29,8 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
   return (
     <>
       {v9 && v1 && al && (
-        <div className="rounded-xl bg-plugin-primario px-[26px] py-5 text-white">
-          <p className="max-w-[980px] font-display text-[26px] font-medium leading-tight tracking-[-0.01em]">
+        <div className="rounded-xl bg-plugin-primario px-4 py-4 sm:px-[26px] sm:py-5 text-white">
+          <p className="max-w-[980px] font-display text-[20px] sm:text-[26px] font-medium leading-tight tracking-[-0.01em]">
             {v9.creditosGanados - v1.creditosGanados > 0 ? (
               <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold tabular-nums text-plugin-lima"><Contar valor={v9.creditosGanados - v1.creditosGanados} fmt={mas} /></span> que
               la versión inicial y <span className="font-bold tabular-nums text-plugin-lima"><Contar valor={v9.creditosGanados - al.creditosGanados} fmt={mas} /></span> que llamar al azar.</>
@@ -52,7 +52,7 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
           if (!a) return null
           const esV9 = m === 'v9'
           return (
-            <article key={m} className={`rounded-xl bg-plugin-panel px-5 py-[18px] ${esV9 ? 'border-2 border-plugin-acento shadow-hero' : 'border border-plugin-borde'}`}>
+            <article key={m} className={`rounded-xl bg-plugin-panel px-4 py-4 sm:px-5 sm:py-[18px] ${esV9 ? 'border-2 border-plugin-acento shadow-hero' : 'border border-plugin-borde'}`}>
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-lg font-semibold">{NOMBRE[m]}</h2>
                 {esV9 && <span className="rounded-full bg-plugin-lima px-2 py-0.5 text-[11px] font-bold tracking-[0.06em] text-plugin-primario">RECOMENDADO</span>}
@@ -71,7 +71,7 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
                 <span className="text-[13px] font-semibold">Ganancia neta estimada{' '}
                   <span role="img" aria-label="Ingreso por intereses menos costo de la campaña." title="Ingreso por intereses menos costo de la campaña." className="cursor-help text-plugin-acento">ⓘ</span>
                 </span>
-                <span className={`font-display font-bold ${esV9 ? 'text-[26px] text-plugin-acento' : 'text-xl'}`}>{esV9 ? <span key={Math.round(a.neto)} className="pulso-neto inline-block"><Contar valor={a.neto} fmt={solesN} /></span> : <Contar valor={a.neto} fmt={solesN} />}</span>
+                <span className={`font-display font-bold ${esV9 ? 'text-[22px] text-plugin-acento sm:text-[26px]' : 'text-xl'}`}>{esV9 ? <span key={Math.round(a.neto)} className="pulso-neto inline-block"><Contar valor={a.neto} fmt={solesN} /></span> : <Contar valor={a.neto} fmt={solesN} />}</span>
               </div>
             </article>
           )

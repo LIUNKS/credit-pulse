@@ -38,7 +38,7 @@ export function Kpi({ valor, etiqueta, nivel, grande = false }: { valor: ReactNo
   const color = nivel ? { critico: 'text-critico', alto: 'text-alto', medio: 'text-plugin-texto', bajo: 'text-bajo' }[nivel] : ''
   return (
     <div>
-      <div className={`font-display font-bold tracking-[-0.03em] ${grande ? 'text-[52px] leading-[1.05]' : 'text-[30px] leading-tight'} ${color}`}>{valor}</div>
+      <div className={`font-display font-bold tracking-[-0.03em] ${grande ? 'text-[40px] sm:text-[52px] leading-[1.05]' : 'text-[30px] leading-tight'} ${color}`}>{valor}</div>
       <Overline>{etiqueta}</Overline>
     </div>
   )

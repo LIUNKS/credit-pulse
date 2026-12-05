@@ -31,7 +31,7 @@ export function Sesgos({ sesgos }: { sesgos: Sesgo[] }) {
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-grafico2" />Probabilidad promedio de nuevo crédito</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-acento" />Clientes elegidos para la campaña</span>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 sm:gap-6">
         <Grupo titulo="Por género" datos={sesgos.filter((s) => s.variable === 'GENERO')} />
         <Grupo titulo="Por rango de edad" datos={sesgos.filter((s) => s.variable === 'EDAD')} />
       </div>

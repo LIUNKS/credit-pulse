@@ -48,11 +48,11 @@ export default function Campana() {
   const casiToda = efectivo !== null && cartera !== null && efectivo >= 0.9 * cartera
 
   return (
-    <div className="flex flex-col gap-6 px-8 pb-10 pt-7 text-plugin-texto">
+    <div className="flex flex-col gap-4 px-3 pb-10 pt-4 sm:gap-6 sm:px-8 sm:pt-7 text-plugin-texto">
       <div className="flex flex-wrap items-center gap-4">
         <div>
           <Overline>Jefe comercial</Overline>
-          <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
+          <h1 className="mt-0.5 font-display text-[22px] sm:text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
         </div>
         <img src="/assets/ilustraciones/campana-hero.webp" alt="" aria-hidden="true" loading="lazy"
           className="ml-auto mr-2 hidden h-20 w-20 shrink-0 object-contain lg:block [filter:drop-shadow(0_0_20px_rgba(45,212,191,.25))]" />
@@ -71,9 +71,9 @@ export default function Campana() {
       {q.isError && <Aviso mensaje={q.error.message} onReintentar={() => q.refetch()} />}
       {!q.data && q.isPending && <Cargando texto="Calculando campaña…" />}
       {q.data && (
-        <div className={`flex flex-col gap-6 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
+        <div className={`flex flex-col gap-4 sm:gap-6 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
           <Kpis resultados={q.data.resultados} contactos={efectivo ?? 0} casiToda={casiToda} supuestos={supuestos} />
-          <div className="flex flex-wrap items-stretch gap-6">
+          <div className="flex flex-wrap items-stretch gap-4 sm:gap-6">
             <Comparativa resultados={q.data.resultados} contactos={efectivo ?? 0} supuestos={supuestos} />
             <TablaTop capacidad={debounced} motivo={motivo} />
           </div>
