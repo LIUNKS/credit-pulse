@@ -57,7 +57,7 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
   }
   return (
     <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col overflow-hidden rounded-xl border border-plugin-borde bg-plugin-panel text-sm shadow-card">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-plugin-borde bg-core-titulo/5 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-plugin-borde bg-core-titulo/5 px-3 py-2.5 sm:px-4 sm:py-3">
         <div className="flex min-w-0 items-center gap-3">
           <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
           <div>
@@ -79,10 +79,10 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
           </button>
         </div>
       </div>
-      <div role="tablist" aria-label="Pestañas del Core" onKeyDown={teclas} className="flex gap-1 border-b border-plugin-borde px-4">
+      <div role="tablist" aria-label="Pestañas del Core" onKeyDown={teclas} className="scroll-oculto flex gap-1 overflow-x-auto border-b border-plugin-borde px-2 sm:px-4">
         {grupos.map(({ t }, i) => (
           <button key={t} type="button" role="tab" id={`core-tab-${i}`} aria-selected={i === tab} aria-controls="core-panel" tabIndex={i === tab ? 0 : -1} onClick={() => setTab(i)}
-            className={`-mb-px border-b-2 px-2.5 py-2 text-[13px] focus-visible:outline-2 focus-visible:outline-plugin-acento ${i === tab ? 'border-core-titulo font-semibold text-plugin-texto' : 'border-transparent text-plugin-suave hover:text-plugin-texto'}`}>
+            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm sm:px-2.5 sm:text-[13px] focus-visible:outline-2 focus-visible:outline-plugin-acento ${i === tab ? 'border-core-titulo font-semibold text-plugin-texto' : 'border-transparent text-plugin-suave hover:text-plugin-texto'}`}>
             {t}
           </button>
         ))}
