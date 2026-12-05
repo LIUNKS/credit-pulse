@@ -7,7 +7,7 @@ export const MOTIVOS: { v: Motivo; t: string }[] = [
   { v: 'RENOVACION', t: 'Renovación' },
 ]
 
-export interface SupuestosUI { tasaConversion: number; costoPorContacto: number }
+export interface SupuestosUI { tasaConversion: number; costoPorContacto: number; margenNeto: number }
 
 interface Props {
   capacidad: number
@@ -19,6 +19,7 @@ interface Props {
 }
 
 const campo = 'h-10 w-full rounded-md border border-plugin-input bg-white px-2.5 text-sm text-plugin-texto'
+const ayuda = 'text-[11px] leading-snug text-plugin-suave'
 const etq = 'text-[13px] font-medium text-plugin-suave'
 
 export function Controles({ capacidad, onCapacidad, motivo, onMotivo, supuestos, onSupuestos }: Props) {
@@ -41,18 +42,27 @@ export function Controles({ capacidad, onCapacidad, motivo, onMotivo, supuestos,
           {MOTIVOS.map((m) => <option key={m.v} value={m.v}>{m.t}</option>)}
         </select>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1.5">
+      <div className="grid gap-3 sm:col-span-2 sm:grid-cols-3">
+        <div className="flex flex-col gap-1">
           <label htmlFor="conv" className={etq}>Conversión (%)</label>
-          <input id="conv" type="number" min={0} max={100} step={1} className={`${campo} font-mono`}
+          <input id="conv" type="number" min={0} max={100} step={1} className={`${campo} font-mono`} aria-describedby="conv-ayuda"
             value={Math.round(supuestos.tasaConversion * 100)}
             onChange={(e) => onSupuestos({ ...supuestos, tasaConversion: Math.min(100, Math.max(0, Number(e.target.value))) / 100 })} />
+          <p id="conv-ayuda" className={ayuda}>De los que sacarán crédito, % que lo toma con nosotros.</p>
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="margen" className={etq}>Margen neto anual (%)</label>
+          <input id="margen" type="number" min={0} max={100} step={0.5} className={`${campo} font-mono`} aria-describedby="margen-ayuda"
+            value={Math.round(supuestos.margenNeto * 1000) / 10}
+            onChange={(e) => onSupuestos({ ...supuestos, margenNeto: Math.min(100, Math.max(0, Number(e.target.value))) / 100 })} />
+          <p id="margen-ayuda" className={ayuda}>Ganancia por sol colocado, tras fondeo y riesgo.</p>
+        </div>
+        <div className="flex flex-col gap-1">
           <label htmlFor="costo" className={etq}>Costo / contacto (S/)</label>
-          <input id="costo" type="number" min={0} step={0.5} className={`${campo} font-mono`}
+          <input id="costo" type="number" min={0} step={0.5} className={`${campo} font-mono`} aria-describedby="costo-ayuda"
             value={supuestos.costoPorContacto}
             onChange={(e) => onSupuestos({ ...supuestos, costoPorContacto: Math.max(0, Number(e.target.value)) })} />
+          <p id="costo-ayuda" className={ayuda}>Lo que cuesta cada llamada o mensaje.</p>
         </div>
       </div>
     </div>

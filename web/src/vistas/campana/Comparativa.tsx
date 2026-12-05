@@ -1,6 +1,8 @@
 import ReactECharts from 'echarts-for-react'
 import type { ResultadoModelo } from '../../api/tipos'
+import { aplicarSupuestos } from '../../lib/campana'
 import { num, soles } from '../../lib/formato'
+import type { SupuestosUI } from './Controles'
 
 // Tokens de gráfico (hex fijos: ECharts no lee CSS vars)
 const ORDEN = ['aleatorio', 'v1', 'v9'] as const
@@ -28,15 +30,15 @@ function barras(titulo: string, valores: number[], fmt: (n: number) => string) {
   )
 }
 
-export function Comparativa({ resultados, capacidad }: { resultados: ResultadoModelo[]; capacidad: number }) {
-  const datos = ORDEN.map((m) => resultados.find((r) => r.modelo === m))
+export function Comparativa({ resultados, capacidad, supuestos }: { resultados: ResultadoModelo[]; capacidad: number; supuestos: SupuestosUI }) {
+  const datos = ORDEN.map((m) => { const r = resultados.find((x) => x.modelo === m); return r ? aplicarSupuestos(r, capacidad, supuestos) : null })
   return (
     <section aria-label="Comparativo de modelos" className="min-w-0 flex-[1_1_380px] rounded-xl border border-plugin-borde bg-plugin-panel px-5 py-[18px]">
-      <h2 className="mb-1 font-display text-[17px] font-semibold">Comparativo con {capacidad.toLocaleString('en-US')} contactos</h2>
-      <div className="mb-3.5 text-xs text-plugin-suave">Créditos esperados y S/ en juego por modelo</div>
+      <h2 className="mb-1 font-display text-[17px] font-semibold">Comparativo con {capacidad.toLocaleString('en-US')} llamadas</h2>
+      <div className="mb-3.5 text-xs text-plugin-suave">Créditos que ganamos y ganancia neta estimada (año 1) por modelo</div>
       <div className="space-y-3.5">
-        {barras('Créditos esperados', datos.map((d) => d?.desembolsos_esperados ?? 0), (v) => num(Math.round(v)))}
-        {barras('S/ en juego', datos.map((d) => d?.soles_en_juego ?? 0), soles)}
+        {barras('Créditos que ganamos', datos.map((d) => d?.creditosGanados ?? 0), (v) => num(v))}
+        {barras('Ganancia neta estimada', datos.map((d) => d?.neto ?? 0), soles)}
       </div>
     </section>
   )

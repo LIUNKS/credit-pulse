@@ -17,7 +17,7 @@ export default function Campana() {
   const [motivo, setMotivo] = useState<Motivo | null>(null)
   const [offset, setOffset] = useState(0)
   const [supuestos, setSupuestos] = useState<SupuestosUI>({
-    tasaConversion: SUPUESTOS.tasaConversion, costoPorContacto: SUPUESTOS.costoPorContacto,
+    tasaConversion: SUPUESTOS.tasaConversion, costoPorContacto: SUPUESTOS.costoPorContacto, margenNeto: SUPUESTOS.margenNeto,
   })
 
   useEffect(() => {
@@ -34,7 +34,8 @@ export default function Campana() {
           <Overline>Jefe comercial</Overline>
           <h1 className="mt-0.5 font-display text-[26px] font-semibold tracking-[-0.01em]">Campaña del mes</h1>
         </div>
-        <img src="/assets/ilustraciones/campana-hero.webp" alt="" aria-hidden="true" loading="lazy" className="ml-auto hidden h-16 w-[260px] rounded-lg object-cover mix-blend-multiply md:block" />
+        {/* TODO: reponer ilustración campana-hero cuando se regeneren los assets */}
+        <span className="ml-auto" />
         <a href={urlCampanaCsv({ capacidad: debounced, motivo })} download
           className="flex min-h-11 items-center gap-2 rounded-md bg-plugin-acento px-[18px] text-sm font-semibold text-white hover:bg-plugin-acento-hover">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -51,7 +52,7 @@ export default function Campana() {
         <div className={`flex flex-col gap-4 ${q.isPlaceholderData ? 'opacity-70 transition-opacity' : ''}`}>
           <Kpis resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
           <div className="flex flex-wrap items-stretch gap-4">
-            <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} />
+            <Comparativa resultados={q.data.resultados} capacidad={q.data.capacidad} supuestos={supuestos} />
             <TablaTop top={q.data.top} offset={offset} onOffset={setOffset} />
           </div>
         </div>
