@@ -45,23 +45,27 @@ export default function FichaCore({ c, cargando, activo, onToggle, onRefrescar }
   }
   return (
     <section aria-label="Core Banco Andino" className="flex min-w-0 max-w-[520px] flex-[1_1_470px] flex-col overflow-hidden rounded-xl border border-plugin-borde border-t-4 border-t-core-titulo bg-plugin-panel text-sm shadow-card">
-      <div className="flex items-center gap-3 px-4 py-3">
-        <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
-        <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px] rounded-sm object-cover object-left" />
-            <span className="text-xs font-bold tracking-[0.06em] text-core-titulo">BANCO ANDINO</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <img src="/assets/ilustraciones/asesor-avatar.webp" alt="" aria-hidden="true" loading="lazy" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+          <div>
+            <div className="flex items-center gap-1.5">
+              <img src="/assets/logo-banco-andino.svg" alt="" className="h-[18px] w-[18px] rounded-sm object-cover object-left" />
+              <span className="text-xs font-bold tracking-[0.06em] text-core-titulo">BANCO ANDINO</span>
+            </div>
+            <div className="text-[13px] text-plugin-suave">SISCORE · Consulta de cliente</div>
           </div>
-          <div className="truncate text-[13px] text-plugin-suave">SISCORE · Consulta de cliente · <span className="font-mono">{c.id}</span></div>
         </div>
-        <button type="button" onClick={onRefrescar} aria-label="Refrescar datos del cliente" title="Refrescar"
-          className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-plugin-input bg-white text-plugin-suave hover:bg-plugin-fondo focus-visible:outline-2 focus-visible:outline-plugin-acento">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
-        </button>
-        <button type="button" onClick={onToggle} aria-pressed={activo}
-          className={`shrink-0 rounded-md border border-plugin-acento px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento hover:bg-plugin-tinte'}`}>
-          {activo ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9'}
-        </button>
+        <div className="ml-auto flex items-center gap-2">
+          <button type="button" onClick={onRefrescar} aria-label="Refrescar datos del cliente" title="Refrescar"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-plugin-input bg-white text-plugin-suave hover:bg-plugin-fondo focus-visible:outline-2 focus-visible:outline-plugin-acento">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+          </button>
+          <button type="button" onClick={onToggle} aria-pressed={activo}
+            className={`shrink-0 rounded-md border border-plugin-acento px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-acento ${activo ? 'bg-plugin-acento text-white' : 'bg-white text-plugin-acento hover:bg-plugin-tinte'}`}>
+            {activo ? 'CreditPulse v9 · ON' : 'Activar CreditPulse v9'}
+          </button>
+        </div>
       </div>
       <div role="tablist" aria-label="Pestañas del Core" onKeyDown={teclas} className="flex gap-1 border-b border-plugin-borde px-4">
         {grupos.map(({ t }, i) => (
