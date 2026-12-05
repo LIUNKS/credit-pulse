@@ -6,10 +6,13 @@ import { num, soles } from '../../lib/formato'
 import type { SupuestosUI } from './Controles'
 
 const NOMBRE = { aleatorio: 'Llamar al azar', v1: 'Versión inicial', v9: 'Versión final' } as const
-const miles = (n: number) => n.toLocaleString('en-US')
-const mas = (n: number) => (n === 1 ? '1 crédito más' : `${miles(n)} créditos más`)
+const miles = (n: number) => Math.round(n).toLocaleString('en-US')
+const mas = (n: number) => {
+  const r = Math.round(n)
+  return r === 1 ? '1 crédito más' : `${miles(r)} créditos más`
+}
 const solesN = (n: number) => soles(n)
-const numN = (n: number) => num(n)
+const numN = (n: number) => num(Math.round(n))
 
 export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultados: ResultadoModelo[]; contactos: number; casiToda: boolean; supuestos: SupuestosUI }) {
   const A = Object.fromEntries(resultados.map((r) => [r.modelo, aplicarSupuestos(r, contactos, supuestos)]))
@@ -29,8 +32,8 @@ export function Kpis({ resultados, contactos, casiToda, supuestos }: { resultado
         <div className="rounded-xl bg-plugin-primario px-[26px] py-5 text-white">
           <p className="max-w-[980px] font-display text-[26px] font-medium leading-tight tracking-[-0.01em]">
             {v9.creditosGanados - v1.creditosGanados > 0 ? (
-              <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold text-plugin-lima"><Contar valor={v9.creditosGanados - v1.creditosGanados} fmt={mas} /></span> que
-              la versión inicial y <span className="font-bold text-plugin-lima"><Contar valor={v9.creditosGanados - al.creditosGanados} fmt={mas} /></span> que llamar al azar.</>
+              <>Con {miles(contactos)} llamadas, la versión final consigue <span className="font-bold tabular-nums text-plugin-lima"><Contar valor={v9.creditosGanados - v1.creditosGanados} fmt={mas} /></span> que
+              la versión inicial y <span className="font-bold tabular-nums text-plugin-lima"><Contar valor={v9.creditosGanados - al.creditosGanados} fmt={mas} /></span> que llamar al azar.</>
             ) : 'La versión final y la versión inicial rinden igual con esta capacidad.'}
           </p>
           {casiToda && (
