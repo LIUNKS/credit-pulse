@@ -2,41 +2,51 @@ import ReactECharts from 'echarts-for-react'
 import type { Gobernanza } from '../../api/tipos'
 import { num } from '../../lib/formato'
 
-const COLOR = { v9: '#13c4a3', v1: '#5b6b80', aleatorio: '#f77f00' }
-const TXT = '#5b6b80'
+const COLOR = { v9: '#0F766E', v1: '#5E7A80', aleatorio: '#8FA3A7' }
+const TXT = '#4B5E63'
+const NOMBRE = { v9: 'Modelo v9', v1: 'Baseline v1', aleatorio: 'Aleatorio' }
 
-export function Metricas({ g }: { g: Gobernanza }) {
+export function Tabla({ g }: { g: Gobernanza }) {
+  return (
+    <table className="w-full border-collapse text-[13px]">
+      <thead>
+        <tr className="text-[11px] uppercase tracking-[0.05em] text-plugin-suave">
+          <th scope="col" className="border-b border-plugin-borde py-2 text-left font-semibold">Modelo</th>
+          <th scope="col" className="border-b border-plugin-borde py-2 text-right font-semibold">Temporal</th>
+          <th scope="col" className="border-b border-plugin-borde py-2 text-right font-semibold">Anidado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {g.metricas.map((m) => {
+          const v9 = m.modelo.toLowerCase().includes('v9')
+          const cel = v9 ? 'font-display text-[22px] font-bold text-plugin-acento' : 'font-mono'
+          return (
+            <tr key={m.modelo}>
+              <th scope="row" className={`border-b border-plugin-esqueleto2 py-3 text-left ${v9 ? 'font-bold text-plugin-acento' : 'font-medium'}`}>{m.modelo}</th>
+              <td className={`border-b border-plugin-esqueleto2 text-right ${cel}`}>{m.auc_temporal.toFixed(3)}</td>
+              <td className={`border-b border-plugin-esqueleto2 text-right ${cel}`}>{m.auc_anidado == null ? '—' : m.auc_anidado.toFixed(3)}</td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  )
+}
+
+export function Lift({ g }: { g: Gobernanza }) {
   const opcion = {
     animation: false,
+    textStyle: { fontFamily: 'JetBrains Mono, monospace' },
     grid: { left: 72, right: 12, top: 28, bottom: 32 },
     tooltip: { trigger: 'axis', valueFormatter: (v: number) => num(v) },
-    legend: { top: 0, textStyle: { color: TXT } },
-    xAxis: { type: 'category', name: 'Capacidad', nameLocation: 'middle', nameGap: 22, data: g.lift.map((p) => num(p.capacidad)), axisLabel: { color: TXT } },
-    yAxis: { type: 'value', name: 'Desembolsos reales', nameGap: 52, nameLocation: 'middle', axisLabel: { color: TXT, formatter: (v: number) => num(v) } },
-    series: (['v9', 'v1', 'aleatorio'] as const).map((k) => ({
-      name: k === 'aleatorio' ? 'Aleatorio' : k, type: 'line', smooth: true, symbol: 'none',
-      lineStyle: { color: COLOR[k], width: k === 'v9' ? 3 : 2 }, itemStyle: { color: COLOR[k] },
+    legend: { top: 0, right: 0, textStyle: { color: TXT } },
+    xAxis: { type: 'category', name: 'Capacidad', nameLocation: 'middle', nameGap: 22, nameTextStyle: { color: TXT }, data: g.lift.map((p) => num(p.capacidad)), axisLabel: { color: TXT }, axisLine: { lineStyle: { color: '#9FB3B6' } } },
+    yAxis: { type: 'value', name: 'Desembolsos reales', nameGap: 52, nameLocation: 'middle', nameTextStyle: { color: TXT }, axisLabel: { color: TXT, formatter: (v: number) => num(v) }, splitLine: { lineStyle: { color: '#EDF1F2' } } },
+    series: (['aleatorio', 'v1', 'v9'] as const).map((k) => ({
+      name: NOMBRE[k], type: 'line', smooth: true, symbol: 'none',
+      lineStyle: { color: COLOR[k], width: k === 'v9' ? 3.5 : 2.5, type: k === 'aleatorio' ? 'dashed' : 'solid' }, itemStyle: { color: COLOR[k] },
       data: g.lift.map((p) => p[k]),
     })),
   }
-  return (
-    <div>
-      <table className="mb-3 w-full text-sm">
-        <thead className="text-left text-xs text-plugin-suave">
-          <tr><th className="py-1">Modelo</th><th className="text-right">AUC temporal</th><th className="text-right">AUC anidado</th></tr>
-        </thead>
-        <tbody>
-          {g.metricas.map((m) => (
-            <tr key={m.modelo} className="border-t border-plugin-borde">
-              <td className="py-1 font-medium">{m.modelo}</td>
-              <td className="text-right font-mono">{m.auc_temporal.toFixed(3)}</td>
-              <td className="text-right font-mono">{m.auc_anidado == null ? '—' : m.auc_anidado.toFixed(3)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="text-xs font-semibold text-plugin-suave">Validación con TARGET (datos históricos)</p>
-      <ReactECharts option={opcion} style={{ height: 200 }} notMerge />
-    </div>
-  )
+  return <ReactECharts option={opcion} style={{ height: 250 }} notMerge />
 }

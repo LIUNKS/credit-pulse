@@ -46,7 +46,7 @@ export function CargaLote({ onProgreso }: { onProgreso: (p: number | null, listo
   const pctBarra = Math.round((c?.progreso ?? 0) * 100)
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-3.5">
       <div
         role="button"
         tabIndex={0}
@@ -56,28 +56,34 @@ export function CargaLote({ onProgreso }: { onProgreso: (p: number | null, listo
         onDragOver={(e) => { e.preventDefault(); setArrastrando(true) }}
         onDragLeave={() => setArrastrando(false)}
         onDrop={(e) => { e.preventDefault(); setArrastrando(false); if (!procesando) elegir(e.dataTransfer.files[0]) }}
-        className={`cursor-pointer rounded border-2 border-dashed px-4 py-6 text-center text-sm transition-colors ${
-          arrastrando ? 'border-plugin-acento bg-plugin-acento/10' : 'border-plugin-borde hover:border-plugin-suave'
-        } ${procesando ? 'cursor-wait opacity-60' : ''}`}
+        className={`flex flex-col items-center gap-2 rounded-[10px] border-2 border-dashed p-[22px] text-center transition-colors ${
+          arrastrando ? 'border-plugin-acento bg-plugin-tinte' : 'border-[#9FB3B6] bg-[#F7FAFA]'
+        } ${procesando ? 'cursor-wait opacity-60' : 'cursor-pointer'}`}
       >
-        <p className="font-medium">Arrastre el CSV del cierre de mes o haga clic para elegirlo</p>
-        <p className="text-xs text-plugin-suave">Solo .csv · ID_REGISTRO anonimizado</p>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V3" /><polyline points="7,8 12,3 17,8" /><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
+        <div className="text-sm font-semibold">Arrastra aquí el CSV del cierre de mes</div>
+        <div className="text-xs text-plugin-suave">Solo .csv · ID_REGISTRO anonimizado</div>
+        <span className="inline-flex min-h-10 items-center rounded-md border border-plugin-acento bg-white px-4 text-[13px] font-semibold text-plugin-acento">Seleccionar archivo</span>
         <input ref={input} type="file" accept=".csv,text/csv" hidden onChange={(e) => elegir(e.target.files?.[0])} />
       </div>
 
       {procesando && (
-        <div role="progressbar" aria-valuenow={pctBarra} aria-valuemin={0} aria-valuemax={100} aria-label="Progreso de carga">
-          <div className="h-2 overflow-hidden rounded bg-plugin-borde">
-            <div className="h-full bg-plugin-acento transition-all" style={{ width: `${pctBarra}%` }} />
+        <div className="rounded-[10px] border border-plugin-borde px-3.5 py-3">
+          <div className="flex items-center text-[13px]">
+            <span>Procesando lote…</span>
+            <span className="ml-auto font-mono font-medium">{pctBarra}%</span>
           </div>
-          <p className="mt-1 text-xs text-plugin-suave">Procesando… {pctBarra}%</p>
+          <div role="progressbar" aria-valuenow={pctBarra} aria-valuemin={0} aria-valuemax={100} aria-label="Progreso de carga" className="mt-2 h-2 overflow-hidden rounded-sm bg-plugin-esqueleto">
+            <span className="block h-full bg-plugin-acento transition-all" style={{ width: `${pctBarra}%` }} />
+          </div>
         </div>
       )}
 
       {estado === 'LISTO' && c && (
-        <div role="status" className="rounded border border-bajo/40 bg-bajo/10 px-3 py-2 text-sm">
-          Carga completada: <b>{num(c.filas)}</b> filas · <b>{c.alertas.length}</b> alertas.
-          <button onClick={reiniciar} className="ml-3 underline">Cargar otro lote</button>
+        <div role="status" className="flex items-center gap-2.5 rounded-[10px] bg-plugin-tinte px-3.5 py-2.5 text-[13px]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="5,12 10,17 19,7" /></svg>
+          <span>Carga completada: <b className="font-mono">{num(c.filas)}</b> filas · <b className="font-mono">{c.alertas.length}</b> alertas</span>
+          <button type="button" onClick={reiniciar} className="ml-auto font-semibold text-plugin-acento underline">Cargar otro lote</button>
         </div>
       )}
 

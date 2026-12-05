@@ -1,26 +1,25 @@
-import ReactECharts from 'echarts-for-react'
 import type { Sesgo } from '../../api/tipos'
 import { pct } from '../../lib/formato'
 
-const TXT = '#5b6b80'
-
-function Grafico({ titulo, datos }: { titulo: string; datos: Sesgo[] }) {
-  const opcion = {
-    animation: false,
-    grid: { left: 44, right: 8, top: 28, bottom: 24 },
-    tooltip: { trigger: 'axis', valueFormatter: (v: number) => pct(v) },
-    legend: { top: 0, textStyle: { color: TXT } },
-    xAxis: { type: 'category', data: datos.map((d) => d.grupo), axisLabel: { color: TXT } },
-    yAxis: { type: 'value', axisLabel: { color: TXT, formatter: (v: number) => pct(v) } },
-    series: [
-      { name: 'Prob. media (p)', type: 'bar', itemStyle: { color: '#0b2545' }, data: datos.map((d) => d.p_media) },
-      { name: 'Selección en top', type: 'bar', itemStyle: { color: '#13c4a3' }, data: datos.map((d) => d.tasa_seleccion_top) },
-    ],
-  }
+function Grupo({ titulo, datos }: { titulo: string; datos: Sesgo[] }) {
   return (
     <div>
-      <p className="text-xs font-semibold text-plugin-suave">{titulo}</p>
-      <ReactECharts option={opcion} style={{ height: 170 }} notMerge />
+      <div className="mb-2 text-xs font-semibold text-plugin-suave">{titulo}</div>
+      {datos.map((d) => (
+        <div key={d.grupo} className="mb-2.5 grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2">
+          <span className="text-xs">{d.grupo}</span>
+          <div className="flex flex-col gap-[3px]">
+            <div className="flex items-center gap-1.5">
+              <span className="block h-2.5 rounded-sm bg-plugin-grafico2" style={{ width: `${Math.min(100, d.p_media * 160)}%` }} />
+              <span className="font-mono text-[11px]">{pct(d.p_media)}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="block h-2.5 rounded-sm bg-plugin-acento" style={{ width: `${Math.min(100, d.tasa_seleccion_top * 90)}%` }} />
+              <span className="font-mono text-[11px]">{pct(d.tasa_seleccion_top)}</span>
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -28,12 +27,16 @@ function Grafico({ titulo, datos }: { titulo: string; datos: Sesgo[] }) {
 export function Sesgos({ sesgos }: { sesgos: Sesgo[] }) {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3">
-        <Grafico titulo="Por género" datos={sesgos.filter((s) => s.variable === 'GENERO')} />
-        <Grafico titulo="Por edad" datos={sesgos.filter((s) => s.variable === 'EDAD')} />
+      <div className="mb-3 flex flex-wrap gap-3.5 text-xs text-plugin-suave">
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-grafico2" />Probabilidad media</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-plugin-acento" />Selección en el top</span>
       </div>
-      <p className="mt-2 text-xs text-plugin-suave">
-        Cómo leerlo: si la tasa de selección en el top difiere mucho entre grupos con probabilidad media similar,
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+        <Grupo titulo="Por género" datos={sesgos.filter((s) => s.variable === 'GENERO')} />
+        <Grupo titulo="Por rango de edad" datos={sesgos.filter((s) => s.variable === 'EDAD')} />
+      </div>
+      <p className="mt-1.5 rounded-md bg-plugin-fondo px-3 py-2.5 text-[13px] leading-normal">
+        <b>Cómo leerlo:</b> si la tasa de selección en el top difiere mucho entre grupos con probabilidad media similar,
         la campaña podría estar excluyendo a un grupo sin justificación de riesgo. Barras parejas indican trato equitativo.
       </p>
     </div>

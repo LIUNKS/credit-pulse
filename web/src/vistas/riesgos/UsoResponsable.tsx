@@ -1,13 +1,30 @@
+import { Card, SectionTitle } from '../../componentes/ui'
+
+const ico = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: '#0F766E', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+
 export function UsoResponsable() {
   return (
-    <div className="space-y-2 text-sm">
-      <p className="rounded border border-plugin-borde bg-plugin-fondo px-3 py-2">
-        <b>Privacidad:</b> Solo <code className="font-mono">ID_REGISTRO</code> anonimizado, sin PII. Todo el procesamiento es local y offline.
-      </p>
-      <p className="rounded border border-dashed border-plugin-borde px-3 py-2 text-plugin-suave">
-        <b>Declaración de uso de IA:</b> [Texto provisional] El modelo apoya, no reemplaza, la decisión del asesor.
-        (texto final: Integrante 3)
-      </p>
-    </div>
+    <section aria-label="Uso responsable" className="flex min-w-0 flex-col gap-4">
+      <Card className="flex-1 px-5 py-[18px]">
+        <div className="flex items-center gap-2">
+          <svg {...ico}><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          <SectionTitle>Privacidad</SectionTitle>
+        </div>
+        <ul className="mt-2.5 list-disc pl-[18px] text-[13px] leading-[1.6]">
+          <li>Solo se procesa <span className="font-mono">ID_REGISTRO</span> anonimizado.</li>
+          <li>Sin PII: ni nombres, DNI, teléfonos ni direcciones.</li>
+          <li>Todo el procesamiento es local y offline.</li>
+        </ul>
+      </Card>
+      <Card className="flex-1 px-5 py-[18px]">
+        <div className="flex items-center gap-2">
+          <svg {...ico}><circle cx="12" cy="12" r="9" /><line x1="12" y1="11" x2="12" y2="16" /><line x1="12" y1="8" x2="12" y2="8.5" /></svg>
+          <SectionTitle>Declaración de uso de IA</SectionTitle>
+        </div>
+        <p className="mt-2.5 text-[13px] leading-[1.6]">
+          [Texto provisional] El modelo apoya, no reemplaza, la decisión del asesor. (texto final: Integrante 3)
+        </p>
+      </Card>
+    </section>
   )
 }
