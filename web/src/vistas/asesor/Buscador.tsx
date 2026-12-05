@@ -3,6 +3,8 @@ import { useClientes, useDestacados } from '../../api/hooks'
 import { Vacio } from '../../componentes/Vacio'
 import { pct } from '../../lib/formato'
 
+const NIVEL: Record<string, string> = { CRITICO: 'Crítico', ALTO: 'Alto', MEDIO: 'Medio', BAJO: 'Bajo' }
+
 const chip = (act: boolean, extra = '') =>
   `min-h-[30px] rounded-full border px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plugin-acento ${extra} ${act ? 'border-plugin-acento bg-plugin-acento text-white' : 'border-plugin-input bg-white text-plugin-texto hover:bg-plugin-tinte'}`
 
@@ -48,7 +50,7 @@ export default function Buscador({ actual, onElegir, inputRef }: { actual: strin
               <li key={c.id} id={`sug-${i}`} role="option" aria-selected={i === sel} onMouseDown={(e) => e.preventDefault()} onClick={() => elegir(c.id)}
                 className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-[13px] ${i === sel ? 'bg-plugin-tinte' : 'hover:bg-plugin-tinte'}`}>
                 <span className="font-mono">{c.id}</span>
-                <span className="text-xs text-plugin-suave">{pct(c.p_v9)} · {c.nivel}</span>
+                <span className="text-xs text-plugin-suave">{pct(c.p_v9)} · {NIVEL[c.nivel]}</span>
               </li>
             ))}
             {items.length === 0 && !sug.isFetching && <li role="option" aria-selected="false" aria-disabled="true" className="px-2.5 py-1.5 text-[13px] text-plugin-suave">Sin clientes con ese ID</li>}

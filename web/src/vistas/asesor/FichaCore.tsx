@@ -2,7 +2,13 @@ import { useState } from 'react'
 import type { FichaCore as Ficha } from '../../api/tipos'
 import { num, pct, soles } from '../../lib/formato'
 
-const MENUS = [['A', 'rchivo'], ['C', 'onsulta'], ['O', 'peraciones'], ['R', 'eportes']]
+// "0.NORMAL" → "Normal", "1.CPP" → "CPP"
+const calif = (v: string) => {
+  const t = (v || '').replace(/^\d+\./, '')
+  return !t ? '—' : t.length <= 3 ? t : t.charAt(0) + t.slice(1).toLowerCase()
+}
+
+const MENUS =[['A', 'rchivo'], ['C', 'onsulta'], ['O', 'peraciones'], ['R', 'eportes']]
 
 export default function FichaCore({ c, cargando, activo, onToggle, onBuscar, onRefrescar }: { c: Ficha; cargando?: boolean; activo: boolean; onToggle: () => void; onBuscar: () => void; onRefrescar: () => void }) {
   const [tab, setTab] = useState(0)
@@ -22,7 +28,7 @@ export default function FichaCore({ c, cargando, activo, onToggle, onBuscar, onR
       ['Avance de cuotas pagadas (%)', pct(c.avance_cuotas)],
     ] },
     { t: 'Deudas en el sistema', filas: [
-      ['Calificación en el sistema (SBS)', c.calificacion_rcc || '—'],
+      ['Calificación en el sistema (SBS)', calif(c.calificacion_rcc)],
       ['Peor atraso reciente (días)', num(c.peor_atraso_rcc)],
       ['Deuda en otras entidades', soles(c.deuda_otras_entidades)],
       ['Uso de tarjetas en otros bancos (S/)', soles(c.uso_tarjetas_rcc)],
