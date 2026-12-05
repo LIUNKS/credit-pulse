@@ -5,6 +5,7 @@ import { Aviso } from '../componentes/Aviso'
 import { Boton } from '../componentes/ui'
 import { useHash } from '../lib/useHash'
 import Buscador from './asesor/Buscador'
+import FlujoNodos from './asesor/FlujoNodos'
 import FichaCore from './asesor/FichaCore'
 import Plugin, { Marco } from './asesor/Plugin'
 
@@ -61,6 +62,7 @@ export default function Asesor() {
           </Marco>
         )}
       </div>
+      {vista && activo && <FlujoNodos d={vista.d} />}
     </div>
   )
 }
