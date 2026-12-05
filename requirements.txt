@@ -2,7 +2,7 @@ pandas==2.3.0
 numpy==2.3.1
 scikit-learn==1.9.0
 scipy==1.16.0
-openpyxl>=3.1.0
+openpyxl==3.1.5
 lightgbm==4.7.0
 catboost==1.2.10
 fastapi==0.138.0
@@ -11,5 +11,5 @@ python-multipart==0.0.18
 joblib==1.5.3
 httpx==0.28.1
 
-# entrenar_v9.py importa xgboost (faltaba). Fijar la versión exacta con la de Johan (pip freeze | findstr xgboost).
-xgboost
+# Solo para entrenar_v9.py (GPU CUDA). La API y motor_v9_cpu.joblib no usan xgboost.
+xgboost==3.4.1
