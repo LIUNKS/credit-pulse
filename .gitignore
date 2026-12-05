@@ -1,5 +1,29 @@
 node_modules
 dist
+.env
 .env.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+catboost_info/
+.DS_Store
+Thumbs.db
+
+# Datos de la competencia (reglas Kaggle: no redistribuir)
 *.csv
 *.parquet
+*.xlsx
+data/*
+!data/README.md
+!data/.gitkeep
+
+# output/: solo se versiona el envío Kaggle (IDs + probabilidades, sin variables)
+output/*
+!output/envio_v9_auc0.7370.csv
+!output/.gitkeep
+!output/envio_v9_auc0.7370.csv
+
+# Modelo entrenado (versionado a propósito)
+!models/motor_v9_cpu.joblib
+!models/validacion_ago25.json
