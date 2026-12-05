@@ -35,7 +35,7 @@ export function Controles({ capacidad, total, minimo, onCapacidad, motivo, onMot
           Capacidad de contacto
           <b className="font-mono font-bold text-plugin-texto">{capacidad.toLocaleString('en-US')} contactos</b>
         </label>
-        <input id="cap" type="range" min={minimo} max={total} step={500} value={capacidad}
+        <input id="cap" type="range" min={minimo} max={total} step={total >= 20000 ? 500 : Math.max(1, Math.round(total / 100))} value={capacidad}
           onChange={(e) => onCapacidad(Number(e.target.value))} className="h-7 w-full accent-plugin-acento" />
         <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-plugin-suave">
           <span>{minimo.toLocaleString('en-US')}</span>

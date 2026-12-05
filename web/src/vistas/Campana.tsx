@@ -21,7 +21,8 @@ export default function Campana() {
 
   // ponytail: la API acepta capacidad 1..100000; el tope real es el total de clientes del dataset.
   const total = Math.min(useEstado().data?.filas ?? 20000, 100000)
-  const minimo = Math.min(1000, total)
+  // lotes chicos: permitir llamar a ~5% de la cartera para que se vea la priorización
+  const minimo = total >= 20000 ? 1000 : Math.max(10, Math.round(total * 0.05))
   const cap = Math.min(capacidad, total) // si el dataset se achica (nuevo CSV), no pasamos del total
 
   useEffect(() => {
